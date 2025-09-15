@@ -75,7 +75,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
 
         List<String> notExistTables = getNotExistTables(tableNames);
 
-        // 表已追寻情况，将不会再创建表，和不再初始化数据
+        // 表已创建情况，将不会再创建表，和不再初始化数据
         if (CollectionUtils.isEmpty(notExistTables)) {
             return;
         }

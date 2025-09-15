@@ -1,7 +1,9 @@
 package com.wkclz.sql2api.manager.rest;
 
-import com.wkclz.sql2api.engine.domain.base.SaPageData;
-import com.wkclz.sql2api.engine.domain.base.SaResult;
+import com.wkclz.common.emuns.ResultStatus;
+import com.wkclz.common.entity.Result;
+import com.wkclz.common.utils.AssertUtil;
+import com.wkclz.mybatis.base.PageData;
 import com.wkclz.sql2api.manager.domain.dto.ApiGroupDto;
 import com.wkclz.sql2api.manager.domain.entity.ApiGroup;
 import com.wkclz.sql2api.manager.service.ApiGroupService;
@@ -21,36 +23,36 @@ public class ApiGroupRest {
     private ApiGroupService apiGroupService;
 
     @GetMapping(Routes.GROUP_PAGE)
-    public SaResult groupPage(ApiGroupDto dto) {
-        SaPageData<ApiGroupDto> page = apiGroupService.groupPage(dto);
-        return SaResult.data(page);
+    public Result groupPage(ApiGroupDto dto) {
+        PageData<ApiGroupDto> page = apiGroupService.groupPage(dto);
+        return Result.data(page);
     }
 
     @GetMapping(Routes.GROUP_DETAIL)
-    public SaResult groupDetail(ApiGroup entity) {
-        Assert.notNull(entity.getId(), "id can not be null");
-        ApiGroup ag = apiGroupService.groupDetail(entity.getId());
-        return SaResult.data(ag);
+    public Result groupDetail(ApiGroup entity) {
+        AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
+        ApiGroup ag = apiGroupService.get(entity.getId());
+        return Result.data(ag);
     }
     @PostMapping(Routes.GROUP_CREATE)
-    public SaResult groupCreate(@RequestBody ApiGroup entity) {
+    public Result groupCreate(@RequestBody ApiGroup entity) {
         paramCheck(entity);
-        ApiGroup ag = apiGroupService.groupCreate(entity);
-        return SaResult.data(ag);
+        ApiGroup ag = apiGroupService.create(entity);
+        return Result.data(ag);
     }
     @PostMapping(Routes.GROUP_UPDATE)
-    public SaResult groupUpdate(@RequestBody ApiGroup entity) {
-        Assert.notNull(entity.getId(), "id can not be null");
-        Assert.notNull(entity.getVersion(), "version can not be null");
+    public Result groupUpdate(@RequestBody ApiGroup entity) {
+        AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
+        AssertUtil.notNull(entity.getVersion(), ResultStatus.UPDATE_NO_VERSION.getMsg());
         paramCheck(entity);
-        ApiGroup ag = apiGroupService.groupUpdate(entity);
-        return SaResult.data(ag);
+        ApiGroup ag = apiGroupService.update(entity);
+        return Result.data(ag);
     }
     @PostMapping(Routes.GROUP_DELETE)
-    public SaResult groupDelete(@RequestBody ApiGroup entity) {
-        Assert.notNull(entity.getId(), "id can not be null");
-        Integer d = apiGroupService.groupDelete(entity);
-        return SaResult.data(d);
+    public Result groupDelete(@RequestBody ApiGroup entity) {
+        AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
+        Integer d = apiGroupService.delete(entity);
+        return Result.data(d);
     }
 
     private static void paramCheck(ApiGroup entity) {

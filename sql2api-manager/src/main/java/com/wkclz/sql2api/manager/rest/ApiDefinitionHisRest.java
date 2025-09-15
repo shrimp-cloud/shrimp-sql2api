@@ -1,12 +1,13 @@
 package com.wkclz.sql2api.manager.rest;
 
-import com.wkclz.sql2api.engine.domain.base.SaPageData;
-import com.wkclz.sql2api.engine.domain.base.SaResult;
+import com.wkclz.common.emuns.ResultStatus;
+import com.wkclz.common.entity.Result;
+import com.wkclz.common.utils.AssertUtil;
+import com.wkclz.mybatis.base.PageData;
 import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionHisDto;
 import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis;
 import com.wkclz.sql2api.manager.service.ApiDefinitionHisService;
 import jakarta.annotation.Resource;
-import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,16 +24,16 @@ public class ApiDefinitionHisRest {
     private ApiDefinitionHisService apiDefinitionHisService;
 
     @GetMapping(Routes.DEFINITION_HIS_PAGE)
-    public SaResult definitionHisPage(ApiDefinitionHisDto dto) {
-        SaPageData<ApiDefinitionHisDto> page = apiDefinitionHisService.definitionHisPage(dto);
-        return SaResult.data(page);
+    public Result definitionHisPage(ApiDefinitionHisDto dto) {
+        PageData<ApiDefinitionHisDto> page = apiDefinitionHisService.definitionHisPage(dto);
+        return Result.data(page);
     }
 
     @GetMapping(Routes.DEFINITION_HIS_DETAIL)
-    public SaResult definitionHisDetail(ApiDefinitionHis entity) {
-        Assert.notNull(entity.getId(), "id can not be null");
-        ApiDefinitionHis ag = apiDefinitionHisService.definitionHisDetail(entity.getId());
-        return SaResult.data(ag);
+    public Result definitionHisDetail(ApiDefinitionHis entity) {
+        AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
+        ApiDefinitionHis ag = apiDefinitionHisService.get(entity.getId());
+        return Result.data(ag);
     }
     
 }

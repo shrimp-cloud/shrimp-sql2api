@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wkclz.sql2api.manager.dao.ApiDefinitionHisMapper">
+
+  <!-- baseColumns 字段集 -->
+  <sql id="baseColumns">
+    <trim suffixOverrides=",">
+      id,
+      api_code,
+      api_name,
+      api_method,
+      api_uri,
+      result_type,
+      enable_flag,
+      hump_conversion_switch,
+      sort,
+      create_time,
+      create_by,
+      update_time,
+      update_by,
+      remark,
+      version,
+    </trim>
+  </sql>
+
+  <!-- selectiveColumns -->
+  <sql id="selectiveColumns">
+    <trim suffixOverrides=",">
+      <if test="apiCode != null">api_code, </if>
+      <if test="apiName != null">api_name, </if>
+      <if test="apiMethod != null">api_method, </if>
+      <if test="apiUri != null">api_uri, </if>
+      <if test="resultType != null">result_type, </if>
+      <if test="enableFlag != null">enable_flag, </if>
+      <if test="apiScript != null">api_script, </if>
+      <if test="apiScriptCount != null">api_script_count, </if>
+      <if test="humpConversionSwitch != null">hump_conversion_switch, </if>
+      <if test="sort != null">sort, </if>
+      <if test="createTime != null">create_time, </if>
+      <if test="createBy != null">create_by, </if>
+      <if test="updateTime != null">update_time, </if>
+      <if test="updateBy != null">update_by, </if>
+      <if test="remark != null">remark, </if>
+      <if test="version != null">version, </if>
+    </trim>
+  </sql>
+
+  <!-- selectiveSets -->
+  <sql id="selectiveSets">
+    <trim suffixOverrides=",">
+      <if test="apiCode != null">api_code = #{apiCode}, </if>
+      <if test="apiName != null">api_name = #{apiName}, </if>
+      <if test="apiMethod != null">api_method = #{apiMethod}, </if>
+      <if test="apiUri != null">api_uri = #{apiUri}, </if>
+      <if test="resultType != null">result_type = #{resultType}, </if>
+      <if test="enableFlag != null">enable_flag = #{enableFlag}, </if>
+      <if test="apiScript != null">api_script = #{apiScript}, </if>
+      <if test="apiScriptCount != null">api_script_count = #{apiScriptCount}, </if>
+      <if test="humpConversionSwitch != null">hump_conversion_switch = #{humpConversionSwitch}, </if>
+      <if test="sort != null">sort = #{sort}, </if>
+      <if test="createTime != null">create_time = #{createTime}, </if>
+      <if test="createBy != null">create_by = #{createBy}, </if>
+      <if test="updateTime != null">update_time = #{updateTime}, </if>
+      <if test="updateBy != null">update_by = #{updateBy}, </if>
+      <if test="remark != null">remark = #{remark}, </if>
+      <if test="version != null">version = version + 1, </if>
+    </trim>
+  </sql>
+
+  <!-- selectiveValues -->
+  <sql id="selectiveValues">
+    <trim suffixOverrides=",">
+      <if test="apiCode != null">#{apiCode}, </if>
+      <if test="apiName != null">#{apiName}, </if>
+      <if test="apiMethod != null">#{apiMethod}, </if>
+      <if test="apiUri != null">#{apiUri}, </if>
+      <if test="resultType != null">#{resultType}, </if>
+      <if test="enableFlag != null">#{enableFlag}, </if>
+      <if test="apiScript != null">#{apiScript}, </if>
+      <if test="apiScriptCount != null">#{apiScriptCount}, </if>
+      <if test="humpConversionSwitch != null">#{humpConversionSwitch}, </if>
+      <if test="sort != null">#{sort}, </if>
+      <if test="createTime != null">#{createTime}, </if>
+      <if test="createBy != null">#{createBy}, </if>
+      <if test="updateTime != null">#{updateTime}, </if>
+      <if test="updateBy != null">#{updateBy}, </if>
+      <if test="remark != null">#{remark}, </if>
+      <if test="version != null">#{version}, </if>
+    </trim>
+  </sql>
+
+  <!-- allColumns -->
+  <sql id="allColumns">
+    <trim suffixOverrides=",">
+      id,
+      api_code,
+      api_name,
+      api_method,
+      api_uri,
+      result_type,
+      enable_flag,
+      api_script,
+      api_script_count,
+      hump_conversion_switch,
+      sort,
+      create_time,
+      create_by,
+      update_time,
+      update_by,
+      remark,
+      version,
+    </trim>
+  </sql>
+
+  <!-- where 条件集 -->
+  <sql id="where">
+    WHERE
+      status = 1
+      <if test="ids != null and ids.size > 0">AND id IN ( <foreach collection="ids" item="item" separator=","> #{item} </foreach> ) </if>
+      <if test="timeFrom != null">AND create_time &gt;= #{timeFrom} </if>
+      <if test="timeTo != null">AND create_time &lt;= #{timeTo} </if>
+      <if test="id != null">AND id = #{id} </if>
+      <if test="apiCode != null">AND api_code = #{apiCode} </if>
+      <if test="apiName != null">AND api_name = #{apiName} </if>
+      <if test="apiMethod != null">AND api_method = #{apiMethod} </if>
+      <if test="apiUri != null">AND api_uri = #{apiUri} </if>
+      <if test="resultType != null">AND result_type = #{resultType} </if>
+      <if test="enableFlag != null">AND enable_flag = #{enableFlag} </if>
+      <if test="humpConversionSwitch != null">AND hump_conversion_switch = #{humpConversionSwitch} </if>
+      <if test="sort != null">AND sort = #{sort} </if>
+      <if test="createTime != null">AND create_time = #{createTime} </if>
+      <if test="createBy != null">AND create_by = #{createBy} </if>
+      <if test="updateTime != null">AND update_time = #{updateTime} </if>
+      <if test="updateBy != null">AND update_by = #{updateBy} </if>
+      <if test="remark != null">AND remark = #{remark} </if>
+      <if test="version != null">AND version = #{version} </if>
+  </sql>
+
+  <!-- count 统计 -->
+  <select id="count" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis" resultType="java.lang.Long">
+    SELECT
+      count(*) count
+    FROM
+      api_definition_his
+    <include refid="where"/>
+  </select>
+
+  <!-- getById 主键查询 -->
+  <select id="getById" parameterType="java.lang.Long" resultType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    SELECT
+      <include refid="allColumns"/>
+    FROM
+      api_definition_his
+    WHERE
+     status = 1
+     AND id = #{id}
+  </select>
+
+  <!-- getByEntity 模型查询, 要求唯一 -->
+  <select id="getByEntity" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis" resultType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    SELECT
+      <include refid="allColumns"/>
+    FROM
+      api_definition_his
+    <include refid="where"/>
+    LIMIT 1
+  </select>
+
+  <!-- list 列表查询, 不包含Blob -->
+  <select id="list" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis" resultType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    SELECT
+      <include refid="baseColumns"/>
+    FROM
+      api_definition_his
+    <include refid="where"/>
+    <if test="orderBy != null">
+    ORDER BY
+      ${orderBy}
+    </if>
+    <if test="size != null and offset != null">
+    LIMIT
+      #{offset}, #{size}
+    </if>
+  </select>
+
+  <!-- insert (选择性)插入 -->
+  <insert id="insert" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    INSERT INTO api_definition_his (
+      <include refid="selectiveColumns"/>
+    ) VALUES (
+      <include refid="selectiveValues"/>
+    )
+  </insert>
+  
+  <!-- insertBatch 全量批量插入 -->
+  <insert id="insertBatch" parameterType="java.util.List">
+    INSERT INTO api_definition_his (
+      <trim suffixOverrides=",">
+        api_code,
+        api_name,
+        api_method,
+        api_uri,
+        result_type,
+        enable_flag,
+        api_script,
+        api_script_count,
+        hump_conversion_switch,
+        sort,
+        create_by,
+        update_by,
+        remark,
+      </trim>
+    ) VALUES
+      <foreach collection="list" item="item" separator=",">
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{item.apiCode},
+        #{item.apiName},
+        #{item.apiMethod},
+        #{item.apiUri},
+        #{item.resultType},
+        #{item.enableFlag},
+        #{item.apiScript},
+        #{item.apiScriptCount},
+        #{item.humpConversionSwitch},
+        #{item.sort},
+        #{item.createBy},
+        #{item.updateBy},
+        #{item.remark},
+        </trim>
+      </foreach>
+  </insert>
+
+  <!-- updateAll 更新(带乐观锁) -->
+  <update id="updateAll" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    UPDATE
+      api_definition_his
+    SET
+      <trim suffixOverrides=",">
+        api_code = #{apiCode},
+        api_name = #{apiName},
+        api_method = #{apiMethod},
+        api_uri = #{apiUri},
+        result_type = #{resultType},
+        enable_flag = #{enableFlag},
+        api_script = #{apiScript},
+        api_script_count = #{apiScriptCount},
+        hump_conversion_switch = #{humpConversionSwitch},
+        sort = #{sort},
+        update_by = #{updateBy},
+        remark = #{remark},
+        version = version + 1,
+      </trim>
+    WHERE
+      status = 1
+      AND id = #{id}
+      AND version = #{version}
+  </update>
+
+  <!-- updateSelective 选择性更新(带乐观锁) -->
+  <update id="updateSelective" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    UPDATE
+      api_definition_his
+    SET
+      <include refid="selectiveSets"/>
+    WHERE
+      status = 1
+      AND id = #{id}
+      AND version = #{version}
+  </update>
+
+  <!-- updateSelectiveWithoutLock 选择性更新(不带乐观锁) -->
+  <update id="updateSelectiveWithoutLock" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    UPDATE
+      api_definition_his
+    SET
+      <include refid="selectiveSets"/>
+    WHERE
+      status = 1
+      AND id = #{id}
+  </update>
+
+  <!-- updateBatch 批量更新(不带乐观锁) -->
+  <update id="updateBatch" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    UPDATE api_definition_his
+    SET
+      version = version + 1,
+      <trim suffixOverrides=",">
+        api_code = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiCode} </foreach> END,
+        api_name = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiName} </foreach> END,
+        api_method = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiMethod} </foreach> END,
+        api_uri = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiUri} </foreach> END,
+        result_type = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.resultType} </foreach> END,
+        enable_flag = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.enableFlag} </foreach> END,
+        api_script = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScript} </foreach> END,
+        api_script_count = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScriptCount} </foreach> END,
+        hump_conversion_switch = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.humpConversionSwitch} </foreach> END,
+        sort = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.sort} </foreach> END,
+        update_by = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.updateBy} </foreach> END,
+        remark = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.remark} </foreach> END,
+      </trim>
+    WHERE
+      status = 1
+      AND id IN ( <foreach collection="list" item="item" separator=",">#{item.id}</foreach> )
+  </update>
+
+  <!-- delete (逻辑)删除 -->
+  <update id="delete" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis">
+    UPDATE api_definition_his
+    SET
+      status = DATE_FORMAT(NOW(6), '%Y%m%d%H%i%s%m'),
+      version = version + 1,
+      update_by = #{updateBy}
+    WHERE
+      status = 1
+      <if test="id != null">
+        AND id = #{id}
+      </if>
+      <if test="ids != null and ids.size > 0">
+        AND id IN ( <foreach collection="ids" item="item" separator=",">#{item}</foreach> )
+      </if>
+  </update>
+
+</mapper>
+

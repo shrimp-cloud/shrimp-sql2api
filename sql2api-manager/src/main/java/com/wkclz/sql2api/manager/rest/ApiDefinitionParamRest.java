@@ -1,6 +1,8 @@
 package com.wkclz.sql2api.manager.rest;
 
-import com.wkclz.sql2api.engine.domain.base.SaResult;
+import com.wkclz.common.emuns.ResultStatus;
+import com.wkclz.common.entity.Result;
+import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionParamDto;
 import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam;
 import com.wkclz.sql2api.manager.service.ApiDefinitionParamService;
@@ -22,30 +24,30 @@ public class ApiDefinitionParamRest {
     private ApiDefinitionParamService apiDefinitionParamService;
 
     @GetMapping(Routes.DEFINITION_PARAM_LIST)
-    public SaResult definitionParamList(ApiDefinitionParamDto dto) {
+    public Result definitionParamList(ApiDefinitionParamDto dto) {
         List<ApiDefinitionParam> list = apiDefinitionParamService.definitionParamList(dto);
-        return SaResult.data(list);
+        return Result.data(list);
     }
 
     @PostMapping(Routes.DEFINITION_PARAM_CREATE)
-    public SaResult definitionParamCreate(@RequestBody ApiDefinitionParam entity) {
+    public Result definitionParamCreate(@RequestBody ApiDefinitionParam entity) {
         paramCheck(entity);
-        ApiDefinitionParam ag = apiDefinitionParamService.definitionParamCreate(entity);
-        return SaResult.data(ag);
+        ApiDefinitionParam ag = apiDefinitionParamService.create(entity);
+        return Result.data(ag);
     }
     @PostMapping(Routes.DEFINITION_PARAM_UPDATE)
-    public SaResult definitionParamUpdate(@RequestBody ApiDefinitionParam entity) {
-        Assert.notNull(entity.getId(), "id can not be null");
-        Assert.notNull(entity.getVersion(), "version can not be null");
+    public Result definitionParamUpdate(@RequestBody ApiDefinitionParam entity) {
+        AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
+        AssertUtil.notNull(entity.getVersion(), ResultStatus.UPDATE_NO_VERSION.getMsg());
         paramCheck(entity);
-        ApiDefinitionParam ag = apiDefinitionParamService.definitionParamUpdate(entity);
-        return SaResult.data(ag);
+        ApiDefinitionParam ag = apiDefinitionParamService.update(entity);
+        return Result.data(ag);
     }
     @PostMapping(Routes.DEFINITION_PARAM_DELETE)
-    public SaResult definitionParamDelete(@RequestBody ApiDefinitionParam entity) {
-        Assert.notNull(entity.getId(), "id can not be null");
-        Integer d = apiDefinitionParamService.definitionParamDelete(entity);
-        return SaResult.data(d);
+    public Result definitionParamDelete(@RequestBody ApiDefinitionParam entity) {
+        AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
+        Integer d = apiDefinitionParamService.delete(entity);
+        return Result.data(d);
     }
 
     private static void paramCheck(ApiDefinitionParam entity) {

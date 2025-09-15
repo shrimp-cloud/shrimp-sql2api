@@ -1,21 +1,131 @@
 package com.wkclz.sql2api.manager.domain.entity;
 
-import com.wkclz.sql2api.engine.domain.base.SaBaseEntity;
+import com.wkclz.common.annotation.Desc;
+import com.wkclz.common.entity.BaseEntity;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+
+
+
+/**
+ * Description Create by shrimp-gen
+ * @author wangkaicun
+ * @table api_definition (API 定义) 重新生成代码会覆盖
+ */
 
 @Data
-public class ApiDefinition extends SaBaseEntity {
+@EqualsAndHashCode(callSuper = false)
+public class ApiDefinition extends BaseEntity {
 
+    /**
+     * 分类编码
+     */
+    @Desc("分类编码")
     private String groupCode;
+
+    /**
+     * API 编码
+     */
+    @Desc("API 编码")
     private String apiCode;
+
+    /**
+     * API 名称
+     */
+    @Desc("API 名称")
     private String apiName;
+
+    /**
+     * API 方法
+     */
+    @Desc("API 方法")
     private String apiMethod;
+
+    /**
+     * API 路径
+     */
+    @Desc("API 路径")
     private String apiUri;
+
+    /**
+     * 返回值类型,OBJECT/LIST/PAGE
+     */
+    @Desc("返回值类型,OBJECT/LIST/PAGE")
     private String resultType;
+
+    /**
+     * 启用状态
+     */
+    @Desc("启用状态")
     private Integer enableFlag;
+
+    /**
+     * API 脚本
+     */
+    @Desc("API 脚本")
     private String apiScript;
+
+    /**
+     * API 脚本-COUNT
+     */
+    @Desc("API 脚本-COUNT")
     private String apiScriptCount;
+
+    /**
+     * 驼峰转换开关
+     */
+    @Desc("驼峰转换开关")
     private Integer humpConversionSwitch;
 
 
+    public static ApiDefinition copy(ApiDefinition source, ApiDefinition target) {
+        if (target == null ) { target = new ApiDefinition();}
+        if (source == null) { return target; }
+        target.setId(source.getId());
+        target.setGroupCode(source.getGroupCode());
+        target.setApiCode(source.getApiCode());
+        target.setApiName(source.getApiName());
+        target.setApiMethod(source.getApiMethod());
+        target.setApiUri(source.getApiUri());
+        target.setResultType(source.getResultType());
+        target.setEnableFlag(source.getEnableFlag());
+        target.setApiScript(source.getApiScript());
+        target.setApiScriptCount(source.getApiScriptCount());
+        target.setHumpConversionSwitch(source.getHumpConversionSwitch());
+        target.setSort(source.getSort());
+        target.setCreateTime(source.getCreateTime());
+        target.setCreateBy(source.getCreateBy());
+        target.setUpdateTime(source.getUpdateTime());
+        target.setUpdateBy(source.getUpdateBy());
+        target.setRemark(source.getRemark());
+        target.setVersion(source.getVersion());
+        return target;
+    }
+
+    public static ApiDefinition copyIfNotNull(ApiDefinition source, ApiDefinition target) {
+        if (target == null ) { target = new ApiDefinition();}
+        if (source == null) { return target; }
+        if (source.getId() != null) { target.setId(source.getId()); }
+        if (source.getGroupCode() != null) { target.setGroupCode(source.getGroupCode()); }
+        if (source.getApiCode() != null) { target.setApiCode(source.getApiCode()); }
+        if (source.getApiName() != null) { target.setApiName(source.getApiName()); }
+        if (source.getApiMethod() != null) { target.setApiMethod(source.getApiMethod()); }
+        if (source.getApiUri() != null) { target.setApiUri(source.getApiUri()); }
+        if (source.getResultType() != null) { target.setResultType(source.getResultType()); }
+        if (source.getEnableFlag() != null) { target.setEnableFlag(source.getEnableFlag()); }
+        if (source.getApiScript() != null) { target.setApiScript(source.getApiScript()); }
+        if (source.getApiScriptCount() != null) { target.setApiScriptCount(source.getApiScriptCount()); }
+        if (source.getHumpConversionSwitch() != null) { target.setHumpConversionSwitch(source.getHumpConversionSwitch()); }
+        if (source.getSort() != null) { target.setSort(source.getSort()); }
+        if (source.getCreateTime() != null) { target.setCreateTime(source.getCreateTime()); }
+        if (source.getCreateBy() != null) { target.setCreateBy(source.getCreateBy()); }
+        if (source.getUpdateTime() != null) { target.setUpdateTime(source.getUpdateTime()); }
+        if (source.getUpdateBy() != null) { target.setUpdateBy(source.getUpdateBy()); }
+        if (source.getRemark() != null) { target.setRemark(source.getRemark()); }
+        if (source.getVersion() != null) { target.setVersion(source.getVersion()); }
+        return target;
+    }
+
 }
+

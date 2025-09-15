@@ -18,6 +18,21 @@
             <groupId>com.wkclz.sql2api</groupId>
             <artifactId>sql2api-manager</artifactId>
         </dependency>
+
+
+        <dependency>
+            <groupId>com.wkclz.auth</groupId>
+            <artifactId>auth-cas</artifactId>
+            <version>4.0.0-SNAPSHOT</version>
+        </dependency>
+
+
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
