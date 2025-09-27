@@ -3,7 +3,7 @@ package com.wkclz.sql2api.manager.rest;
 import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.entity.Result;
 import com.wkclz.common.utils.AssertUtil;
-import com.wkclz.mybatis.base.PageData;
+import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto;
 import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
 import com.wkclz.sql2api.manager.service.ApiDefinitionService;

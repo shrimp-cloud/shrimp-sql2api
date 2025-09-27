@@ -1,19 +1,16 @@
 package com.wkclz.sql2api.manager.service;
 
-import com.wkclz.mybatis.base.PageData;
-import com.wkclz.mybatis.base.PageQuery;
-import com.wkclz.sql2api.manager.dao.ApiDefinitionMapper;
-import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
 import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.exception.UserException;
 import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.mybatis.base.BaseService;
+import com.wkclz.mybatis.base.PageQuery;
+import com.wkclz.mybatis.bean.PageData;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionMapper;
+import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto;
+import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Description Create by shrimp-gen
