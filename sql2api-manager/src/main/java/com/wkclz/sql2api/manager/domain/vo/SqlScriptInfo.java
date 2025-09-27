@@ -17,7 +17,7 @@ public class SqlScriptInfo {
     private String tableName;
 
     // 脚本
-    List<String> scripts;
+    private String script;
 
 
 }

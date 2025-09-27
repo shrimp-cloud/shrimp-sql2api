@@ -4,6 +4,7 @@ import com.wkclz.sql2api.manager.dao.SchemaMapper;
 import com.wkclz.sql2api.manager.domain.vo.SqlScriptInfo;
 import com.wkclz.sql2api.manager.domain.vo.TableInfoPo;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.ibatis.builder.StaticSqlSource;
 import org.apache.ibatis.mapping.MappedStatement;
 import org.apache.ibatis.mapping.SqlCommandType;
@@ -17,10 +18,8 @@ import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
-import org.springframework.util.CollectionUtils;
 import org.springframework.util.DigestUtils;
 import org.springframework.util.StreamUtils;
-import org.springframework.util.StringUtils;
 
 import javax.sql.DataSource;
 import java.io.IOException;
@@ -97,22 +96,19 @@ public class DatabaseInitRunner implements ApplicationRunner {
 
         for (Resource resource : resources) {
             try (InputStream inputStream = resource.getInputStream()) {
-                // 从文件中获取脚本
-                SqlScriptInfo info = new SqlScriptInfo();
-                infos.add(info);
-                String filename = resource.getFilename();
-                info.setFileName(filename);
-                info.setTableName(filename.substring(0, filename.indexOf(".")));
-                info.setType(filename.endsWith(".ddl.sql") ? "ddl" : "dml");
-
                 String script = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
                 String[] splitStrs = script.split(";");
-                List<String> scripts = new ArrayList<>();
-                info.setScripts(scripts);
                 for (String split : splitStrs) {
+                    SqlScriptInfo info = new SqlScriptInfo();
+                    infos.add(info);
+
+                    String filename = resource.getFilename();
+                    info.setFileName(filename);
+                    info.setTableName(filename.substring(0, filename.indexOf(".")));
+                    info.setType(filename.endsWith(".ddl.sql") ? "ddl" : "dml");
                     split = split.replaceAll("\\s+", " ").trim();
                     if (!split.isEmpty()) {
-                        scripts.add(script);
+                        info.setScript(split.trim());
                     }
                 }
             }
@@ -138,7 +134,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
                 throw new RuntimeException("数据库连接已关闭!");
             }
             String tableSchema = connection.getCatalog();
-            if (StringUtils.hasLength(tableSchema)) {
+            if (StringUtils.isNotBlank(tableSchema)) {
                 return tableSchema;
             }
             DatabaseMetaData metaData = connection.getMetaData();
@@ -157,14 +153,14 @@ public class DatabaseInitRunner implements ApplicationRunner {
 
     // 创建表
     private void execCreateTableDdl(SqlScriptInfo info, List<String> notExistTables) {
-        if (info == null || !"ddl".equals(info.getType()) || CollectionUtils.isEmpty(info.getScripts())) {
+        if (info == null || !"ddl".equals(info.getType()) || org.apache.commons.lang3.StringUtils.isBlank(info.getScript())) {
             return;
         }
         String tableName = info.getTableName();
         if (!notExistTables.contains(tableName)) {
             return;
         }
-        String ddl = info.getScripts().getFirst();
+        String ddl = info.getScript();
         String md5 = DigestUtils.md5DigestAsHex(ddl.getBytes(StandardCharsets.UTF_8));
         String statementId = "dynamic.ddl." + tableName + "." + md5;
         Configuration configuration = sqlSession.getConfiguration();
@@ -183,33 +179,33 @@ public class DatabaseInitRunner implements ApplicationRunner {
 
     // 初始化数据
     private void execInsertDml(SqlScriptInfo info, List<String> notExistTables) {
-        if (!"dml".equals(info.getType()) || CollectionUtils.isEmpty(info.getScripts())) {
+        if (!"dml".equals(info.getType()) || StringUtils.isBlank(info.getScript())) {
             return;
         }
-        List<String> scripts = info.getScripts();
-        for (String dml : scripts) {
-            // 已经存在的表，不再初始化数据
-            if (!notExistTables.contains(info.getTableName())) {
-                continue;
-            }
 
-            // 初始化数据
-            String fileName = info.getFileName();
-            String md5 = DigestUtils.md5DigestAsHex(dml.getBytes(StandardCharsets.UTF_8));
-            String statementId = "dynamic.dml." + fileName + "." + md5;
-            Configuration configuration = sqlSession.getConfiguration();
-            SqlSource sqlSource = new StaticSqlSource(configuration, dml);
-            MappedStatement.Builder statementBuilder = new MappedStatement.Builder(
-                configuration,
-                statementId,
-                sqlSource,
-                SqlCommandType.UPDATE
-            );
-            MappedStatement statement = statementBuilder.build();
-            configuration.addMappedStatement(statement);
-            sqlSession.update(statementId);
-            log.info("exec dml: {}.{}", fileName, md5);
+        // 已经存在的表，不再初始化数据
+        if (!notExistTables.contains(info.getTableName())) {
+            return;
         }
+
+        String dml = info.getScript();
+
+        // 初始化数据
+        String fileName = info.getFileName();
+        String md5 = DigestUtils.md5DigestAsHex(dml.getBytes(StandardCharsets.UTF_8));
+        String statementId = "dynamic.dml." + fileName + "." + md5;
+        Configuration configuration = sqlSession.getConfiguration();
+        SqlSource sqlSource = new StaticSqlSource(configuration, dml);
+        MappedStatement.Builder statementBuilder = new MappedStatement.Builder(
+            configuration,
+            statementId,
+            sqlSource,
+            SqlCommandType.UPDATE
+        );
+        MappedStatement statement = statementBuilder.build();
+        configuration.addMappedStatement(statement);
+        sqlSession.update(statementId);
+        log.info("exec dml: {}.{}", fileName, md5);
     }
 
 }
