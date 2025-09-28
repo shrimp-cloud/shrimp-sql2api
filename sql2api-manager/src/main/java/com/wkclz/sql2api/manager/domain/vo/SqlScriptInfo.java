@@ -1,8 +1,7 @@
 package com.wkclz.sql2api.manager.domain.vo;
 
+import com.wkclz.mybatis.bean.TableInfo;
 import lombok.Data;
-
-import java.util.List;
 
 @Data
 public class SqlScriptInfo {
@@ -18,6 +17,10 @@ public class SqlScriptInfo {
 
     // 脚本
     private String script;
+
+
+    // 如果 DDL 是一个表
+    private TableInfo tableInfo;;
 
 
 }

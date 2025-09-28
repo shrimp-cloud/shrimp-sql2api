@@ -1,9 +1,12 @@
 package com.wkclz.sql2api.manager.config;
 
+import com.wkclz.mybatis.bean.TableInfo;
+import com.wkclz.mybatis.helper.SqlHelper;
 import com.wkclz.sql2api.manager.dao.SchemaMapper;
 import com.wkclz.sql2api.manager.domain.vo.SqlScriptInfo;
 import com.wkclz.sql2api.manager.domain.vo.TableInfoPo;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.ibatis.builder.StaticSqlSource;
 import org.apache.ibatis.mapping.MappedStatement;
@@ -100,16 +103,36 @@ public class DatabaseInitRunner implements ApplicationRunner {
                 String[] splitStrs = script.split(";");
                 for (String split : splitStrs) {
                     SqlScriptInfo info = new SqlScriptInfo();
-                    infos.add(info);
 
                     String filename = resource.getFilename();
                     info.setFileName(filename);
-                    info.setTableName(filename.substring(0, filename.indexOf(".")));
-                    info.setType(filename.endsWith(".ddl.sql") ? "ddl" : "dml");
+
                     split = split.replaceAll("\\s+", " ").trim();
-                    if (!split.isEmpty()) {
-                        info.setScript(split.trim());
+                    if (split.isEmpty()) {
+                        continue;
                     }
+                    info.setScript(split);
+
+                    // 创建表
+                    if (split.startsWith("CREATE TABLE") || split.startsWith("create table")) {
+                        info.setType("ddl");
+                        try {
+                            TableInfo tableInfo = SqlHelper.getTableInfo(split);
+                            info.setTableInfo(tableInfo);
+                            info.setTableName(tableInfo.getTableName());
+                        } catch (Exception e) {
+                            log.warn("{} is not a valid DDL script!", split);
+                        }
+                    }
+
+                    // 插入数据
+                    if (split.startsWith("INSERT") || split.startsWith("insert")) {
+                        info.setType("dml");
+                        // 解析表结构
+                    }
+
+
+                    infos.add(info);
                 }
             }
         }
