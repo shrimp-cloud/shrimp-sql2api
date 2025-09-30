@@ -1,10 +1,9 @@
 package com.wkclz.sql2api.manager.config;
 
-import com.wkclz.mybatis.bean.TableInfo;
-import com.wkclz.mybatis.helper.SqlHelper;
-import com.wkclz.sql2api.manager.dao.SchemaMapper;
 import com.wkclz.sql2api.manager.domain.vo.SqlScriptInfo;
 import com.wkclz.sql2api.manager.domain.vo.TableInfoPo;
+import com.wkclz.sql2api.manager.helper.DatabaseUpdateHelper;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -14,27 +13,14 @@ import org.apache.ibatis.mapping.SqlCommandType;
 import org.apache.ibatis.mapping.SqlSource;
 import org.apache.ibatis.session.Configuration;
 import org.apache.ibatis.session.SqlSession;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
 import org.springframework.util.DigestUtils;
-import org.springframework.util.StreamUtils;
 
-import javax.sql.DataSource;
-import java.io.IOException;
-import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.sql.Connection;
-import java.sql.DatabaseMetaData;
-import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * @author shrimp
@@ -44,13 +30,11 @@ import java.util.regex.Pattern;
 @AutoConfigureAfter(SqlSession.class)
 public class DatabaseInitRunner implements ApplicationRunner {
 
-    @Autowired
+    @Resource
+    private DatabaseUpdateHelper databaseUpdateHelper;
+    @Resource
     private SqlSession sqlSession;
-    @Autowired
-    private DataSource dataSource;
-    @Autowired
-    private SchemaMapper schemaMapper;
-    @Autowired
+    @Resource
     private Sql2ApiManagerConfig sql2ApiManagerConfig;
 
     @Override
@@ -63,7 +47,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
         }
 
         // 获取所有 DDL 脚本
-        List<SqlScriptInfo> scripts = scanDdlScripts();
+        List<SqlScriptInfo> scripts = DatabaseUpdateHelper.scanSqlScripts();
         if (scripts.isEmpty()) {
             log.debug("tables can not be scan!");
             return;
@@ -90,88 +74,11 @@ public class DatabaseInitRunner implements ApplicationRunner {
         log.info("init tables and data  success!");
     }
 
-    // 扫描所有脚本文件
-    private List<SqlScriptInfo> scanDdlScripts() throws IOException {
-        // 读取所有文件
-        PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
-        Resource[] resources = resolver.getResources("classpath*:sql-script/*.sql");
-        List<SqlScriptInfo> infos = new ArrayList<>();
-
-        for (Resource resource : resources) {
-            try (InputStream inputStream = resource.getInputStream()) {
-                String script = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
-                String[] splitStrs = script.split(";");
-                for (String split : splitStrs) {
-                    SqlScriptInfo info = new SqlScriptInfo();
-
-                    String filename = resource.getFilename();
-                    info.setFileName(filename);
-
-                    split = split.replaceAll("\\s+", " ").trim();
-                    if (split.isEmpty()) {
-                        continue;
-                    }
-                    info.setScript(split);
-
-                    // 创建表
-                    if (split.startsWith("CREATE TABLE") || split.startsWith("create table")) {
-                        info.setType("ddl");
-                        try {
-                            TableInfo tableInfo = SqlHelper.getTableInfo(split);
-                            info.setTableInfo(tableInfo);
-                            info.setTableName(tableInfo.getTableName());
-                        } catch (Exception e) {
-                            log.warn("{} is not a valid DDL script!", split);
-                        }
-                    }
-
-                    // 插入数据
-                    if (split.startsWith("INSERT") || split.startsWith("insert")) {
-                        info.setType("dml");
-                        // 解析表结构
-                    }
-
-
-                    infos.add(info);
-                }
-            }
-        }
-        return infos;
-    }
-
     // 获取已经存在的表
     private List<String> getNotExistTables(List<String> tableNames) {
-        TableInfoPo po = new TableInfoPo();
-        po.setTableSchema(getTableSchema());
-        po.setTableNames(tableNames);
-        List<TableInfoPo> tables = schemaMapper.getTables(po);
-        List<String> existTables = tables.stream().map(TableInfoPo::getTableName).toList();
-        return tableNames.stream().filter(t -> !existTables.contains(t)).toList();
-    }
-
-    // 获取数据库名
-    private String getTableSchema() {
-        try {
-            Connection connection = dataSource.getConnection();
-            if (connection.isClosed()) {
-                throw new RuntimeException("数据库连接已关闭!");
-            }
-            String tableSchema = connection.getCatalog();
-            if (StringUtils.isNotBlank(tableSchema)) {
-                return tableSchema;
-            }
-            DatabaseMetaData metaData = connection.getMetaData();
-            String datasourceUrl = metaData.getURL();
-            Pattern pattern = Pattern.compile("jdbc:mysql://[^/]+/([^ ?/]+)");
-            Matcher matcher = pattern.matcher(datasourceUrl);
-            if (matcher.find()) {
-                return matcher.group(1);
-            } else {
-                throw new RuntimeException("未从数据库连接信息中发现数据库名,请联系开发者!");
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("无法从默认数据源中获取数据库连接信息: " + e.getMessage());
-        }
+        List<TableInfoPo> existTables = databaseUpdateHelper.getTables(tableNames);
+        List<String> existTableNames = existTables.stream().map(TableInfoPo::getTableName).toList();
+        return tableNames.stream().filter(t -> !existTableNames.contains(t)).toList();
     }
 
     // 创建表
