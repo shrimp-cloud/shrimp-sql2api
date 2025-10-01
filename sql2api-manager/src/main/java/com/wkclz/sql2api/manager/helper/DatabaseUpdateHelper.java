@@ -1,7 +1,10 @@
 package com.wkclz.sql2api.manager.helper;
 
 import com.wkclz.common.exception.SysException;
+import com.wkclz.mybatis.bean.ColumnInfo;
+import com.wkclz.mybatis.bean.IndexInfo;
 import com.wkclz.mybatis.bean.TableInfo;
+import com.wkclz.mybatis.bean.UpdateInfo;
 import com.wkclz.mybatis.helper.SqlHelper;
 import com.wkclz.sql2api.manager.dao.SchemaMapper;
 import com.wkclz.sql2api.manager.domain.vo.SqlScriptInfo;
@@ -22,8 +25,10 @@ import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * @author shrimp
@@ -56,18 +61,24 @@ public class DatabaseUpdateHelper {
                 String script = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
                 String[] splitStrs = script.split(";");
                 for (String split : splitStrs) {
-                    SqlScriptInfo info = new SqlScriptInfo();
-
-                    String filename = resource.getFilename();
-                    info.setFileName(filename);
-
                     split = split.replaceAll("\\s+", " ").trim();
                     if (split.isEmpty()) {
                         continue;
                     }
+
+                    SqlScriptInfo info = new SqlScriptInfo();
+                    info.setFileName(resource.getFilename());
                     info.setScript(split);
 
-                    // 创建表
+                    // DML
+                    if (split.startsWith("INSERT") || split.startsWith("insert")) {
+                        info.setType("dml");
+                        UpdateInfo updateInfo = SqlHelper.getUpdateInfo(split);
+                        info.setTableName(updateInfo.getTableName());
+                        info.setUpdateInfo(updateInfo);
+                    }
+
+                    // DDL
                     if (split.startsWith("CREATE TABLE") || split.startsWith("create table")) {
                         info.setType("ddl");
                         try {
@@ -77,12 +88,6 @@ public class DatabaseUpdateHelper {
                         } catch (Exception e) {
                             log.warn("{} is not a valid DDL script!", split);
                         }
-                    }
-
-                    // 插入数据
-                    if (split.startsWith("INSERT") || split.startsWith("insert")) {
-                        info.setType("dml");
-                        // 解析表结构
                     }
                     infos.add(info);
                 }
@@ -94,12 +99,36 @@ public class DatabaseUpdateHelper {
     }
 
 
-    public List<TableInfoPo> getTables(List<String> tablenames) {
+    public List<TableInfo> getTables(List<String> tablenames) {
         TableInfoPo po = new TableInfoPo();
         po.setTableSchema(getTableSchema());
         po.setTableNames(tablenames);
-        List<TableInfoPo> tables = schemaMapper.getTables(po);
-        // TODO 还需要获得具体的表结构
+        List<TableInfo> tables = schemaMapper.getTables(po);
+        List<ColumnInfo> columns = schemaMapper.getColumns(po);
+        List<IndexInfo> indexs = schemaMapper.getIndexs(po);
+
+        for (TableInfo table : tables) {
+            // 字段
+            List<ColumnInfo> cs = columns.stream()
+                .filter(t -> t.getTableName().equals(table.getTableName()))
+                .collect(Collectors.toList());
+            table.setColumns(cs);
+            // 索引筛选
+            List<IndexInfo> is = indexs.stream()
+                .filter(t -> t.getTableName().equals(table.getTableName()))
+                .toList();
+            // 索引分组
+            Map<String, List<IndexInfo>> idxs = is.stream().collect(Collectors.groupingBy(IndexInfo::getIndexName));
+            // 索引合并
+            List<IndexInfo> mergedIdx = idxs.values().stream().map(ii -> {
+                IndexInfo idx = ii.getFirst();
+                List<String> cc = ii.stream().map(IndexInfo::getColumnName).collect(Collectors.toList());
+                idx.setColumns(cc);
+                idx.setColumns(null);
+                return idx;
+            }).toList();
+            table.setIndexs(mergedIdx);
+        }
         return tables;
     }
 
