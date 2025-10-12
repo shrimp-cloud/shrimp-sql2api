@@ -14,6 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.StreamUtils;
 
 import javax.sql.DataSource;
@@ -83,6 +84,8 @@ public class DatabaseUpdateHelper {
                         info.setType("ddl");
                         try {
                             TableInfo tableInfo = SqlHelper.getTableInfo(split);
+                            formatColumns(tableInfo.getColumns());
+
                             info.setTableInfo(tableInfo);
                             info.setTableName(tableInfo.getTableName());
                         } catch (Exception e) {
@@ -106,6 +109,8 @@ public class DatabaseUpdateHelper {
         List<TableInfo> tables = schemaMapper.getTables(po);
         List<ColumnInfo> columns = schemaMapper.getColumns(po);
         List<IndexInfo> indexs = schemaMapper.getIndexs(po);
+
+        formatColumns(columns);
 
         for (TableInfo table : tables) {
             // 字段
@@ -160,4 +165,36 @@ public class DatabaseUpdateHelper {
     }
 
 
+
+    private static void formatColumns(List<ColumnInfo> columns) {
+        if (CollectionUtils.isEmpty(columns)) {
+            return;
+        }
+        for (ColumnInfo column : columns) {
+            if (column.getAutoIncrement() == null) {
+                column.setAutoIncrement(false);
+            }
+            if (column.getUnsigned() == null) {
+                column.setUnsigned(false);
+            }
+            if (column.getNotNull() == null) {
+                column.setNotNull(false);
+            }
+            if (column.getOnUpdate() == null) {
+                column.setOnUpdate(0);
+            }
+            if ("text".equals(column.getDataType())) {
+                column.setLength(null);
+            }
+            if ("longtext".equals(column.getDataType())) {
+                column.setLength(null);
+            }
+            if ("int".equals(column.getDataType()) && column.getLength() == null) {
+                column.setLength(11L);
+            }
+            if ("bigint".equals(column.getDataType()) && column.getLength() == null) {
+                column.setLength(20L);
+            }
+        }
+    }
 }
