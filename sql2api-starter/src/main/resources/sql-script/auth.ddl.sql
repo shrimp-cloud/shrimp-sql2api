@@ -451,11 +451,11 @@ CREATE TABLE `auth_user` (
   `version` int NOT NULL DEFAULT '0' COMMENT '版本号',
   `status` bigint unsigned NOT NULL DEFAULT '1' COMMENT 'status',
   PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `user_code` (`user_code`) USING BTREE,
+  UNIQUE KEY `username` (`username`) USING BTREE,
   KEY `nickname` (`nickname`) USING BTREE,
   KEY `gender` (`gender`) USING BTREE,
-  KEY `username` (`username`) USING BTREE,
-  KEY `dept_code` (`dept_code`) USING BTREE,
-  KEY `user_code` (`user_code`) USING BTREE
+  KEY `dept_code` (`dept_code`) USING BTREE
 ) ENGINE=InnoDB COMMENT='用户';
 
 CREATE TABLE `auth_user_auth` (

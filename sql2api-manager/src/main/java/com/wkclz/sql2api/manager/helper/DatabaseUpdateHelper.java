@@ -129,7 +129,7 @@ public class DatabaseUpdateHelper {
                 IndexInfo idx = ii.getFirst();
                 List<String> cc = ii.stream().map(IndexInfo::getColumnName).collect(Collectors.toList());
                 idx.setColumns(cc);
-                idx.setColumns(null);
+                idx.setColumnName(null);
                 return idx;
             }).toList();
             table.setIndexs(mergedIdx);
