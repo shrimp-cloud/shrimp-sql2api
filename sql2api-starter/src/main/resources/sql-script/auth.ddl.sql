@@ -46,16 +46,16 @@ CREATE TABLE `auth_api` (
 
 CREATE TABLE `auth_api_mock` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `api_code` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '路由映射编码',
-  `mock_param` varchar(4096) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mock参数',
-  `mock_body` varchar(4095) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mock请求体',
-  `mock_result` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Mock结果',
+  `api_code` varchar(31) DEFAULT NULL COMMENT '路由映射编码',
+  `mock_param` varchar(4096) DEFAULT NULL COMMENT 'Mock参数',
+  `mock_body` varchar(4095) DEFAULT NULL COMMENT 'Mock请求体',
+  `mock_result` longtext COMMENT 'Mock结果',
   `sort` int NOT NULL DEFAULT '0' COMMENT '排序',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '创建人',
+  `create_by` varchar(31) DEFAULT NULL COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '更新人',
-  `remark` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
+  `update_by` varchar(31) DEFAULT NULL COMMENT '更新人',
+  `remark` varchar(255) DEFAULT NULL COMMENT '备注',
   `version` int NOT NULL DEFAULT '0' COMMENT '版本号',
   `status` bigint unsigned NOT NULL DEFAULT '1' COMMENT 'status',
   PRIMARY KEY (`id`) USING BTREE,
@@ -106,7 +106,7 @@ CREATE TABLE `auth_audit_log` (
   KEY `batch_no` (`batch_no`) USING BTREE,
   KEY `create_by` (`create_by`) USING BTREE,
   KEY `create_time` (`create_time`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='审计日志';
+) ENGINE=InnoDB COMMENT='审计日志';
 
 CREATE TABLE `auth_department` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
@@ -134,13 +134,13 @@ CREATE TABLE `auth_department` (
 CREATE TABLE `auth_login_log` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
-  `user_code` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '用户编码',
+  `user_code` varchar(31) DEFAULT '' COMMENT '用户编码',
   `username` varchar(31) DEFAULT NULL COMMENT '用户名',
   `login_name` varchar(63) DEFAULT NULL COMMENT '登录名',
   `login_ip` varchar(63) DEFAULT NULL COMMENT '登录IP',
   `login_status` int DEFAULT '0' COMMENT '登录状态【1:成功，0：失败】',
-  `user_agent` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'UserAgent',
-  `session_id` varchar(63) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '会话ID',
+  `user_agent` varchar(255) DEFAULT NULL COMMENT 'UserAgent',
+  `session_id` varchar(63) DEFAULT NULL COMMENT '会话ID',
   `expiration` datetime DEFAULT NULL COMMENT '强制过期时间',
   `sort` int NOT NULL DEFAULT '0' COMMENT '排序',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -164,7 +164,7 @@ CREATE TABLE `auth_metadata` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `meta_code` varchar(31) DEFAULT NULL COMMENT '元数据编码',
-  `meta_name` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '元数据名称',
+  `meta_name` varchar(31) DEFAULT NULL COMMENT '元数据名称',
   `meta_script` varchar(4095) DEFAULT NULL COMMENT '元数据脚本(优先级低)',
   `meta_data` varchar(4095) DEFAULT NULL COMMENT '元数据数组(优先于脚本)',
   `sort` int NOT NULL DEFAULT '0' COMMENT '排序',
@@ -225,12 +225,12 @@ CREATE TABLE `auth_request_log` (
   `request_uri` varchar(255) DEFAULT NULL COMMENT '请求 URI',
   `query_string` varchar(1023) DEFAULT NULL COMMENT '查询内容',
   `request_body` longtext COMMENT '请求体',
-  `response_body` longtext COLLATE utf8mb4_unicode_ci COMMENT '响应体',
+  `response_body` longtext COMMENT '响应体',
   `http_status` int DEFAULT NULL COMMENT '响应状态',
   `location` varchar(63) DEFAULT NULL COMMENT '地区',
   `isp` varchar(31) DEFAULT NULL COMMENT 'ISP运营商',
   `token` varchar(511) DEFAULT NULL COMMENT '用户token',
-  `user_code` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '用户编码',
+  `user_code` varchar(31) DEFAULT NULL COMMENT '用户编码',
   `username` varchar(31) DEFAULT NULL COMMENT '用户名',
   `nickname` varchar(31) DEFAULT NULL COMMENT '用户昵称',
   `cost_time` bigint DEFAULT NULL COMMENT '耗时',
@@ -322,7 +322,7 @@ CREATE TABLE `auth_role_data` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `meta_code` varchar(31) DEFAULT NULL COMMENT '元数据编码',
-  `role_code` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '角色编码',
+  `role_code` varchar(31) DEFAULT NULL COMMENT '角色编码',
   `data_code` varchar(31) DEFAULT NULL COMMENT '数据编码',
   `data_desc` varchar(31) DEFAULT NULL COMMENT '数据描述',
   `sort` int NOT NULL DEFAULT '0' COMMENT '排序',
@@ -435,9 +435,9 @@ CREATE TABLE `auth_tenant_seo` (
 CREATE TABLE `auth_user` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `user_code` varchar(31) NOT NULL DEFAULT '' COMMENT '用户编码',
-  `username` varchar(63) DEFAULT NULL COMMENT '用户名',
+  `username` varchar(63) NOT NULL DEFAULT '' COMMENT '用户名',
   `nickname` varchar(63) DEFAULT NULL COMMENT '昵称',
-  `dept_code` varchar(31) COLLATE utf8mb4_unicode_ci DEFAULT 'root' COMMENT '部门编码',
+  `dept_code` varchar(31) NOT NULL DEFAULT 'root' COMMENT '部门编码',
   `gender` int DEFAULT NULL COMMENT '性别(0未知1男2女)',
   `birthday` datetime DEFAULT NULL COMMENT '生日',
   `avatar` varchar(255) DEFAULT NULL COMMENT '头像',
@@ -454,13 +454,13 @@ CREATE TABLE `auth_user` (
   KEY `nickname` (`nickname`) USING BTREE,
   KEY `gender` (`gender`) USING BTREE,
   KEY `username` (`username`) USING BTREE,
-  KEY `dept_code` (`dept_code`),
-  KEY `user_code` (`user_code`)
+  KEY `dept_code` (`dept_code`) USING BTREE,
+  KEY `user_code` (`user_code`) USING BTREE
 ) ENGINE=InnoDB COMMENT='用户';
 
 CREATE TABLE `auth_user_auth` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `user_code` varchar(31) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '用户编码',
+  `user_code` varchar(31) NOT NULL DEFAULT '' COMMENT '用户编码',
   `username` varchar(63) DEFAULT NULL COMMENT '用户名',
   `mobile` varchar(15) DEFAULT NULL COMMENT '手机号（登录）',
   `email` varchar(63) DEFAULT NULL COMMENT '邮箱（登录）',
