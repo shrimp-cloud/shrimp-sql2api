@@ -11,10 +11,17 @@ import com.wkclz.sql2api.manager.domain.vo.SqlScriptInfo;
 import com.wkclz.sql2api.manager.domain.vo.TableInfoPo;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.ibatis.builder.StaticSqlSource;
+import org.apache.ibatis.mapping.MappedStatement;
+import org.apache.ibatis.mapping.SqlCommandType;
+import org.apache.ibatis.mapping.SqlSource;
+import org.apache.ibatis.session.Configuration;
+import org.apache.ibatis.session.SqlSession;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.DigestUtils;
 import org.springframework.util.StreamUtils;
 
 import javax.sql.DataSource;
@@ -102,6 +109,7 @@ public class DatabaseUpdateHelper {
     }
 
 
+    // 获取表清单
     public List<TableInfo> getTables(List<String> tablenames) {
         TableInfoPo po = new TableInfoPo();
         po.setTableSchema(getTableSchema());
@@ -138,7 +146,6 @@ public class DatabaseUpdateHelper {
     }
 
 
-
     // 获取数据库名
     private String getTableSchema() {
         try {
@@ -165,7 +172,7 @@ public class DatabaseUpdateHelper {
     }
 
 
-
+    // 将 ColumnInfo 的内容规范化，格式化
     private static void formatColumns(List<ColumnInfo> columns) {
         if (CollectionUtils.isEmpty(columns)) {
             return;
@@ -197,4 +204,193 @@ public class DatabaseUpdateHelper {
             }
         }
     }
+
+
+
+    /**
+     * 生成添加列的SQL语句
+     * @param tableName 表名
+     * @param column 列信息
+     * @return ADD COLUMN语句
+     */
+    public static String generateAddColumnSql(String tableName, ColumnInfo column) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("ALTER TABLE `").append(tableName).append("` ");
+        sql.append("ADD COLUMN `").append(column.getColumnName()).append("` ");
+        sql.append(column.getDataType());
+
+        // 添加长度（如果有的话）
+        if (column.getLength() != null) {
+            sql.append("(").append(column.getLength()).append(")");
+        }
+
+        // 添加UNSIGNED（如果需要）
+        if (column.getUnsigned()) {
+            sql.append(" UNSIGNED");
+        }
+
+        // 添加是否可为空
+        if (column.getNotNull()) {
+            sql.append(" NOT NULL");
+        }
+
+        // 添加默认值
+        if (column.getDefaultValue() != null) {
+            sql.append(" DEFAULT '").append(column.getDefaultValue()).append("'");
+        }
+
+        // 添加注释
+        if (column.getColumnComment() != null) {
+            sql.append(" COMMENT '").append(column.getColumnComment()).append("'");
+        }
+
+        // 添加自增（如果需要）
+        if (column.getAutoIncrement()) {
+            sql.append(" AUTO_INCREMENT");
+        }
+
+        return sql.toString();
+    }
+
+    /**
+     * 生成修改列的SQL语句
+     * @param tableName 表名
+     * @param column 列信息
+     * @return MODIFY COLUMN语句
+     */
+    public static String generateModifyColumnSql(String tableName, ColumnInfo column) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("ALTER TABLE `").append(tableName).append("` ");
+        sql.append("MODIFY COLUMN `").append(column.getColumnName()).append("` ");
+        sql.append(column.getDataType());
+
+        // 添加长度（如果有的话）
+        if (column.getLength() != null) {
+            sql.append("(").append(column.getLength()).append(")");
+        }
+
+        // 添加UNSIGNED（如果需要）
+        if (column.getUnsigned()) {
+            sql.append(" UNSIGNED");
+        }
+
+        // 添加是否可为空
+        if (column.getNotNull()) {
+            sql.append(" NOT NULL");
+        } else {
+            sql.append(" NULL");
+        }
+
+        // 添加默认值
+        if (column.getDefaultValue() != null) {
+            sql.append(" DEFAULT '").append(column.getDefaultValue()).append("'");
+        }
+
+        // 添加注释
+        if (column.getColumnComment() != null) {
+            sql.append(" COMMENT '").append(column.getColumnComment()).append("'");
+        }
+
+        // 添加自增（如果需要）
+        if (column.getAutoIncrement()) {
+            sql.append(" AUTO_INCREMENT");
+        }
+
+        return sql.toString();
+    }
+
+    /**
+     * 生成删除列的SQL语句
+     * @param tableName 表名
+     * @param columnName 列名
+     * @return DROP COLUMN语句
+     */
+    public static String generateDropColumnSql(String tableName, String columnName) {
+        return "ALTER TABLE `" + tableName + "` DROP COLUMN `" + columnName + "`";
+    }
+
+    /**
+     * 生成添加索引的SQL语句
+     * @param tableName 表名
+     * @param indexName 索引名
+     * @param indexColumns 索引列信息
+     * @return ADD INDEX语句
+     */
+    public static String generateAddIndexSql(String tableName, String indexName, IndexInfo indexColumns) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("ALTER TABLE `").append(tableName).append("` ");
+
+        // 判断是否是唯一索引
+        Boolean nonUnique = indexColumns.getNonUnique() == 1;
+        if (!nonUnique) {
+            sql.append("ADD UNIQUE INDEX `").append(indexName).append("` ");
+        } else {
+            sql.append("ADD INDEX `").append(indexName).append("` ");
+        }
+
+        // 添加索引列
+        sql.append("(");
+        sql.append(String.join(",", indexColumns.getColumns()));
+        sql.append(")");
+        if (StringUtils.isNotBlank(indexColumns.getType())) {
+            sql.append(" USING ").append(indexColumns.getType());
+        }
+        sql.append(";");
+
+        return sql.toString();
+    }
+
+    /**
+     * 生成删除索引的SQL语句
+     * @param tableName 表名
+     * @param indexName 索引名
+     * @return DROP INDEX语句
+     */
+    public static String generateDropIndexSql(String tableName, String indexName) {
+        return "ALTER TABLE `" + tableName + "` DROP INDEX `" + indexName + "`;";
+    }
+
+
+    public static void executeStatement(SqlSession sqlSession, List<String> sqls) {
+        if (CollectionUtils.isEmpty(sqls)) {
+            return;
+        }
+        for (String sql : sqls) {
+            executeStatement(sqlSession, sql);
+        }
+    }
+
+    public static void executeStatement(SqlSession sqlSession, String sql) {
+        if (StringUtils.isBlank(sql)) {
+            return;
+        }
+        String md5 = DigestUtils.md5DigestAsHex(sql.getBytes(StandardCharsets.UTF_8));
+        String statementId = "dynamic." + md5;
+        try {
+            Configuration configuration = sqlSession.getConfiguration();
+            SqlSource sqlSource = new StaticSqlSource(configuration, sql);
+            MappedStatement.Builder statementBuilder = new MappedStatement.Builder(
+                configuration,
+                statementId,
+                sqlSource,
+                SqlCommandType.UPDATE
+            );
+            MappedStatement statement = statementBuilder.build();
+            configuration.addMappedStatement(statement);
+            sqlSession.update(statementId);
+            log.info("Executed execute statement: {}", statement);
+        } catch (Exception e) {
+            log.error("Failed to execute statement: {}, sql: {}", statementId, sql, e);
+        }
+
+    }
+
+    public static void printSql(List<String> sqls) {
+        if (CollectionUtils.isEmpty(sqls)) {
+            return;
+        }
+        log.info("Please execute this script by manual:");
+        sqls.forEach(log::info);
+    }
+
 }

@@ -7,21 +7,12 @@ import com.wkclz.sql2api.manager.domain.vo.SqlScriptInfo;
 import com.wkclz.sql2api.manager.helper.DatabaseUpdateHelper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.ibatis.builder.StaticSqlSource;
-import org.apache.ibatis.mapping.MappedStatement;
-import org.apache.ibatis.mapping.SqlCommandType;
-import org.apache.ibatis.mapping.SqlSource;
-import org.apache.ibatis.session.Configuration;
 import org.apache.ibatis.session.SqlSession;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.stereotype.Component;
-import org.springframework.util.DigestUtils;
 
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -88,13 +79,13 @@ public class DatabaseInitRunner implements ApplicationRunner {
         List<String> dropIndexes = statements.stream().filter(t -> t.contains(" DROP INDEX ")).toList();
 
         log.info("init tables and data...");
+
         // 创建表
-        handleTableCreate(newTables);
-
+        executeCreateTables(newTables);
         // 新表插入新数据
-        handleDataInsert(dmls);
+        executeInsertDatas(dmls);
 
-        // 索引处理
+        // 字段，索引处理
         executeAlterAddColumns(addColumns);
         executeAlterModifyColumns(modifyColumns);
         executeAlterDropColumns(dropColumns);
@@ -169,14 +160,14 @@ public class DatabaseInitRunner implements ApplicationRunner {
             
             if (existIndexColumns == null) {
                 // 新增索引
-                String addIndexSql = generateAddIndexSql(scriptTable.getTableName(), indexName, scriptIndexColumns);
+                String addIndexSql = DatabaseUpdateHelper.generateAddIndexSql(scriptTable.getTableName(), indexName, scriptIndexColumns);
                 alterStatements.add(addIndexSql);
             } else {
                 // 检查索引是否需要修改（比较列是否一致）
                 if (!areIndexesEqual(existIndexColumns, scriptIndexColumns)) {
                     // 先删除再添加索引
-                    String dropIndexSql = generateDropIndexSql(scriptTable.getTableName(), indexName);
-                    String addIndexSql = generateAddIndexSql(scriptTable.getTableName(), indexName, scriptIndexColumns);
+                    String dropIndexSql = DatabaseUpdateHelper.generateDropIndexSql(scriptTable.getTableName(), indexName);
+                    String addIndexSql = DatabaseUpdateHelper.generateAddIndexSql(scriptTable.getTableName(), indexName, scriptIndexColumns);
                     alterStatements.add(dropIndexSql);
                     alterStatements.add(addIndexSql);
                 }
@@ -193,7 +184,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
             }
             if (!scriptIndexes.containsKey(indexName)) {
                 // 删除索引
-                String dropIndexSql = generateDropIndexSql(scriptTable.getTableName(), indexName);
+                String dropIndexSql = DatabaseUpdateHelper.generateDropIndexSql(scriptTable.getTableName(), indexName);
                 alterStatements.add(dropIndexSql);
             }
         }
@@ -224,48 +215,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
         List<String> scriptColumnNames = scriptIndex.getColumns();
         return Objects.equals(existColumnNames, scriptColumnNames);
     }
-    
-    /**
-     * 生成添加索引的SQL语句
-     * @param tableName 表名
-     * @param indexName 索引名
-     * @param indexColumns 索引列信息
-     * @return ADD INDEX语句
-     */
-    private static String generateAddIndexSql(String tableName, String indexName, IndexInfo indexColumns) {
-        StringBuilder sql = new StringBuilder();
-        sql.append("ALTER TABLE `").append(tableName).append("` ");
-        
-        // 判断是否是唯一索引
-        Boolean nonUnique = indexColumns.getNonUnique() == 1;
-        if (!nonUnique) {
-            sql.append("ADD UNIQUE INDEX `").append(indexName).append("` ");
-        } else {
-            sql.append("ADD INDEX `").append(indexName).append("` ");
-        }
-        
-        // 添加索引列
-        sql.append("(");
-        sql.append(String.join(",", indexColumns.getColumns()));
-        sql.append(")");
-        if (StringUtils.isNotBlank(indexColumns.getType())) {
-            sql.append(" USING ").append(indexColumns.getType());
-        }
-        sql.append(";");
-        
-        return sql.toString();
-    }
-    
-    /**
-     * 生成删除索引的SQL语句
-     * @param tableName 表名
-     * @param indexName 索引名
-     * @return DROP INDEX语句
-     */
-    private static String generateDropIndexSql(String tableName, String indexName) {
-        return "ALTER TABLE `" + tableName + "` DROP INDEX `" + indexName + "`;";
-    }
-    
+
     /**
      * 对比表结构差异
      * @param existTable 数据库中现有的表结构
@@ -290,12 +240,12 @@ public class DatabaseInitRunner implements ApplicationRunner {
             
             if (existColumn == null) {
                 // 新增列
-                String addColumnSql = generateAddColumnSql(scriptTable.getTableName(), scriptColumn);
+                String addColumnSql = DatabaseUpdateHelper.generateAddColumnSql(scriptTable.getTableName(), scriptColumn);
                 alterStatements.add(addColumnSql);
             } else {
                 // 检查列是否需要修改
                 if (!areColumnsEqual(existColumn, scriptColumn)) {
-                    String modifyColumnSql = generateModifyColumnSql(scriptTable.getTableName(), scriptColumn);
+                    String modifyColumnSql = DatabaseUpdateHelper.generateModifyColumnSql(scriptTable.getTableName(), scriptColumn);
                     alterStatements.add(modifyColumnSql);
                 }
             }
@@ -306,7 +256,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
             String columnName = existColumn.getColumnName();
             if (!scriptColumns.containsKey(columnName)) {
                 // 删除列
-                String dropColumnSql = generateDropColumnSql(scriptTable.getTableName(), columnName);
+                String dropColumnSql = DatabaseUpdateHelper.generateDropColumnSql(scriptTable.getTableName(), columnName);
                 alterStatements.add(dropColumnSql);
             }
         }
@@ -354,229 +304,70 @@ public class DatabaseInitRunner implements ApplicationRunner {
         
         return true;
     }
-    
-    /**
-     * 生成添加列的SQL语句
-     * @param tableName 表名
-     * @param column 列信息
-     * @return ADD COLUMN语句
-     */
-    private static String generateAddColumnSql(String tableName, ColumnInfo column) {
-        StringBuilder sql = new StringBuilder();
-        sql.append("ALTER TABLE `").append(tableName).append("` ");
-        sql.append("ADD COLUMN `").append(column.getColumnName()).append("` ");
-        sql.append(column.getDataType());
-        
-        // 添加长度（如果有的话）
-        if (column.getLength() != null) {
-            sql.append("(").append(column.getLength()).append(")");
-        }
-        
-        // 添加UNSIGNED（如果需要）
-        if (column.getUnsigned()) {
-            sql.append(" UNSIGNED");
-        }
-        
-        // 添加是否可为空
-        if (column.getNotNull()) {
-            sql.append(" NOT NULL");
-        }
-        
-        // 添加默认值
-        if (column.getDefaultValue() != null) {
-            sql.append(" DEFAULT '").append(column.getDefaultValue()).append("'");
-        }
-        
-        // 添加注释
-        if (column.getColumnComment() != null) {
-            sql.append(" COMMENT '").append(column.getColumnComment()).append("'");
-        }
-        
-        // 添加自增（如果需要）
-        if (column.getAutoIncrement()) {
-            sql.append(" AUTO_INCREMENT");
-        }
-        
-        return sql.toString();
-    }
-    
-    /**
-     * 生成修改列的SQL语句
-     * @param tableName 表名
-     * @param column 列信息
-     * @return MODIFY COLUMN语句
-     */
-    private static String generateModifyColumnSql(String tableName, ColumnInfo column) {
-        StringBuilder sql = new StringBuilder();
-        sql.append("ALTER TABLE `").append(tableName).append("` ");
-        sql.append("MODIFY COLUMN `").append(column.getColumnName()).append("` ");
-        sql.append(column.getDataType());
-        
-        // 添加长度（如果有的话）
-        if (column.getLength() != null) {
-            sql.append("(").append(column.getLength()).append(")");
-        }
-        
-        // 添加UNSIGNED（如果需要）
-        if (column.getUnsigned()) {
-            sql.append(" UNSIGNED");
-        }
-        
-        // 添加是否可为空
-        if (column.getNotNull()) {
-            sql.append(" NOT NULL");
-        } else {
-            sql.append(" NULL");
-        }
-        
-        // 添加默认值
-        if (column.getDefaultValue() != null) {
-            sql.append(" DEFAULT '").append(column.getDefaultValue()).append("'");
-        }
-        
-        // 添加注释
-        if (column.getColumnComment() != null) {
-            sql.append(" COMMENT '").append(column.getColumnComment()).append("'");
-        }
-        
-        // 添加自增（如果需要）
-        if (column.getAutoIncrement()) {
-            sql.append(" AUTO_INCREMENT");
-        }
-        
-        return sql.toString();
-    }
-    
-    /**
-     * 生成删除列的SQL语句
-     * @param tableName 表名
-     * @param columnName 列名
-     * @return DROP COLUMN语句
-     */
-    private static String generateDropColumnSql(String tableName, String columnName) {
-        return "ALTER TABLE `" + tableName + "` DROP COLUMN `" + columnName + "`";
-    }
 
-
-
-
-    // 创建表
-    private void handleTableCreate(List<SqlScriptInfo> infos) {
-        if (CollectionUtils.isEmpty(infos)) {
-            return;
-        }
-        for (SqlScriptInfo table : infos) {
-            String tableName = table.getTableName();
-            String ddl = table.getScript();
-            String md5 = DigestUtils.md5DigestAsHex(ddl.getBytes(StandardCharsets.UTF_8));
-            String statementId = "dynamic.ddl." + tableName + "." + md5;
-            Configuration configuration = sqlSession.getConfiguration();
-            SqlSource sqlSource = new StaticSqlSource(configuration, ddl);
-            MappedStatement.Builder statementBuilder = new MappedStatement.Builder(
-                configuration,
-                statementId,
-                sqlSource,
-                SqlCommandType.UPDATE
-            );
-            MappedStatement statement = statementBuilder.build();
-            configuration.addMappedStatement(statement);
-            sqlSession.update(statementId);
-            log.info("created table: {}", tableName);
-        }
-    }
-
-    // 初始化数据
-    private void handleDataInsert(List<SqlScriptInfo> infos) {
-        if (CollectionUtils.isEmpty(infos)) {
-            return;
-        }
-        for (SqlScriptInfo info : infos) {
-            String dml = info.getScript();
-            // 初始化数据
-            String fileName = info.getFileName();
-            String md5 = DigestUtils.md5DigestAsHex(dml.getBytes(StandardCharsets.UTF_8));
-            String statementId = "dynamic.dml." + fileName + "." + md5;
-            Configuration configuration = sqlSession.getConfiguration();
-            SqlSource sqlSource = new StaticSqlSource(configuration, dml);
-            MappedStatement.Builder statementBuilder = new MappedStatement.Builder(
-                configuration,
-                statementId,
-                sqlSource,
-                SqlCommandType.UPDATE
-            );
-            MappedStatement statement = statementBuilder.build();
-            configuration.addMappedStatement(statement);
-            sqlSession.update(statementId);
-            log.info("exec dml: {}.{}", fileName, md5);
-        }
-    }
 
     private void executeAlterAddColumns(List<String> addColumns) {
-        if (CollectionUtils.isEmpty(addColumns)) {
-            return;
-        }
-        for (String addColumn : addColumns) {
-            executeAlterStatement(addColumn);
+        Integer b = sql2ApiManagerConfig.getAutoExecAddColumn();
+        if (b != null && b == 1) {
+            DatabaseUpdateHelper.executeStatement(sqlSession, addColumns);
+        } else {
+            DatabaseUpdateHelper.printSql(addColumns);
         }
     }
 
     private void executeAlterModifyColumns(List<String> modifyColumns) {
-        if (CollectionUtils.isEmpty(modifyColumns)) {
-            return;
-        }
-        for (String modifyColumn : modifyColumns) {
-            executeAlterStatement(modifyColumn);
+        Integer b = sql2ApiManagerConfig.getAutoExecModifyColumn();
+        if (b != null && b == 1) {
+            DatabaseUpdateHelper.executeStatement(sqlSession, modifyColumns);
+        } else {
+            DatabaseUpdateHelper.printSql(modifyColumns);
         }
     }
 
     private void executeAlterDropColumns(List<String> dropColumns) {
-        if (CollectionUtils.isEmpty(dropColumns)) {
-            return;
-        }
-        for (String dropColumn : dropColumns) {
-            executeAlterStatement(dropColumn);
+        Integer b = sql2ApiManagerConfig.getAutoExecDropColumn();
+        if (b != null && b == 1) {
+            DatabaseUpdateHelper.executeStatement(sqlSession, dropColumns);
+        } else {
+            DatabaseUpdateHelper.printSql(dropColumns);
         }
     }
 
     private void executeAlterAddIndexes(List<String> addIndexes) {
-        if (CollectionUtils.isEmpty(addIndexes)) {
-            return;
-        }
-        for (String addIndex : addIndexes) {
-            executeAlterStatement(addIndex);
+        Integer b = sql2ApiManagerConfig.getAutoExecAddIndex();
+        if (b != null && b == 1) {
+            DatabaseUpdateHelper.executeStatement(sqlSession, addIndexes);
+        } else {
+            DatabaseUpdateHelper.printSql(addIndexes);
         }
     }
 
     private void executeAlterDropIndexes(List<String> dropIndexes) {
-        if (CollectionUtils.isEmpty(dropIndexes)) {
-            return;
-        }
-        for (String dropIndex : dropIndexes) {
-            executeAlterStatement(dropIndex);
+        Integer b = sql2ApiManagerConfig.getAutoExecDropIndex();
+        if (b != null && b == 1) {
+            DatabaseUpdateHelper.executeStatement(sqlSession, dropIndexes);
+        } else {
+            DatabaseUpdateHelper.printSql(dropIndexes);
         }
     }
 
-    /**
-     * 执行ALTER语句
-     */
-    private void executeAlterStatement(String alterStatement) {
-        try {
-            String md5 = DigestUtils.md5DigestAsHex(alterStatement.getBytes(StandardCharsets.UTF_8));
-            String statementId = "dynamic.alter." + md5;
-            Configuration configuration = sqlSession.getConfiguration();
-            SqlSource sqlSource = new StaticSqlSource(configuration, alterStatement);
-            MappedStatement.Builder statementBuilder = new MappedStatement.Builder(
-                configuration,
-                statementId,
-                sqlSource,
-                SqlCommandType.UPDATE
-            );
-            MappedStatement statement = statementBuilder.build();
-            configuration.addMappedStatement(statement);
-            sqlSession.update(statementId);
-            log.info("Executed alter statement: {}", alterStatement);
-        } catch (Exception e) {
-            log.error("Failed to execute alter statement: {}", alterStatement, e);
+    private void executeCreateTables(List<SqlScriptInfo> infos) {
+        Integer b = sql2ApiManagerConfig.getAutoCreateTable();
+        List<String> sqls = infos.stream().map(SqlScriptInfo::getScript).toList();
+        if (b != null && b == 1) {
+            DatabaseUpdateHelper.executeStatement(sqlSession, sqls);
+        } else {
+            DatabaseUpdateHelper.printSql(sqls);
+        }
+    }
+
+    private void executeInsertDatas(List<SqlScriptInfo> infos) {
+        List<String> sqls = infos.stream().map(SqlScriptInfo::getScript).toList();
+        Integer b = sql2ApiManagerConfig.getAutoInsertData();
+        if (b != null && b == 1) {
+            DatabaseUpdateHelper.executeStatement(sqlSession, sqls);
+        } else {
+            DatabaseUpdateHelper.printSql(sqls);
         }
     }
 
