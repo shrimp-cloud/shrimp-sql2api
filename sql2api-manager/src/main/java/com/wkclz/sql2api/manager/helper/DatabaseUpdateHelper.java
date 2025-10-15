@@ -130,6 +130,9 @@ public class DatabaseUpdateHelper {
             for (int i = 1; i < cs.size(); i++) {
                 cs.get(i).setAfter(cs.get(i - 1).getColumnName());
             }
+            if (!cs.isEmpty()) {
+                cs.get(0).setOrdinalPosition(0); // 第一个字段设置为FIRST
+            }
             table.setColumns(cs);
             // 索引筛选
             List<IndexInfo> is = indexs.stream()
@@ -252,7 +255,14 @@ public class DatabaseUpdateHelper {
         if (column.getAutoIncrement()) {
             sql.append(" AUTO_INCREMENT");
         }
-
+        
+        // 添加字段顺序
+        if (column.getAfter() != null) {
+            sql.append(" AFTER `").append(column.getAfter()).append("`");
+        } else if (column.getOrdinalPosition() != null && column.getOrdinalPosition() == 0) {
+            sql.append(" FIRST");
+        }
+        sql.append(";");
         return sql.toString();
     }
 
@@ -298,7 +308,14 @@ public class DatabaseUpdateHelper {
         if (column.getAutoIncrement()) {
             sql.append(" AUTO_INCREMENT");
         }
-
+        
+        // 添加字段顺序
+        if (column.getAfter() != null) {
+            sql.append(" AFTER `").append(column.getAfter()).append("`");
+        } else if (column.getOrdinalPosition() != null && column.getOrdinalPosition() == 0) {
+            sql.append(" FIRST");
+        }
+        sql.append(";");
         return sql.toString();
     }
 
