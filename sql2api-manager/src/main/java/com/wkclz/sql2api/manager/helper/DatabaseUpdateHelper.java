@@ -32,6 +32,7 @@ import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -124,7 +125,11 @@ public class DatabaseUpdateHelper {
             // 字段
             List<ColumnInfo> cs = columns.stream()
                 .filter(t -> t.getTableName().equals(table.getTableName()))
+                .sorted(Comparator.comparingInt(ColumnInfo::getOrdinalPosition))
                 .collect(Collectors.toList());
+            for (int i = 1; i < cs.size(); i++) {
+                cs.get(i).setAfter(cs.get(i - 1).getColumnName());
+            }
             table.setColumns(cs);
             // 索引筛选
             List<IndexInfo> is = indexs.stream()
@@ -209,13 +214,12 @@ public class DatabaseUpdateHelper {
 
     /**
      * 生成添加列的SQL语句
-     * @param tableName 表名
      * @param column 列信息
      * @return ADD COLUMN语句
      */
-    public static String generateAddColumnSql(String tableName, ColumnInfo column) {
+    public static String generateAddColumnSql(ColumnInfo column) {
         StringBuilder sql = new StringBuilder();
-        sql.append("ALTER TABLE `").append(tableName).append("` ");
+        sql.append("ALTER TABLE `").append(column.getTableName()).append("` ");
         sql.append("ADD COLUMN `").append(column.getColumnName()).append("` ");
         sql.append(column.getDataType());
 
@@ -254,13 +258,12 @@ public class DatabaseUpdateHelper {
 
     /**
      * 生成修改列的SQL语句
-     * @param tableName 表名
      * @param column 列信息
      * @return MODIFY COLUMN语句
      */
-    public static String generateModifyColumnSql(String tableName, ColumnInfo column) {
+    public static String generateModifyColumnSql(ColumnInfo column) {
         StringBuilder sql = new StringBuilder();
-        sql.append("ALTER TABLE `").append(tableName).append("` ");
+        sql.append("ALTER TABLE `").append(column.getTableName()).append("` ");
         sql.append("MODIFY COLUMN `").append(column.getColumnName()).append("` ");
         sql.append(column.getDataType());
 
@@ -311,17 +314,17 @@ public class DatabaseUpdateHelper {
 
     /**
      * 生成添加索引的SQL语句
-     * @param tableName 表名
-     * @param indexName 索引名
-     * @param indexColumns 索引列信息
+     * @param index 索引列信息
      * @return ADD INDEX语句
      */
-    public static String generateAddIndexSql(String tableName, String indexName, IndexInfo indexColumns) {
+    public static String generateAddIndexSql(IndexInfo index) {
+        String tableName = index.getTableName();
+        String indexName = index.getIndexName();
         StringBuilder sql = new StringBuilder();
         sql.append("ALTER TABLE `").append(tableName).append("` ");
 
         // 判断是否是唯一索引
-        Boolean nonUnique = indexColumns.getNonUnique() == 1;
+        Boolean nonUnique = index.getNonUnique() == 1;
         if (!nonUnique) {
             sql.append("ADD UNIQUE INDEX `").append(indexName).append("` ");
         } else {
@@ -330,10 +333,10 @@ public class DatabaseUpdateHelper {
 
         // 添加索引列
         sql.append("(");
-        sql.append(String.join(",", indexColumns.getColumns()));
+        sql.append(String.join(",", index.getColumns()));
         sql.append(")");
-        if (StringUtils.isNotBlank(indexColumns.getType())) {
-            sql.append(" USING ").append(indexColumns.getType());
+        if (StringUtils.isNotBlank(index.getType())) {
+            sql.append(" USING ").append(index.getType());
         }
         sql.append(";");
 

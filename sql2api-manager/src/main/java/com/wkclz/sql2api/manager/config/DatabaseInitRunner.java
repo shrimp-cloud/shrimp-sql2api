@@ -149,7 +149,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
         // 检查新增或修改的索引
         for (Map.Entry<String, IndexInfo> scriptEntry : scriptIndexes.entrySet()) {
             String indexName = scriptEntry.getKey();
-            IndexInfo scriptIndexColumns = scriptEntry.getValue();
+            IndexInfo scriptIndexColumn = scriptEntry.getValue();
             
             // 主键索引特殊处理，这里我们只处理普通索引和唯一索引
             if ("PRIMARY".equals(indexName)) {
@@ -160,14 +160,14 @@ public class DatabaseInitRunner implements ApplicationRunner {
             
             if (existIndexColumns == null) {
                 // 新增索引
-                String addIndexSql = DatabaseUpdateHelper.generateAddIndexSql(scriptTable.getTableName(), indexName, scriptIndexColumns);
+                String addIndexSql = DatabaseUpdateHelper.generateAddIndexSql(scriptIndexColumn);
                 alterStatements.add(addIndexSql);
             } else {
                 // 检查索引是否需要修改（比较列是否一致）
-                if (!areIndexesEqual(existIndexColumns, scriptIndexColumns)) {
+                if (!areIndexesEqual(existIndexColumns, scriptIndexColumn)) {
                     // 先删除再添加索引
                     String dropIndexSql = DatabaseUpdateHelper.generateDropIndexSql(scriptTable.getTableName(), indexName);
-                    String addIndexSql = DatabaseUpdateHelper.generateAddIndexSql(scriptTable.getTableName(), indexName, scriptIndexColumns);
+                    String addIndexSql = DatabaseUpdateHelper.generateAddIndexSql(scriptIndexColumn);
                     alterStatements.add(dropIndexSql);
                     alterStatements.add(addIndexSql);
                 }
@@ -240,12 +240,12 @@ public class DatabaseInitRunner implements ApplicationRunner {
             
             if (existColumn == null) {
                 // 新增列
-                String addColumnSql = DatabaseUpdateHelper.generateAddColumnSql(scriptTable.getTableName(), scriptColumn);
+                String addColumnSql = DatabaseUpdateHelper.generateAddColumnSql(scriptColumn);
                 alterStatements.add(addColumnSql);
             } else {
                 // 检查列是否需要修改
                 if (!areColumnsEqual(existColumn, scriptColumn)) {
-                    String modifyColumnSql = DatabaseUpdateHelper.generateModifyColumnSql(scriptTable.getTableName(), scriptColumn);
+                    String modifyColumnSql = DatabaseUpdateHelper.generateModifyColumnSql(scriptColumn);
                     alterStatements.add(modifyColumnSql);
                 }
             }
