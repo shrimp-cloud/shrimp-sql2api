@@ -142,7 +142,7 @@ public class DatabaseUpdateHelper {
             Map<String, List<IndexInfo>> idxs = is.stream().collect(Collectors.groupingBy(IndexInfo::getIndexName));
             // 索引合并
             List<IndexInfo> mergedIdx = idxs.values().stream().map(ii -> {
-                IndexInfo idx = ii.getFirst();
+                IndexInfo idx = ii.get(0);
                 List<String> cc = ii.stream().map(IndexInfo::getColumnName).collect(Collectors.toList());
                 idx.setColumns(cc);
                 idx.setColumnName(null);
@@ -409,8 +409,8 @@ public class DatabaseUpdateHelper {
         if (CollectionUtils.isEmpty(sqls)) {
             return;
         }
-        log.info("Please execute this script by manual:");
-        sqls.forEach(log::info);
+        log.warn("Please execute this script by manual:");
+        sqls.forEach(log::warn);
     }
 
 }

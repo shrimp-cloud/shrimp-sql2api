@@ -1,5 +1,8 @@
 package com.wkclz.sql2api.manager.rest;
 
+import com.wkclz.common.annotation.Router;
+
+@Router("s2a")
 public interface Routes {
 
     String GROUP_PAGE   = "/group/page";
