@@ -10,11 +10,6 @@
       <el-form-item prop="remark">
         <el-input v-model="queryParams.remark" placeholder="备注" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
       </el-form-item>
-      <el-form-item label="是否" prop="userDefine">
-        <el-select v-model="queryParams.userDefine" placeholder="是否" clearable filterable style="width: 120px" @change="handleQuery">
-          <el-option v-for="item in BOOLEAN" :key="item.value" :label="item.label" :value="item.value" />
-        </el-select>
-      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -57,12 +52,11 @@
 </template>
 
 <script setup name="ApiGroup">
-import { apiGroupPage, apiGroupRemove} from "@/api/apiGroup";
+import { sql2apiGroupPage, sql2apiGroupDelete} from "@/api/apiGroup";
 import Edit from "./components/edit"
 
 const { proxy } = getCurrentInstance();
 
-const { BOOLEAN } = proxy.useDict("BOOLEAN");
 const dataList = ref([]);
 const loading = ref(false);
 const total = ref(0);
@@ -82,7 +76,7 @@ function init() {
 /** 查询参数列表 */
 function getList() {
   loading.value = true;
-  apiGroupPage(queryParams.value).then(res => {
+  sql2apiGroupPage(queryParams.value).then(res => {
     const data = res.data;
     dataList.value = data.rows;
     total.value = data.total;
@@ -113,7 +107,7 @@ function handleUpdate(row) {
 /** 删除按钮操作 */
 function handleDelete(row) {
   proxy.$modal.confirm('是否确认删除 :"' + row.id + '"？').then(() => {
-    apiGroupRemove({id: row.id}).then(res => {
+    sql2apiGroupDelete({id: row.id}).then(res => {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
