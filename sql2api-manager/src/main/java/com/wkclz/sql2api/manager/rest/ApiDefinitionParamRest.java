@@ -43,8 +43,8 @@ public class ApiDefinitionParamRest {
         ApiDefinitionParam ag = apiDefinitionParamService.update(entity);
         return Result.data(ag);
     }
-    @PostMapping(Routes.DEFINITION_PARAM_DELETE)
-    public Result definitionParamDelete(@RequestBody ApiDefinitionParam entity) {
+    @PostMapping(Routes.DEFINITION_PARAM_REMOVE)
+    public Result definitionParamRemove(@RequestBody ApiDefinitionParam entity) {
         AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
         Integer d = apiDefinitionParamService.delete(entity);
         return Result.data(d);

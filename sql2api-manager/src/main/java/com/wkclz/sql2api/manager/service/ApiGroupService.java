@@ -7,9 +7,12 @@ import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.mybatis.base.BaseService;
 import com.wkclz.mybatis.base.PageQuery;
 import com.wkclz.mybatis.bean.PageData;
+import com.wkclz.redis.gen.RedisIdGenHelper;
 import com.wkclz.sql2api.manager.dao.ApiGroupMapper;
 import com.wkclz.sql2api.manager.domain.dto.ApiGroupDto;
 import com.wkclz.sql2api.manager.domain.entity.ApiGroup;
+import jakarta.annotation.Resource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,6 +26,9 @@ import java.util.List;
 @Service
 public class ApiGroupService extends BaseService<ApiGroup, ApiGroupMapper> {
 
+    @Resource
+    private RedisIdGenHelper redisIdGenHelper;
+
     public PageData<ApiGroupDto> groupPage(ApiGroupDto dto) {
         return PageQuery.page(dto, mapper::getApiGroupList);
     }
@@ -34,6 +40,9 @@ public class ApiGroupService extends BaseService<ApiGroup, ApiGroupMapper> {
 
     public ApiGroup create(ApiGroup entity) {
         duplicateCheck(entity);
+        if (StringUtils.isBlank(entity.getGroupCode())) {
+            entity.setGroupCode("group_" + redisIdGenHelper.nextShot());
+        }
         mapper.insert(entity);
         return entity;
     }

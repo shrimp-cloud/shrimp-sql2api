@@ -48,8 +48,8 @@ public class ApiDefinitionRest {
         ApiDefinition ag = apiDefinitionService.update(entity);
         return Result.data(ag);
     }
-    @PostMapping(Routes.DEFINITION_DELETE)
-    public Result definitionDelete(@RequestBody ApiDefinition entity) {
+    @PostMapping(Routes.DEFINITION_REMOVE)
+    public Result definitionRemove(@RequestBody ApiDefinition entity) {
         AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
         Integer d = apiDefinitionService.delete(entity);
         return Result.data(d);

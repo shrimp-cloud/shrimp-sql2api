@@ -31,11 +31,6 @@
       <el-form-item label="备注" prop="remark">
         <el-input v-model="form.remark" placeholder="请输入备注" />
       </el-form-item>
-      <el-form-item label="是否" prop="userDefine">
-        <el-select v-model="form.userDefine" placeholder="是否" clearable filterable style="width: 120px">
-          <el-option v-for="item in BOOLEAN" :key="item.value" :label="item.label" :value="item.value" />
-        </el-select>
-      </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -47,12 +42,11 @@
 </template>
 
 <script setup name="ApiDefinitionEdit">
-import {apiDefinitionInfo, apiDefinitionCreate, apiDefinitionUpdate} from "@/api/apiDefinition";
+import {sql2apiDefinitionDetail, sql2apiDefinitionCreate, sql2apiDefinitionUpdate} from "@/api/apiDefinition";
 
 defineExpose({init});
 const emit = defineEmits(["change"]);
 const { proxy } = getCurrentInstance();
-const { BOOLEAN } = proxy.useDict("BOOLEAN");
 const open = ref(false);
 const title = ref("");
 const form = ref({});
@@ -89,7 +83,7 @@ function init(row) {
     title.value = "添加";
     form.value.sort = 99;
   } else {
-    apiDefinitionInfo({id: row.id}).then(res => {
+    sql2apiDefinitionDetail({id: row.id}).then(res => {
       form.value = res.data;
       open.value = true;
       title.value = "修改";
@@ -102,13 +96,13 @@ function submitForm() {
   proxy.$refs["editRef"].validate(valid => {
     if (valid) {
       if (form.value.id) {
-        apiDefinitionUpdate(form.value).then(res => {
+        sql2apiDefinitionUpdate(form.value).then(res => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           emit("change", true);
         });
       } else {
-        apiDefinitionCreate(form.value).then(res => {
+        sql2apiDefinitionCreate(form.value).then(res => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           emit("change", true);

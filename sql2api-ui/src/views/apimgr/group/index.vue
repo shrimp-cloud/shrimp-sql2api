@@ -2,13 +2,10 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" @submit.native.prevent>
       <el-form-item prop="groupCode">
-        <el-input v-model="queryParams.groupCode" placeholder="分组 编码" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+        <el-input v-model="queryParams.groupCode" placeholder="分组编码, 模糊搜索" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item prop="groupName">
-        <el-input v-model="queryParams.groupName" placeholder="分组 名称" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
-      </el-form-item>
-      <el-form-item prop="remark">
-        <el-input v-model="queryParams.remark" placeholder="备注" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+        <el-input v-model="queryParams.groupName" placeholder="分组名称, 模糊搜索" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -52,7 +49,7 @@
 </template>
 
 <script setup name="ApiGroup">
-import { sql2apiGroupPage, sql2apiGroupDelete} from "@/api/apiGroup";
+import { sql2apiGroupPage, sql2apiGroupRemove} from "@/api/apiGroup";
 import Edit from "./components/edit"
 
 const { proxy } = getCurrentInstance();
@@ -66,7 +63,6 @@ const queryParams = ref({
   size: 20,
   groupCode: undefined,
   groupName: undefined,
-  remark: undefined,
 });
 
 function init() {
@@ -107,7 +103,7 @@ function handleUpdate(row) {
 /** 删除按钮操作 */
 function handleDelete(row) {
   proxy.$modal.confirm('是否确认删除 :"' + row.id + '"？').then(() => {
-    sql2apiGroupDelete({id: row.id}).then(res => {
+    sql2apiGroupRemove({id: row.id}).then(res => {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })

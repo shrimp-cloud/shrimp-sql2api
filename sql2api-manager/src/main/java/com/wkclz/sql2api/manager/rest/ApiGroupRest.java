@@ -48,8 +48,8 @@ public class ApiGroupRest {
         ApiGroup ag = apiGroupService.update(entity);
         return Result.data(ag);
     }
-    @PostMapping(Routes.GROUP_DELETE)
-    public Result groupDelete(@RequestBody ApiGroup entity) {
+    @PostMapping(Routes.GROUP_REMOVE)
+    public Result groupRemove(@RequestBody ApiGroup entity) {
         AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
         Integer d = apiGroupService.delete(entity);
         return Result.data(d);

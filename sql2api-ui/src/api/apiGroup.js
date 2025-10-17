@@ -17,7 +17,7 @@ export function sql2apiGroupUpdate(data) {
   return request({url: '/s2a/sql2api/group/update', method: 'post', data});
 }
 // 5. 接口分类-删除
-export function sql2apiGroupDelete(data) {
-  return request({url: '/s2a/sql2api/group/delete', method: 'post', data});
+export function sql2apiGroupRemove(data) {
+  return request({url: '/s2a/sql2api/group/remove', method: 'post', data});
 }
 

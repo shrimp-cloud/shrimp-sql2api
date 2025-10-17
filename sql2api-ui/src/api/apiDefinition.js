@@ -17,8 +17,8 @@ export function sql2apiDefinitionUpdate(data) {
   return request({url: '/s2a/sql2api/definition/update', method: 'post', data});
 }
 // 5. 接口定义-删除
-export function sql2apiDefinitionDelete(data) {
-  return request({url: '/s2a/sql2api/definition/delete', method: 'post', data});
+export function sql2apiDefinitionRemove(data) {
+  return request({url: '/s2a/sql2api/definition/remove', method: 'post', data});
 }
 // 6. 接口定义-历史分页
 export function sql2apiDefinitionHisPage(params) {
@@ -41,6 +41,6 @@ export function sql2apiDefinitionParamUpdate(data) {
   return request({url: '/s2a/sql2api/definition/param/update', method: 'post', data});
 }
 // 4. 接口定义-参数-删除
-export function sql2apiDefinitionParamDelete(data) {
-  return request({url: '/s2a/sql2api/definition/param/delete', method: 'post', data});
+export function sql2apiDefinitionParamRemove(data) {
+  return request({url: '/s2a/sql2api/definition/param/remove', method: 'post', data});
 }
