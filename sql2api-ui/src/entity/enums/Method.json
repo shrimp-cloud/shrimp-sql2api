@@ -1,0 +1,22 @@
+[
+  {
+    "key": "GET",
+    "value": "GET",
+    "label": "GET"
+  },
+  {
+    "key": "POST",
+    "value": "POST",
+    "label": "POST"
+  },
+  {
+    "key": "PUT",
+    "value": "PUT",
+    "label": "PUT"
+  },
+  {
+    "key": "DELETE",
+    "value": "DELETE",
+    "label": "DELETE"
+  }
+]

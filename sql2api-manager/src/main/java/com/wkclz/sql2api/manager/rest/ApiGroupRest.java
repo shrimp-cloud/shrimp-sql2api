@@ -11,6 +11,8 @@ import jakarta.annotation.Resource;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * @author shrimp
  */
@@ -54,6 +56,14 @@ public class ApiGroupRest {
         Integer d = apiGroupService.delete(entity);
         return Result.data(d);
     }
+
+    @GetMapping(Routes.GROUP_OPTIONS)
+    public Result groupOptions() {
+        List<ApiGroup> options = apiGroupService.getOptions();
+        return Result.data(options);
+    }
+
+
 
     private static void paramCheck(ApiGroup entity) {
         Assert.notNull(entity.getGroupName(), "groupName can not be null");

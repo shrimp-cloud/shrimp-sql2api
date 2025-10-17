@@ -7,9 +7,12 @@ import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.mybatis.base.BaseService;
 import com.wkclz.mybatis.base.PageQuery;
 import com.wkclz.mybatis.bean.PageData;
+import com.wkclz.redis.gen.RedisIdGenHelper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionMapper;
 import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto;
 import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
+import jakarta.annotation.Resource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 /**
@@ -21,12 +24,18 @@ import org.springframework.stereotype.Service;
 @Service
 public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefinitionMapper> {
 
+    @Resource
+    private RedisIdGenHelper redisIdGenHelper;
+
     public PageData<ApiDefinitionDto> definitionPage(ApiDefinitionDto dto) {
         return PageQuery.page(dto, mapper::getDefinitionList);
     }
 
     public ApiDefinition create(ApiDefinition entity) {
         duplicateCheck(entity);
+        if (StringUtils.isBlank(entity.getApiCode())) {
+            entity.setApiCode("api_" + redisIdGenHelper.nextShot());
+        }
         mapper.insert(entity);
         return entity;
     }

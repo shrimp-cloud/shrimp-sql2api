@@ -10,6 +10,7 @@ public interface Routes {
     String GROUP_CREATE = "/group/create";
     String GROUP_UPDATE = "/group/update";
     String GROUP_REMOVE = "/group/remove";
+    String GROUP_OPTIONS = "/group/options";
 
 
     String DEFINITION_PAGE   = "/definition/page";

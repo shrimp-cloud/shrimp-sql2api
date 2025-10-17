@@ -1,0 +1,17 @@
+[
+  {
+    "key": "OBJECT",
+    "value": "OBJECT",
+    "label": "对象"
+  },
+  {
+    "key": "LIST",
+    "value": "LIST",
+    "label": "列表"
+  },
+  {
+    "key": "PAGE",
+    "value": "PAGE",
+    "label": "分页"
+  }
+]

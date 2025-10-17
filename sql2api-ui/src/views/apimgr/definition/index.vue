@@ -2,19 +2,23 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" @submit.native.prevent>
       <el-form-item prop="groupCode">
-        <el-input v-model="queryParams.groupCode" placeholder="API分组" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+        <el-select v-model="queryParams.groupCode" placeholder="API分组" clearable filterable style="width: 160px" @change="handleQuery">
+          <el-option v-for="item in groupOptions" :key="item.groupCode" :label="item.groupName" :value="item.groupCode" />
+        </el-select>
       </el-form-item>
       <el-form-item prop="apiCode">
-        <el-input v-model="queryParams.apiCode" placeholder="API编码" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+        <el-input v-model="queryParams.apiCode" placeholder="API编码, 模糊搜索" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item prop="apiName">
-        <el-input v-model="queryParams.apiName" placeholder="API名称" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+        <el-input v-model="queryParams.apiName" placeholder="API名称, 模糊搜索" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item prop="apiMethod">
-        <el-input v-model="queryParams.apiMethod" placeholder="API方法" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+        <el-select v-model="queryParams.apiMethod" placeholder="请求方法" clearable filterable style="width: 120px" @change="handleQuery">
+          <el-option v-for="item in Method" :key="item.key" :label="item.label" :value="item.value" />
+        </el-select>
       </el-form-item>
       <el-form-item prop="apiUri">
-        <el-input v-model="queryParams.apiUri" placeholder="API路径" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+        <el-input v-model="queryParams.apiUri" placeholder="API路径, 模糊搜索" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item prop="enableFlag">
         <el-select v-model="queryParams.enableFlag" placeholder="启用" clearable filterable style="width: 120px" @change="handleQuery">
@@ -31,7 +35,7 @@
     </el-form>
     <el-table v-loading="loading" :data="dataList">
       <el-table-column label="ID" prop="id" width="60" />
-      <el-table-column label="API分组编码" prop="groupCode" min-width="120"/>
+      <el-table-column label="API分组" prop="groupName" min-width="120"/>
       <el-table-column label="API编码" prop="apiCode" min-width="120"/>
       <el-table-column label="API名称" prop="apiName" min-width="120"/>
       <el-table-column label="API方法" prop="apiMethod" min-width="120"/>
@@ -69,12 +73,15 @@
 </template>
 
 <script setup name="ApiDefinition">
+import { sql2apiGroupOptions} from "@/api/apiGroup";
 import { sql2apiDefinitionPage, sql2apiDefinitionRemove} from "@/api/apiDefinition";
 import Edit from "./components/edit"
 import Boolean from "@/entity/enums/Boolean.json"
+import Method from "@/entity/enums/Method.json"
 
 const { proxy } = getCurrentInstance();
 
+const groupOptions = ref([]);
 const dataList = ref([]);
 const loading = ref(false);
 const total = ref(0);
@@ -92,6 +99,13 @@ const queryParams = ref({
 
 function init() {
   getList();
+  getApiGroupOptions();
+}
+
+function getApiGroupOptions() {
+  sql2apiGroupOptions().then(res => {
+    groupOptions.value = res.data;
+  });
 }
 
 /** 查询参数列表 */

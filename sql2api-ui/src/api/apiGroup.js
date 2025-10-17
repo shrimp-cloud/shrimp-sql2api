@@ -20,4 +20,8 @@ export function sql2apiGroupUpdate(data) {
 export function sql2apiGroupRemove(data) {
   return request({url: '/s2a/sql2api/group/remove', method: 'post', data});
 }
+// 6. 接口分组-选项
+export function sql2apiGroupOptions(params) {
+  return request({url: '/s2a/sql2api/group/options', method: 'get', params});
+}
 

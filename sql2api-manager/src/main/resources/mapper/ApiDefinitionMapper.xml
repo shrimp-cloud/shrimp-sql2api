@@ -6,36 +6,38 @@
             parameterType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto"
             resultType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto">
         SELECT
-            id,
-            group_code,
-            api_code,
-            api_name,
-            api_method,
-            api_uri,
-            result_type,
-            enable_flag,
-            hump_conversion_switch,
-            sort,
-            create_time,
-            create_by,
-            update_time,
-            update_by,
-            remark,
-            version
+            d.id,
+            d.group_code,
+            d.api_code,
+            d.api_name,
+            d.api_method,
+            d.api_uri,
+            d.result_type,
+            d.enable_flag,
+            d.hump_conversion_switch,
+            d.sort,
+            d.create_time,
+            d.create_by,
+            d.update_time,
+            d.update_by,
+            d.remark,
+            d.version,
+            g.group_name
         FROM
-            api_definition
+            api_definition d
+            LEFT JOIN api_group g ON d.group_code = g.group_code AND g.`status` = 1
         WHERE
-            `status` = 1
-            <if test="groupCode != null">AND group_code = #{groupCode}</if>
-            <if test="apiCode != null">AND api_code LIKE CONCAT('%', #{apiCode}, '%') </if>
-            <if test="apiName != null">AND api_name LIKE CONCAT('%', #{apiName}, '%') </if>
-            <if test="apiMethod != null">AND api_method = #{apiMethod} </if>
-            <if test="apiUri != null">AND api_uri LIKE CONCAT('%', #{apiUri}, '%') </if>
-            <if test="resultType != null">AND result_type = #{resultType} </if>
-            <if test="enableFlag != null">AND enable_flag = #{enableFlag} </if>
+            d.`status` = 1
+            <if test="groupCode != null">AND d.group_code = #{groupCode}</if>
+            <if test="apiCode != null">AND d.api_code LIKE CONCAT('%', #{apiCode}, '%') </if>
+            <if test="apiName != null">AND d.api_name LIKE CONCAT('%', #{apiName}, '%') </if>
+            <if test="apiMethod != null">AND d.api_method = #{apiMethod} </if>
+            <if test="apiUri != null">AND d.api_uri LIKE CONCAT('%', #{apiUri}, '%') </if>
+            <if test="resultType != null">AND d.result_type = #{resultType} </if>
+            <if test="enableFlag != null">AND d.enable_flag = #{enableFlag} </if>
         ORDER BY
-            sort ASC,
-            id ASC
+            d.sort ASC,
+            d.id ASC
     </select>
 
 
