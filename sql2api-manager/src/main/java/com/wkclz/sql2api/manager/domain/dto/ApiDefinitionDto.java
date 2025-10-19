@@ -1,8 +1,12 @@
 package com.wkclz.sql2api.manager.domain.dto;
 
 import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
+import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam;
+import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.util.List;
 
 /**
  * Description Create by shrimp-gen
@@ -16,6 +20,17 @@ public class ApiDefinitionDto extends ApiDefinition {
 
 
     private String groupName;
+
+
+
+    private Integer paramCount;
+
+    private Integer resultCount;
+
+    private List<ApiDefinitionParam> params;
+
+    private List<ApiDefinitionResult> results;
+
 
 
 

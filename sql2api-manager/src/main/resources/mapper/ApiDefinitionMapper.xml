@@ -22,10 +22,14 @@
             d.update_by,
             d.remark,
             d.version,
-            g.group_name
+            g.group_name,
+            COUNT(DISTINCT rp.id) param_count,
+            COUNT(DISTINCT rr.id) result_count
         FROM
             api_definition d
             LEFT JOIN api_group g ON d.group_code = g.group_code AND g.`status` = 1
+            LEFT JOIN api_definition_param rp ON rp.api_code = r.api_code AND rp.`status` = 1
+            LEFT JOIN api_definition_result rr ON rr.api_code = r.api_code AND rr.`status` = 1
         WHERE
             d.`status` = 1
             <if test="groupCode != null">AND d.group_code = #{groupCode}</if>
@@ -35,9 +39,26 @@
             <if test="apiUri != null">AND d.api_uri LIKE CONCAT('%', #{apiUri}, '%') </if>
             <if test="resultType != null">AND d.result_type = #{resultType} </if>
             <if test="enableFlag != null">AND d.enable_flag = #{enableFlag} </if>
+        GROUP BY
+            d.id
         ORDER BY
             d.sort ASC,
             d.id ASC
+    </select>
+
+
+    <select id="getReportOption" parameterType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto" resultType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto">
+        SELECT
+            group_code,
+            api_code,
+            api_name,
+            result_type
+        FROM
+            api_definition
+        WHERE
+            `status` = 1
+        ORDER BY
+            sort, id
     </select>
 
 

@@ -1,6 +1,7 @@
 package com.wkclz.sql2api.manager.service;
 
 import com.wkclz.common.emuns.ResultStatus;
+import com.wkclz.common.entity.BaseEntity;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.exception.UserException;
 import com.wkclz.common.utils.AssertUtil;
@@ -9,11 +10,20 @@ import com.wkclz.mybatis.base.PageQuery;
 import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.redis.gen.RedisIdGenHelper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionMapper;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper;
 import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto;
 import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
+import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam;
+import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
 import jakarta.annotation.Resource;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Description Create by shrimp-gen
@@ -26,6 +36,22 @@ public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefiniti
 
     @Resource
     private RedisIdGenHelper redisIdGenHelper;
+    @Resource
+    private ApiDefinitionParamMapper apiDefinitionParamMapper;
+    @Resource
+    private ApiDefinitionResultMapper apiDefinitionResultMapper;
+
+
+    public ApiDefinition getApiDefinitionByCode(String apiCode) {
+        if (StringUtils.isBlank(apiCode)) {
+            throw BizException.error("apiCode 不能为空");
+        }
+        ApiDefinition report = new ApiDefinition();
+        report.setApiCode(apiCode);
+        return getWithCheck(report);
+    }
+
+
 
     public PageData<ApiDefinitionDto> definitionPage(ApiDefinitionDto dto) {
         return PageQuery.page(dto, mapper::getDefinitionList);
@@ -48,10 +74,73 @@ public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefiniti
         if (oldEntity == null) {
             throw BizException.error(ResultStatus.RECORD_NOT_EXIST);
         }
+
+
+        if (!entity.getApiCode().equals(oldEntity.getApiCode())) {
+            ApiDefinitionParam p1 = new ApiDefinitionParam();
+            p1.setApiCode(oldEntity.getApiCode());
+            List<ApiDefinitionParam> l1 = apiDefinitionParamMapper.list(p1);
+            if (CollectionUtils.isNotEmpty(l1)) {
+                for (ApiDefinitionParam pm : l1) {
+                    pm.setApiCode(entity.getApiCode());
+                }
+                apiDefinitionParamMapper.updateBatch(l1);
+            }
+
+            ApiDefinitionResult p2 = new ApiDefinitionResult();
+            p2.setApiCode(oldEntity.getApiCode());
+            List<ApiDefinitionResult> l2 = apiDefinitionResultMapper.list(p2);
+            if (CollectionUtils.isNotEmpty(l2)) {
+                for (ApiDefinitionResult rt : l2) {
+                    rt.setApiCode(entity.getApiCode());
+                }
+                apiDefinitionResultMapper.updateBatch(l2);
+            }
+        }
+
         ApiDefinition.copyIfNotNull(entity, oldEntity);
         updateSelective(oldEntity);
         return oldEntity;
     }
+
+
+
+    @Transactional(rollbackFor = Exception.class)
+    public void customDelete(Long id) {
+        if (id == null) {
+            return;
+        }
+        ApiDefinition report = get(id);
+        if (report == null) {
+            return;
+        }
+
+        ApiDefinitionParam param = new ApiDefinitionParam();
+        param.setApiCode(report.getApiCode());
+        List<ApiDefinitionParam> params = apiDefinitionParamMapper.list(param);
+        if (CollectionUtils.isNotEmpty(params)) {
+            List<Long> ids = params.stream().map(BaseEntity::getId).collect(Collectors.toList());
+            param.setIds(ids);
+            apiDefinitionParamMapper.delete(param);
+        }
+
+        ApiDefinitionResult result = new ApiDefinitionResult();
+        result.setApiCode(report.getApiCode());
+        List<ApiDefinitionResult> results = apiDefinitionResultMapper.list(result);
+        if (CollectionUtils.isNotEmpty(results)) {
+            List<Long> ids = results.stream().map(BaseEntity::getId).collect(Collectors.toList());
+            result.setIds(ids);
+            apiDefinitionResultMapper.delete(result);
+        }
+
+        delete(report.getId());
+    }
+
+
+    public List<ApiDefinition> getReportOption(ApiDefinition entity) {
+        return mapper.getReportOption(entity);
+    }
+
 
     private void duplicateCheck(ApiDefinition entity) {
         AssertUtil.notNull(entity);

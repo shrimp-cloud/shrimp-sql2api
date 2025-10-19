@@ -12,4 +12,7 @@ public interface ApiDefinitionMapper extends BaseMapper<ApiDefinition> {
 
     List<ApiDefinitionDto> getDefinitionList(ApiDefinitionDto dto);
 
+
+    List<ApiDefinition> getReportOption(ApiDefinition entity);
+
 }
