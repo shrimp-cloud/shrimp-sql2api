@@ -1,53 +1,14 @@
 <template>
-  <el-dialog :title="title" v-model="open" width="90%">
+  <el-dialog :title="title" v-model="open" width="1200px">
     <el-form ref="editRef" :model="form" :rules="rules" label-width="96px">
-      <el-row :gutter="20">
-        <el-col :span="6">
-          <el-form-item label="API 分组" prop="groupCode">
-            <el-select v-model="form.groupCode" placeholder="API分组" filterable style="width: 160px">
-              <el-option v-for="item in groupOptions" :key="item.groupCode" :label="item.groupName" :value="item.groupCode" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="API 编码" prop="apiCode">
-            <el-input v-model="form.apiCode" disabled placeholder="将自动生成!" />
-          </el-form-item>
-          <el-form-item label="API 名称" prop="apiName">
-            <el-input v-model="form.apiName" placeholder="请输入API 名称" />
-          </el-form-item>
-          <el-form-item label="API 方法" prop="apiMethod">
-            <el-radio-group v-model="form.apiMethod">
-              <el-radio-button v-for="item in Method" :key="item.key" :label="item.label" :value="item.value" />
-            </el-radio-group>
-          </el-form-item>
-          <el-form-item label="API 路径" prop="apiUri">
-            <el-input v-model="form.apiUri" placeholder="请输入API 路径" />
-          </el-form-item>
-          <el-form-item label="返回值类型" prop="resultType">
-            <el-radio-group v-model="form.resultType">
-              <el-radio-button v-for="item in ReturnType" :key="item.key" :label="item.label" :value="item.value" />
-            </el-radio-group>
-          </el-form-item>
-          <el-form-item label="返回驼峰" prop="humpConversionSwitch">
-            <el-radio-group v-model="form.humpConversionSwitch">
-              <el-radio-button v-for="item in Boolean" :key="item.key" :label="item.label" :value="item.value" />
-            </el-radio-group>
-          </el-form-item>
-          <el-form-item label="排序" prop="sort">
-            <el-input v-model="form.sort" type="number" placeholder="请输入排序" />
-          </el-form-item>
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" placeholder="请输入备注" />
-          </el-form-item>
-          <el-form-item label="启用" prop="enableFlag">
-            <el-radio-group v-model="form.enableFlag">
-              <el-radio-button v-for="item in Boolean" :key="item.key" :label="item.label" :value="item.value" />
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
-        <el-col :span="18">
-
-        </el-col>
-      </el-row>
+      <el-tabs v-model="activeName" class="demo-tabs">
+        <el-tab-pane label="基础信息" name="basic">
+          <basic ref="basicRef" v-model:form="form" v-model:rules="rules" />
+        </el-tab-pane>
+        <el-tab-pane label="SQL脚本" name="sql">
+          <sql ref="sqlRef" v-model:form="form" v-model:rules="rules" />
+        </el-tab-pane>
+      </el-tabs>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -59,18 +20,19 @@
 </template>
 
 <script setup name="ApiDefinitionEdit">
-import { sql2apiGroupOptions} from "@/api/apiGroup";
 import {sql2apiDefinitionDetail, sql2apiDefinitionCreate, sql2apiDefinitionUpdate} from "@/api/apiDefinition";
-import Boolean from "@/entity/enums/Boolean.json"
-import Method from "@/entity/enums/Method.json"
-import ReturnType from "@/entity/enums/ReturnType.json"
+
+import Basic from "./basic"
+import Sql from "./sql"
 
 defineExpose({init});
 const emit = defineEmits(["change"]);
 const { proxy } = getCurrentInstance();
 const open = ref(false);
 const title = ref("");
-const groupOptions = ref([]);
+
+const activeName = ref('basic')
+
 const form = ref({});
 const rules = ref({
   groupCode: [{ required: true, message: "API 分组编码 不能为空", trigger: "blur"}],
@@ -107,20 +69,19 @@ function init(row) {
     form.value.enableFlag = 1;
     form.value.humpConversionSwitch = 1;
     form.value.sort = 99;
+    nextTick(() => {
+      proxy.$refs["basicRef"].init();
+    })
   } else {
     sql2apiDefinitionDetail({id: row.id}).then(res => {
       form.value = res.data;
       open.value = true;
       title.value = "修改";
+      nextTick(() => {
+        proxy.$refs["basicRef"].init();
+      })
     });
   }
-  getApiGroupOptions();
-}
-
-function getApiGroupOptions() {
-  sql2apiGroupOptions().then(res => {
-    groupOptions.value = res.data;
-  });
 }
 
 

@@ -18,6 +18,7 @@ public interface Routes {
     String DEFINITION_CREATE = "/definition/create";
     String DEFINITION_UPDATE = "/definition/update";
     String DEFINITION_REMOVE = "/definition/remove";
+    String DEFINITION_TEST = "/definition/test";
 
 
     String DEFINITION_HIS_PAGE   = "/definition/his/page";

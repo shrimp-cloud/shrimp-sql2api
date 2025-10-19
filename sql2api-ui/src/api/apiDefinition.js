@@ -20,6 +20,11 @@ export function sql2apiDefinitionUpdate(data) {
 export function sql2apiDefinitionRemove(data) {
   return request({url: '/s2a/sql2api/definition/remove', method: 'post', data});
 }
+
+export function sql2apiDefinitionTest(data) {
+  return request({url: '/s2a/sql2api/definition/test', method: 'post', data});
+}
+
 // 6. 接口定义-历史分页
 export function sql2apiDefinitionHisPage(params) {
   return request({url: '/s2a/sql2api/definition/his/page', method: 'get', params});
