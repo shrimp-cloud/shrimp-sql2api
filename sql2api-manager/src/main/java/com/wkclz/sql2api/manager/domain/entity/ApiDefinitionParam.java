@@ -25,6 +25,12 @@ public class ApiDefinitionParam extends BaseEntity {
     private String apiCode;
 
     /**
+     * 字段编码
+     */
+    @Desc("字段编码")
+    private String fieldCode;
+
+    /**
      * 字段名称
      */
     @Desc("字段名称")
@@ -78,6 +84,7 @@ public class ApiDefinitionParam extends BaseEntity {
         if (source == null) { return target; }
         target.setId(source.getId());
         target.setApiCode(source.getApiCode());
+        target.setFieldCode(source.getFieldCode());
         target.setFieldName(source.getFieldName());
         target.setFieldType(source.getFieldType());
         target.setFieldFormType(source.getFieldFormType());
@@ -101,6 +108,7 @@ public class ApiDefinitionParam extends BaseEntity {
         if (source == null) { return target; }
         if (source.getId() != null) { target.setId(source.getId()); }
         if (source.getApiCode() != null) { target.setApiCode(source.getApiCode()); }
+        if (source.getFieldCode() != null) { target.setFieldCode(source.getFieldCode()); }
         if (source.getFieldName() != null) { target.setFieldName(source.getFieldName()); }
         if (source.getFieldType() != null) { target.setFieldType(source.getFieldType()); }
         if (source.getFieldFormType() != null) { target.setFieldFormType(source.getFieldFormType()); }

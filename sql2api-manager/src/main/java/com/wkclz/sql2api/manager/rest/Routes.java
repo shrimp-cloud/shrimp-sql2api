@@ -29,6 +29,16 @@ public interface Routes {
     String DEFINITION_PARAM_CREATE = "/definition/param/create";
     String DEFINITION_PARAM_UPDATE = "/definition/param/update";
     String DEFINITION_PARAM_REMOVE = "/definition/param/remove";
+    String DEFINITION_PARAM_EXTRACT = "/definition/param/extract";
+
+
+    String DEFINITION_RESULT_LIST   = "/definition/result/list";
+    String DEFINITION_RESULT_CREATE = "/definition/result/create";
+    String DEFINITION_RESULT_UPDATE = "/definition/result/update";
+    String DEFINITION_RESULT_REMOVE = "/definition/result/remove";
+    String DEFINITION_RESULT_EXTRACT = "/definition/result/extract";
+
+
 
 
 }

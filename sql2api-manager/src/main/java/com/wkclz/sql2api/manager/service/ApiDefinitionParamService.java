@@ -1,12 +1,20 @@
 package com.wkclz.sql2api.manager.service;
 
-import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam;
 import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.exception.UserException;
 import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.mybatis.base.BaseService;
+import com.wkclz.mybatis.bean.ColumnQuery;
+import com.wkclz.mybatis.bean.DataTypeEnum;
+import com.wkclz.mybatis.helper.MyBatisHelper;
+import com.wkclz.mybatis.service.TableInfoService;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
+import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionParamDto;
+import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam;
+import jakarta.annotation.Resource;
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.EnumUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,6 +27,9 @@ import java.util.List;
  
 @Service
 public class ApiDefinitionParamService extends BaseService<ApiDefinitionParam, ApiDefinitionParamMapper> {
+
+    @Resource
+    private TableInfoService tableInfoService;
 
     public List<ApiDefinitionParam> definitionParamList(ApiDefinitionParam entity) {
         return mapper.getDefinitionParamList(entity);
@@ -42,6 +53,60 @@ public class ApiDefinitionParamService extends BaseService<ApiDefinitionParam, A
         updateSelective(oldEntity);
         return oldEntity;
     }
+
+
+    public List<ApiDefinitionParam> paramsExtract(ApiDefinitionParamDto dto) {
+        // 查询原有的
+        ApiDefinitionParam p = new ApiDefinitionParam();
+        p.setApiCode(dto.getApiCode());
+        List<ApiDefinitionParam> list = list(p);
+
+        List<String> fieldSet = list.stream().map(ApiDefinitionParam::getFieldCode).toList();
+
+        // 从 sql 内提取
+        List<String> params = MyBatisHelper.sql2Params(dto.getApiScript());
+
+        // 从表名获取
+        List<ColumnQuery> columnInfos = null;
+        if (CollectionUtils.isNotEmpty(params)) {
+            ColumnQuery ci = new ColumnQuery();
+            ci.setColumnNames(params);
+            columnInfos = tableInfoService.getColumnInfos(ci);
+        }
+
+        for (String param : params) {
+            if (fieldSet.contains(param)) {
+                continue;
+            }
+            ApiDefinitionParam rp = new ApiDefinitionParam();
+            list.add(rp);
+            rp.setApiCode(dto.getApiCode());
+            rp.setFieldCode(param);
+
+            rp.setFieldType("String");
+            rp.setFieldName(param);
+            rp.setPlaceholder(param);
+
+            if (columnInfos != null) {
+                for (ColumnQuery columnInfo : columnInfos) {
+                    if (param.equalsIgnoreCase(columnInfo.getColumnName())) {
+                        rp.setFieldName(columnInfo.getColumnComment());
+                        rp.setPlaceholder(columnInfo.getColumnComment());
+                        String dataType = columnInfo.getDataType().toUpperCase();
+                        if (EnumUtils.isValidEnum(DataTypeEnum.class, dataType)) {
+                            DataTypeEnum e = DataTypeEnum.valueOf(dataType);
+                            rp.setFieldType(e.getInputType());
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        return list;
+    }
+
+
+
 
     private void duplicateCheck(ApiDefinitionParam entity) {
         AssertUtil.notNull(entity);

@@ -15,6 +15,8 @@ import lombok.EqualsAndHashCode;
 public class ApiDefinitionResultDto extends ApiDefinitionResult {
 
 
+    private String apiScript;
+
 
 
     /**

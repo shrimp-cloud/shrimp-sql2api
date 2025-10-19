@@ -1,13 +1,26 @@
 package com.wkclz.sql2api.manager.service;
 
-import com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
 import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.exception.UserException;
 import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.mybatis.base.BaseService;
+import com.wkclz.mybatis.bean.ColumnQuery;
+import com.wkclz.mybatis.bean.DataTypeEnum;
+import com.wkclz.mybatis.helper.MyBatisHelper;
+import com.wkclz.mybatis.service.TableInfoService;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper;
+import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionResultDto;
+import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
+import jakarta.annotation.Resource;
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.EnumUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Description Create by shrimp-gen
@@ -17,6 +30,12 @@ import org.springframework.stereotype.Service;
  
 @Service
 public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult, ApiDefinitionResultMapper> {
+
+
+    @Resource
+    private TableInfoService tableInfoService;
+
+
 
     // 示例方法，可删除
     public Long example() {
@@ -41,6 +60,70 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
         updateSelective(oldEntity);
         return oldEntity;
     }
+
+
+
+    public List<ApiDefinitionResult> getResultsByReportCode(String apiCode) {
+        if (StringUtils.isBlank(apiCode)) {
+            return Collections.emptyList();
+        }
+        ApiDefinitionResult p = new ApiDefinitionResult();
+        p.setApiCode(apiCode);
+        p.setOrderBy("sort ASC, id ASC");
+        return list(p);
+    }
+
+
+
+    public List<ApiDefinitionResult> resultsExtract(ApiDefinitionResultDto dto, Map<String, Object> map) {
+        // 查询原有的
+        ApiDefinitionResult p = new ApiDefinitionResult();
+        p.setApiCode(dto.getApiCode());
+        List<ApiDefinitionResult> list = list(p);
+        String sql = dto.getApiScript();
+
+        List<String> fieldSet = list.stream().map(ApiDefinitionResult::getFieldCode).toList();
+
+        // 从 sql 内提取
+        List<String> results = MyBatisHelper.sql2Results(sql, map);
+        // 从表名获取
+        List<ColumnQuery> columnInfos = null;
+        if (CollectionUtils.isNotEmpty(results)) {
+            ColumnQuery ci = new ColumnQuery();
+            ci.setColumnNames(results);
+            columnInfos = tableInfoService.getColumnInfos(ci);
+        }
+
+        for (String result : results) {
+            if (fieldSet.contains(result)) {
+                continue;
+            }
+            ApiDefinitionResult rp = new ApiDefinitionResult();
+            list.add(rp);
+            rp.setApiCode(dto.getApiCode());
+            rp.setFieldCode(result);
+
+            rp.setFieldType("String");
+            rp.setFieldName(result);
+
+            if (columnInfos != null) {
+                for (ColumnQuery columnInfo : columnInfos) {
+                    if (result.equalsIgnoreCase(columnInfo.getColumnName())) {
+                        rp.setFieldName(columnInfo.getColumnName());
+                        String dataType = columnInfo.getDataType().toUpperCase();
+                        if (EnumUtils.isValidEnum(DataTypeEnum.class, dataType)) {
+                            DataTypeEnum e = DataTypeEnum.valueOf(dataType);
+                            rp.setFieldType(e.getInputType());
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        return list;
+    }
+
+
 
     private void duplicateCheck(ApiDefinitionResult entity) {
         AssertUtil.notNull(entity);

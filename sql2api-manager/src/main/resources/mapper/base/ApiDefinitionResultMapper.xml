@@ -7,9 +7,9 @@
     <trim suffixOverrides=",">
       id,
       api_code,
-      field_type,
       field_code,
       field_name,
+      field_type,
       width,
       sort,
       create_time,
@@ -25,9 +25,9 @@
   <sql id="selectiveColumns">
     <trim suffixOverrides=",">
       <if test="apiCode != null">api_code, </if>
-      <if test="fieldType != null">field_type, </if>
       <if test="fieldCode != null">field_code, </if>
       <if test="fieldName != null">field_name, </if>
+      <if test="fieldType != null">field_type, </if>
       <if test="width != null">width, </if>
       <if test="sort != null">sort, </if>
       <if test="createTime != null">create_time, </if>
@@ -43,9 +43,9 @@
   <sql id="selectiveSets">
     <trim suffixOverrides=",">
       <if test="apiCode != null">api_code = #{apiCode}, </if>
-      <if test="fieldType != null">field_type = #{fieldType}, </if>
       <if test="fieldCode != null">field_code = #{fieldCode}, </if>
       <if test="fieldName != null">field_name = #{fieldName}, </if>
+      <if test="fieldType != null">field_type = #{fieldType}, </if>
       <if test="width != null">width = #{width}, </if>
       <if test="sort != null">sort = #{sort}, </if>
       <if test="createTime != null">create_time = #{createTime}, </if>
@@ -61,9 +61,9 @@
   <sql id="selectiveValues">
     <trim suffixOverrides=",">
       <if test="apiCode != null">#{apiCode}, </if>
-      <if test="fieldType != null">#{fieldType}, </if>
       <if test="fieldCode != null">#{fieldCode}, </if>
       <if test="fieldName != null">#{fieldName}, </if>
+      <if test="fieldType != null">#{fieldType}, </if>
       <if test="width != null">#{width}, </if>
       <if test="sort != null">#{sort}, </if>
       <if test="createTime != null">#{createTime}, </if>
@@ -80,9 +80,9 @@
     <trim suffixOverrides=",">
       id,
       api_code,
-      field_type,
       field_code,
       field_name,
+      field_type,
       width,
       sort,
       create_time,
@@ -103,9 +103,9 @@
       <if test="timeTo != null">AND create_time &lt;= #{timeTo} </if>
       <if test="id != null">AND id = #{id} </if>
       <if test="apiCode != null">AND api_code = #{apiCode} </if>
-      <if test="fieldType != null">AND field_type = #{fieldType} </if>
       <if test="fieldCode != null">AND field_code = #{fieldCode} </if>
       <if test="fieldName != null">AND field_name = #{fieldName} </if>
+      <if test="fieldType != null">AND field_type = #{fieldType} </if>
       <if test="width != null">AND width = #{width} </if>
       <if test="sort != null">AND sort = #{sort} </if>
       <if test="createTime != null">AND create_time = #{createTime} </if>
@@ -180,9 +180,9 @@
     INSERT INTO api_definition_result (
       <trim suffixOverrides=",">
         api_code,
-        field_type,
         field_code,
         field_name,
+        field_type,
         width,
         sort,
         create_by,
@@ -193,9 +193,9 @@
       <foreach collection="list" item="item" separator=",">
         <trim prefix="(" suffix=")" suffixOverrides=",">
         #{item.apiCode},
-        #{item.fieldType},
         #{item.fieldCode},
         #{item.fieldName},
+        #{item.fieldType},
         #{item.width},
         #{item.sort},
         #{item.createBy},
@@ -212,9 +212,9 @@
     SET
       <trim suffixOverrides=",">
         api_code = #{apiCode},
-        field_type = #{fieldType},
         field_code = #{fieldCode},
         field_name = #{fieldName},
+        field_type = #{fieldType},
         width = #{width},
         sort = #{sort},
         update_by = #{updateBy},
@@ -257,9 +257,9 @@
       version = version + 1,
       <trim suffixOverrides=",">
         api_code = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiCode} </foreach> END,
-        field_type = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.fieldType} </foreach> END,
         field_code = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.fieldCode} </foreach> END,
         field_name = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.fieldName} </foreach> END,
+        field_type = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.fieldType} </foreach> END,
         width = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.width} </foreach> END,
         sort = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.sort} </foreach> END,
         update_by = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.updateBy} </foreach> END,

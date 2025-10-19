@@ -25,12 +25,6 @@ public class ApiDefinitionResult extends BaseEntity {
     private String apiCode;
 
     /**
-     * 字段类型
-     */
-    @Desc("字段类型")
-    private String fieldType;
-
-    /**
      * 字段编码
      */
     @Desc("字段编码")
@@ -41,6 +35,12 @@ public class ApiDefinitionResult extends BaseEntity {
      */
     @Desc("字段名称")
     private String fieldName;
+
+    /**
+     * 字段类型
+     */
+    @Desc("字段类型")
+    private String fieldType;
 
     /**
      * 宽度
@@ -54,9 +54,9 @@ public class ApiDefinitionResult extends BaseEntity {
         if (source == null) { return target; }
         target.setId(source.getId());
         target.setApiCode(source.getApiCode());
-        target.setFieldType(source.getFieldType());
         target.setFieldCode(source.getFieldCode());
         target.setFieldName(source.getFieldName());
+        target.setFieldType(source.getFieldType());
         target.setWidth(source.getWidth());
         target.setSort(source.getSort());
         target.setCreateTime(source.getCreateTime());
@@ -73,9 +73,9 @@ public class ApiDefinitionResult extends BaseEntity {
         if (source == null) { return target; }
         if (source.getId() != null) { target.setId(source.getId()); }
         if (source.getApiCode() != null) { target.setApiCode(source.getApiCode()); }
-        if (source.getFieldType() != null) { target.setFieldType(source.getFieldType()); }
         if (source.getFieldCode() != null) { target.setFieldCode(source.getFieldCode()); }
         if (source.getFieldName() != null) { target.setFieldName(source.getFieldName()); }
+        if (source.getFieldType() != null) { target.setFieldType(source.getFieldType()); }
         if (source.getWidth() != null) { target.setWidth(source.getWidth()); }
         if (source.getSort() != null) { target.setSort(source.getSort()); }
         if (source.getCreateTime() != null) { target.setCreateTime(source.getCreateTime()); }
