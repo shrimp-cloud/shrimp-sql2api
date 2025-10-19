@@ -38,11 +38,19 @@
       <el-table-column label="API分组" prop="groupName" min-width="120"/>
       <el-table-column label="API编码" prop="apiCode" min-width="120"/>
       <el-table-column label="API名称" prop="apiName" min-width="120"/>
-      <el-table-column label="API方法" prop="apiMethod" min-width="120"/>
+      <el-table-column label="API方法" prop="apiMethod" width="80">
+        <template #default="{row}"><dict-tag :options="Method" :value="row.apiMethod"/></template>
+      </el-table-column>
       <el-table-column label="API路径" prop="apiUri" min-width="120"/>
-      <el-table-column label="返回值类型" prop="resultType" min-width="120"/>
-      <el-table-column label="启用状态" prop="enableFlag" min-width="120"/>
-      <el-table-column label="驼峰转换" prop="humpConversionSwitch" min-width="120"/>
+      <el-table-column label="返回类型" prop="resultType" width="80">
+        <template #default="{row}"><dict-tag :options="ReturnType" :value="row.resultType"/></template>
+      </el-table-column>
+      <el-table-column label="启用" prop="enableFlag" width="80">
+        <template #default="{row}"><dict-tag :options="Boolean" :value="row.enableFlag"/></template>
+      </el-table-column>
+      <el-table-column label="驼峰转换" prop="humpConversionSwitch" width="80">
+        <template #default="{row}"><dict-tag :options="Boolean" :value="row.humpConversionSwitch"/></template>
+      </el-table-column>
       <el-table-column label="排序" prop="sort" min-width="120"/>
       <el-table-column label="创建时间" prop="createTime" width="160">
         <template #default="{row}">{{ parseTime(row.createTime) }}</template>
@@ -78,6 +86,7 @@ import { sql2apiDefinitionPage, sql2apiDefinitionRemove} from "@/api/apiDefiniti
 import Edit from "./components/edit"
 import Boolean from "@/entity/enums/Boolean.json"
 import Method from "@/entity/enums/Method.json"
+import ReturnType from "@/entity/enums/ReturnType.json"
 
 const { proxy } = getCurrentInstance();
 

@@ -2,21 +2,25 @@
   {
     "key": "GET",
     "value": "GET",
-    "label": "GET"
+    "label": "GET",
+    "elTagType": "primary"
   },
   {
     "key": "POST",
     "value": "POST",
-    "label": "POST"
+    "label": "POST",
+    "elTagType": "warn"
   },
   {
     "key": "PUT",
     "value": "PUT",
-    "label": "PUT"
+    "label": "PUT",
+    "elTagType": "warn"
   },
   {
     "key": "DELETE",
     "value": "DELETE",
-    "label": "DELETE"
+    "label": "DELETE",
+    "elTagType": "danger"
   }
 ]

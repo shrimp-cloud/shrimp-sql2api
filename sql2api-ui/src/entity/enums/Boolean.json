@@ -2,11 +2,13 @@
   {
     "key": 1,
     "value": 1,
-    "label": "是"
+    "label": "是",
+    "elTagType": "success"
   },
   {
     "key": 0,
     "value": 0,
-    "label": "否"
+    "label": "否",
+    "elTagType": "danger"
   }
 ]

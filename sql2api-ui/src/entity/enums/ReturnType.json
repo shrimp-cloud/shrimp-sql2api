@@ -2,16 +2,19 @@
   {
     "key": "OBJECT",
     "value": "OBJECT",
-    "label": "对象"
+    "label": "对象",
+    "elTagType": "warn"
   },
   {
     "key": "LIST",
     "value": "LIST",
-    "label": "列表"
+    "label": "列表",
+    "elTagType": "succcess"
   },
   {
     "key": "PAGE",
     "value": "PAGE",
-    "label": "分页"
+    "label": "分页",
+    "elTagType": "primary"
   }
 ]
