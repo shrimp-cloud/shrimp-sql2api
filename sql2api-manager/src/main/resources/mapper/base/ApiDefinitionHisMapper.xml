@@ -6,6 +6,7 @@
   <sql id="baseColumns">
     <trim suffixOverrides=",">
       id,
+      group_code,
       api_code,
       api_name,
       api_method,
@@ -26,6 +27,7 @@
   <!-- selectiveColumns -->
   <sql id="selectiveColumns">
     <trim suffixOverrides=",">
+      <if test="groupCode != null">group_code, </if>
       <if test="apiCode != null">api_code, </if>
       <if test="apiName != null">api_name, </if>
       <if test="apiMethod != null">api_method, </if>
@@ -48,6 +50,7 @@
   <!-- selectiveSets -->
   <sql id="selectiveSets">
     <trim suffixOverrides=",">
+      <if test="groupCode != null">group_code = #{groupCode}, </if>
       <if test="apiCode != null">api_code = #{apiCode}, </if>
       <if test="apiName != null">api_name = #{apiName}, </if>
       <if test="apiMethod != null">api_method = #{apiMethod}, </if>
@@ -70,6 +73,7 @@
   <!-- selectiveValues -->
   <sql id="selectiveValues">
     <trim suffixOverrides=",">
+      <if test="groupCode != null">#{groupCode}, </if>
       <if test="apiCode != null">#{apiCode}, </if>
       <if test="apiName != null">#{apiName}, </if>
       <if test="apiMethod != null">#{apiMethod}, </if>
@@ -93,6 +97,7 @@
   <sql id="allColumns">
     <trim suffixOverrides=",">
       id,
+      group_code,
       api_code,
       api_name,
       api_method,
@@ -120,6 +125,7 @@
       <if test="timeFrom != null">AND create_time &gt;= #{timeFrom} </if>
       <if test="timeTo != null">AND create_time &lt;= #{timeTo} </if>
       <if test="id != null">AND id = #{id} </if>
+      <if test="groupCode != null">AND group_code = #{groupCode} </if>
       <if test="apiCode != null">AND api_code = #{apiCode} </if>
       <if test="apiName != null">AND api_name = #{apiName} </if>
       <if test="apiMethod != null">AND api_method = #{apiMethod} </if>
@@ -199,6 +205,7 @@
   <insert id="insertBatch" parameterType="java.util.List">
     INSERT INTO api_definition_his (
       <trim suffixOverrides=",">
+        group_code,
         api_code,
         api_name,
         api_method,
@@ -216,6 +223,7 @@
     ) VALUES
       <foreach collection="list" item="item" separator=",">
         <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{item.groupCode},
         #{item.apiCode},
         #{item.apiName},
         #{item.apiMethod},
@@ -239,6 +247,7 @@
       api_definition_his
     SET
       <trim suffixOverrides=",">
+        group_code = #{groupCode},
         api_code = #{apiCode},
         api_name = #{apiName},
         api_method = #{apiMethod},
@@ -288,6 +297,7 @@
     SET
       version = version + 1,
       <trim suffixOverrides=",">
+        group_code = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.groupCode} </foreach> END,
         api_code = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiCode} </foreach> END,
         api_name = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiName} </foreach> END,
         api_method = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiMethod} </foreach> END,

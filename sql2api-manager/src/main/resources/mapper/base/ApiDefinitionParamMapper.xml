@@ -8,10 +8,12 @@
       id,
       api_code,
       field_name,
+      field_type,
       field_form_type,
       placeholder,
       required,
       dict_type,
+      width,
       sort,
       create_time,
       create_by,
@@ -27,10 +29,13 @@
     <trim suffixOverrides=",">
       <if test="apiCode != null">api_code, </if>
       <if test="fieldName != null">field_name, </if>
+      <if test="fieldType != null">field_type, </if>
       <if test="fieldFormType != null">field_form_type, </if>
       <if test="placeholder != null">placeholder, </if>
       <if test="required != null">required, </if>
+      <if test="validateScript != null">validate_script, </if>
       <if test="dictType != null">dict_type, </if>
+      <if test="width != null">width, </if>
       <if test="sort != null">sort, </if>
       <if test="createTime != null">create_time, </if>
       <if test="createBy != null">create_by, </if>
@@ -46,10 +51,13 @@
     <trim suffixOverrides=",">
       <if test="apiCode != null">api_code = #{apiCode}, </if>
       <if test="fieldName != null">field_name = #{fieldName}, </if>
+      <if test="fieldType != null">field_type = #{fieldType}, </if>
       <if test="fieldFormType != null">field_form_type = #{fieldFormType}, </if>
       <if test="placeholder != null">placeholder = #{placeholder}, </if>
       <if test="required != null">required = #{required}, </if>
+      <if test="validateScript != null">validate_script = #{validateScript}, </if>
       <if test="dictType != null">dict_type = #{dictType}, </if>
+      <if test="width != null">width = #{width}, </if>
       <if test="sort != null">sort = #{sort}, </if>
       <if test="createTime != null">create_time = #{createTime}, </if>
       <if test="createBy != null">create_by = #{createBy}, </if>
@@ -65,10 +73,13 @@
     <trim suffixOverrides=",">
       <if test="apiCode != null">#{apiCode}, </if>
       <if test="fieldName != null">#{fieldName}, </if>
+      <if test="fieldType != null">#{fieldType}, </if>
       <if test="fieldFormType != null">#{fieldFormType}, </if>
       <if test="placeholder != null">#{placeholder}, </if>
       <if test="required != null">#{required}, </if>
+      <if test="validateScript != null">#{validateScript}, </if>
       <if test="dictType != null">#{dictType}, </if>
+      <if test="width != null">#{width}, </if>
       <if test="sort != null">#{sort}, </if>
       <if test="createTime != null">#{createTime}, </if>
       <if test="createBy != null">#{createBy}, </if>
@@ -85,10 +96,13 @@
       id,
       api_code,
       field_name,
+      field_type,
       field_form_type,
       placeholder,
       required,
+      validate_script,
       dict_type,
+      width,
       sort,
       create_time,
       create_by,
@@ -109,10 +123,12 @@
       <if test="id != null">AND id = #{id} </if>
       <if test="apiCode != null">AND api_code = #{apiCode} </if>
       <if test="fieldName != null">AND field_name = #{fieldName} </if>
+      <if test="fieldType != null">AND field_type = #{fieldType} </if>
       <if test="fieldFormType != null">AND field_form_type = #{fieldFormType} </if>
       <if test="placeholder != null">AND placeholder = #{placeholder} </if>
       <if test="required != null">AND required = #{required} </if>
       <if test="dictType != null">AND dict_type = #{dictType} </if>
+      <if test="width != null">AND width = #{width} </if>
       <if test="sort != null">AND sort = #{sort} </if>
       <if test="createTime != null">AND create_time = #{createTime} </if>
       <if test="createBy != null">AND create_by = #{createBy} </if>
@@ -187,10 +203,13 @@
       <trim suffixOverrides=",">
         api_code,
         field_name,
+        field_type,
         field_form_type,
         placeholder,
         required,
+        validate_script,
         dict_type,
+        width,
         sort,
         create_by,
         update_by,
@@ -201,10 +220,13 @@
         <trim prefix="(" suffix=")" suffixOverrides=",">
         #{item.apiCode},
         #{item.fieldName},
+        #{item.fieldType},
         #{item.fieldFormType},
         #{item.placeholder},
         #{item.required},
+        #{item.validateScript},
         #{item.dictType},
+        #{item.width},
         #{item.sort},
         #{item.createBy},
         #{item.updateBy},
@@ -221,10 +243,13 @@
       <trim suffixOverrides=",">
         api_code = #{apiCode},
         field_name = #{fieldName},
+        field_type = #{fieldType},
         field_form_type = #{fieldFormType},
         placeholder = #{placeholder},
         required = #{required},
+        validate_script = #{validateScript},
         dict_type = #{dictType},
+        width = #{width},
         sort = #{sort},
         update_by = #{updateBy},
         remark = #{remark},
@@ -267,10 +292,13 @@
       <trim suffixOverrides=",">
         api_code = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiCode} </foreach> END,
         field_name = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.fieldName} </foreach> END,
+        field_type = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.fieldType} </foreach> END,
         field_form_type = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.fieldFormType} </foreach> END,
         placeholder = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.placeholder} </foreach> END,
         required = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.required} </foreach> END,
+        validate_script = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.validateScript} </foreach> END,
         dict_type = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.dictType} </foreach> END,
+        width = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.width} </foreach> END,
         sort = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.sort} </foreach> END,
         update_by = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.updateBy} </foreach> END,
         remark = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.remark} </foreach> END,

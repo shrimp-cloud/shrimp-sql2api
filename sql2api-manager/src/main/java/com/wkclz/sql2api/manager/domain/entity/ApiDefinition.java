@@ -19,9 +19,9 @@ import lombok.EqualsAndHashCode;
 public class ApiDefinition extends BaseEntity {
 
     /**
-     * 分类编码
+     * API 分组编码
      */
-    @Desc("分类编码")
+    @Desc("API 分组编码")
     private String groupCode;
 
     /**
