@@ -65,3 +65,6 @@ selenium-debug.log
 package-lock.json
 yarn.lock
 
+# VitePress
+cache
+

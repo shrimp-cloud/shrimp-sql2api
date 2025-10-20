@@ -1,0 +1,19 @@
+{
+  "name": "sql2api-doc",
+  "version": "1.0.0",
+  "description": "sql2api-doc",
+  "main": "index.js",
+  "author": "wangkc",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "latest",
+    "mermaid": "latest",
+    "vitepress-plugin-mermaid": "latest"
+  }
+}
