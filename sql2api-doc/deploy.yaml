@@ -1,0 +1,79 @@
+# 以下 yaml 只是示例，请根据具体需求自行编写 yaml
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  # namespace: prod
+  name: sql2api-doc
+  labels:
+    app: sql2api-doc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sql2api-doc
+  # 发布策略-平滑发布
+  strategy:
+    # type: Recreate
+    type: RollingUpdate # 资源不足，不能用滚动方式
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: sql2api-doc
+    spec:
+      imagePullSecrets:
+        # 需要自行创建 阿里云 Secrets 为 aliyun
+        - name: aliyun
+      containers:
+        - name: sql2api-doc
+          # 镜像，需要在 flow 中替换此变量
+          image: ${IMAGE}
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  # namespace: prod
+  name: sql2api-doc-svc
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http-80
+  selector:
+    app: sql2api-doc
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  # namespace: prod
+  name: sql2api-doc-ingress
+  annotations:
+    # 需要自行创建 letsencrypt-prod
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: doc.sqlapis.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: sql2api-doc-svc
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - doc.sqlapis.com
+      secretName: doc.sqlapis.com
+
