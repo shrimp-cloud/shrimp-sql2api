@@ -40,7 +40,7 @@ export default withMermaid({
       {
         text: '生态',
         items: [
-          { text: 'Shrimp-Cloud', link: 'https://github.com/shrimp-cloud/shrimp-cloud' },
+          { text: '框架: Shrimp-Cloud', link: 'https://github.com/shrimp-cloud/shrimp-cloud' },
         ]
       },
     ],
