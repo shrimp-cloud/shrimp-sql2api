@@ -1,9 +1,12 @@
+# 需要根目录运行：`docker build -t image:tag -f sql2api-starter/Dockerfile .`
+
 FROM maven:3-eclipse-temurin-25-alpine AS builder
 
 WORKDIR /apps
 COPY . .
+# 注意更换为自己私有仓库的 settings.xml
+COPY sql2api-starter/settings.xml /root/.m2/settings.xml
 RUN mvn clean -Dmaven.test.skip=true -pl sql2api-starter -am package
-
 
 
 # 基础镜像使用java
