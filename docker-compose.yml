@@ -1,0 +1,36 @@
+# docker-compose build
+# docker-compose up --build
+
+services:
+  starter:
+    image: image.sqlapis.com/sql2api-starter:latest
+    build:
+      context: ./
+      dockerfile: sql2api-starter/Dockerfile
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+  ui:
+    image: image.sqlapis.com/sql2api-ui:latest
+    build:
+      context: ./sql2api-ui
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+  doc:
+    image: image.sqlapis.com/sql2api-doc:latest
+    build:
+      context: ./sql2api-doc
+      dockerfile: Dockerfile
+    ports:
+      - "1212:80"
+    restart: unless-stopped
+  mysql:
+    image: mysql:9
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: 1qaz@WSX
+      # 可选：创建普通用户和数据库
+      MYSQL_DATABASE: db_sql2api_dev
+    restart: unless-stopped
