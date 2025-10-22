@@ -1,22 +1,70 @@
 # docker-compose build
 # docker-compose up --build
 
+networks:
+  sql2api:
+    driver: bridge
+
+volumes:
+  mysql-data:
+
 services:
   starter:
+    depends_on:
+      - mysql
+      - redis
     image: image.sqlapis.com/sql2api-starter:latest
     build:
       context: ./
       dockerfile: sql2api-starter/Dockerfile
     ports:
       - "8080:8080"
-    restart: unless-stopped
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_SCHEMA=db_sql2api
+      - DB_USERNAME=root
+      - DB_PASSWORD=your_mysql_password
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=your_redis_password
+    networks:
+      - sql2api
   ui:
+    depends_on:
+      - starter
     image: image.sqlapis.com/sql2api-ui:latest
     build:
       context: ./sql2api-ui
       dockerfile: Dockerfile
     ports:
       - "80:80"
+    networks:
+      - sql2api
+
+  mysql:
+    image: mysql:9
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=your_mysql_password
+      - MYSQL_DATABASE=db_sql2api
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - sql2api
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    networks:
+      - sql2api
+    command: redis-server --requirepass your_redis_password
+
+
+
+
+
   doc:
     image: image.sqlapis.com/sql2api-doc:latest
     build:
@@ -24,13 +72,3 @@ services:
       dockerfile: Dockerfile
     ports:
       - "1212:80"
-    restart: unless-stopped
-  mysql:
-    image: mysql:9
-    ports:
-      - "3306:3306"
-    environment:
-      MYSQL_ROOT_PASSWORD: 1qaz@WSX
-      # 可选：创建普通用户和数据库
-      MYSQL_DATABASE: db_sql2api_dev
-    restart: unless-stopped

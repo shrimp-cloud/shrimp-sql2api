@@ -6,10 +6,19 @@ spring:
     activate:
       on-profile: demo
   datasource:
-    url: jdbc:mysql://database_host:3306/your_db_schema?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=Asia/Shanghai
-    username: your_database_username
-    password: your_database_password
-
+    host: ${DB_HOST:mysql}
+    port: ${DB_PORT:3306}
+    schema: ${DB_SCHEMA:db_sql2api}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your_mysql_password}
+    url: jdbc:mysql://${spring.datasource.host}:${spring.datasource.port}/${spring.datasource.schema}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=Asia/Shanghai
+  data:
+    redis:
+      database: 0
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:your_redis_password}
+      timeout: 3000
 
 # mybatis:
 #  configuration:

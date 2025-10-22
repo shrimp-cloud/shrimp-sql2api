@@ -1,6 +1,7 @@
 CREATE TABLE `api_definition_param` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `api_code` varchar(31) NOT NULL DEFAULT '' COMMENT 'API 编码',
+  `field_code` varchar(31) NOT NULL DEFAULT '' COMMENT '字段编码',
   `field_name` varchar(31) NOT NULL DEFAULT '' COMMENT '字段名称',
   `field_type` varchar(31) NOT NULL DEFAULT 'String' COMMENT '字段Java类型',
   `field_form_type` varchar(31) NOT NULL DEFAULT '' COMMENT '字段表单类型',
