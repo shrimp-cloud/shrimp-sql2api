@@ -1,6 +1,6 @@
 
 CREATE TABLE `auth_access_token` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `app_id` varchar(31) DEFAULT NULL COMMENT 'APP_ID',
   `app_secret` varchar(1023) DEFAULT NULL COMMENT 'APP_SECRET(RSA私钥)',
@@ -21,7 +21,7 @@ CREATE TABLE `auth_access_token` (
 ) ENGINE=InnoDB COMMENT='API TOKEN';
 
 CREATE TABLE `auth_api` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `module` varchar(31) DEFAULT NULL COMMENT '模块',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `api_code` varchar(31) DEFAULT NULL COMMENT '路由映射编码',
@@ -45,7 +45,7 @@ CREATE TABLE `auth_api` (
 ) ENGINE=InnoDB COMMENT='路由映射';
 
 CREATE TABLE `auth_api_mock` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `api_code` varchar(31) DEFAULT NULL COMMENT '路由映射编码',
   `mock_param` varchar(4096) DEFAULT NULL COMMENT 'Mock参数',
   `mock_body` varchar(4095) DEFAULT NULL COMMENT 'Mock请求体',
@@ -63,7 +63,7 @@ CREATE TABLE `auth_api_mock` (
 ) ENGINE=InnoDB COMMENT='Api请求模拟';
 
 CREATE TABLE `auth_app` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `app_name` varchar(31) DEFAULT NULL COMMENT '应用名称',
   `domain` varchar(63) DEFAULT NULL COMMENT '应用域名',
@@ -83,7 +83,7 @@ CREATE TABLE `auth_app` (
 ) ENGINE=InnoDB COMMENT='应用';
 
 CREATE TABLE `auth_audit_log` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `table_name` varchar(31) DEFAULT NULL COMMENT '表名',
   `column_name` varchar(31) DEFAULT NULL COMMENT '字段名',
   `data_id` bigint DEFAULT NULL COMMENT '数据ID',
@@ -106,10 +106,10 @@ CREATE TABLE `auth_audit_log` (
   KEY `batch_no` (`batch_no`) USING BTREE,
   KEY `create_by` (`create_by`) USING BTREE,
   KEY `create_time` (`create_time`) USING BTREE
-) ENGINE=InnoDB COMMENT='审计日志';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='审计日志';
 
 CREATE TABLE `auth_department` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `tenant_code` varchar(31) NOT NULL DEFAULT 'default' COMMENT '租户编码',
   `pcode` varchar(31) NOT NULL DEFAULT '0' COMMENT '父编码',
   `dept_code` varchar(31) DEFAULT NULL COMMENT '部门编码',
@@ -132,7 +132,7 @@ CREATE TABLE `auth_department` (
 ) ENGINE=InnoDB COMMENT='部门';
 
 CREATE TABLE `auth_login_log` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `user_code` varchar(31) DEFAULT '' COMMENT '用户编码',
   `username` varchar(31) DEFAULT NULL COMMENT '用户名',
@@ -161,7 +161,7 @@ CREATE TABLE `auth_login_log` (
 ) ENGINE=InnoDB COMMENT='登录日志';
 
 CREATE TABLE `auth_metadata` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `meta_code` varchar(31) DEFAULT NULL COMMENT '元数据编码',
   `meta_name` varchar(31) DEFAULT NULL COMMENT '元数据名称',
@@ -181,7 +181,7 @@ CREATE TABLE `auth_metadata` (
 ) ENGINE=InnoDB COMMENT='元数据';
 
 CREATE TABLE `auth_record_cache` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `cache_type` varchar(31) DEFAULT 'ALL' COMMENT '缓存类型',
   `user_code` varchar(31) NOT NULL DEFAULT '' COMMENT '用户编码',
@@ -201,7 +201,7 @@ CREATE TABLE `auth_record_cache` (
 ) ENGINE=InnoDB COMMENT='缓存记录';
 
 CREATE TABLE `auth_request_log` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `tenant_code` varchar(31) DEFAULT 'default' COMMENT '租户编码',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `user_agent` varchar(1023) DEFAULT NULL COMMENT 'UA',
@@ -252,7 +252,7 @@ CREATE TABLE `auth_request_log` (
 ) ENGINE=InnoDB COMMENT='系统请求日志';
 
 CREATE TABLE `auth_res` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `pcode` varchar(31) DEFAULT NULL COMMENT '父编码，顶级为0',
   `res_code` varchar(31) DEFAULT NULL COMMENT '资源编码',
@@ -280,7 +280,7 @@ CREATE TABLE `auth_res` (
 ) ENGINE=InnoDB COMMENT='资源';
 
 CREATE TABLE `auth_res_api` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `res_code` varchar(31) DEFAULT NULL COMMENT '资源编码',
   `api_code` varchar(31) DEFAULT NULL COMMENT '路由映射编码',
@@ -299,7 +299,7 @@ CREATE TABLE `auth_res_api` (
 ) ENGINE=InnoDB COMMENT='资源-路由';
 
 CREATE TABLE `auth_role` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `tenant_code` varchar(31) DEFAULT NULL COMMENT '租户编码',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `pcode` varchar(31) DEFAULT NULL COMMENT '父角色',
@@ -319,7 +319,7 @@ CREATE TABLE `auth_role` (
 ) ENGINE=InnoDB COMMENT='角色';
 
 CREATE TABLE `auth_role_data` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `meta_code` varchar(31) DEFAULT NULL COMMENT '元数据编码',
   `role_code` varchar(31) DEFAULT NULL COMMENT '角色编码',
@@ -341,7 +341,7 @@ CREATE TABLE `auth_role_data` (
 ) ENGINE=InnoDB COMMENT='角色数据';
 
 CREATE TABLE `auth_role_res` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `role_code` varchar(31) DEFAULT NULL COMMENT '角色编码',
   `res_code` varchar(31) DEFAULT NULL COMMENT '资源编码',
@@ -360,7 +360,7 @@ CREATE TABLE `auth_role_res` (
 ) ENGINE=InnoDB COMMENT='角色-资源';
 
 CREATE TABLE `auth_tenant` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `tenant_code` varchar(31) NOT NULL DEFAULT 'default' COMMENT '租户编码',
   `tenant_name` varchar(31) DEFAULT NULL COMMENT '租户名称',
   `address_name` varchar(255) DEFAULT NULL COMMENT '地址名称',
@@ -388,7 +388,7 @@ CREATE TABLE `auth_tenant` (
 ) ENGINE=InnoDB COMMENT='租户';
 
 CREATE TABLE `auth_tenant_app` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `tenant_code` varchar(31) NOT NULL DEFAULT 'default' COMMENT '租户编码',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `sort` int NOT NULL DEFAULT '0' COMMENT '排序',
@@ -405,7 +405,7 @@ CREATE TABLE `auth_tenant_app` (
 ) ENGINE=InnoDB COMMENT='租户应用';
 
 CREATE TABLE `auth_tenant_seo` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `tenant_code` varchar(31) NOT NULL DEFAULT 'default' COMMENT '租户编码',
   `favicon_url` varchar(255) DEFAULT NULL COMMENT '图标',
   `logo_url` varchar(255) DEFAULT NULL COMMENT 'LOGO',
@@ -433,7 +433,7 @@ CREATE TABLE `auth_tenant_seo` (
 ) ENGINE=InnoDB COMMENT='SEO';
 
 CREATE TABLE `auth_user` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `user_code` varchar(31) NOT NULL DEFAULT '' COMMENT '用户编码',
   `username` varchar(63) NOT NULL DEFAULT '' COMMENT '用户名',
   `nickname` varchar(63) DEFAULT NULL COMMENT '昵称',
@@ -451,15 +451,16 @@ CREATE TABLE `auth_user` (
   `version` int NOT NULL DEFAULT '0' COMMENT '版本号',
   `status` bigint unsigned NOT NULL DEFAULT '1' COMMENT 'status',
   PRIMARY KEY (`id`) USING BTREE,
-  UNIQUE KEY `user_code` (`user_code`) USING BTREE,
-  UNIQUE KEY `username` (`username`) USING BTREE,
   KEY `nickname` (`nickname`) USING BTREE,
   KEY `gender` (`gender`) USING BTREE,
-  KEY `dept_code` (`dept_code`) USING BTREE
+  KEY `dept_code` (`dept_code`),
+  KEY `username` (`username`) USING BTREE,
+  KEY `user_code` (`user_code`) USING BTREE,
+  KEY `cccc` (`user_code`,`username`)
 ) ENGINE=InnoDB COMMENT='用户';
 
 CREATE TABLE `auth_user_auth` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `user_code` varchar(31) NOT NULL DEFAULT '' COMMENT '用户编码',
   `username` varchar(63) DEFAULT NULL COMMENT '用户名',
   `mobile` varchar(15) DEFAULT NULL COMMENT '手机号（登录）',
@@ -487,7 +488,7 @@ CREATE TABLE `auth_user_auth` (
 ) ENGINE=InnoDB COMMENT='用户认证表';
 
 CREATE TABLE `auth_user_role` (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `tenant_code` varchar(31) DEFAULT NULL COMMENT '租户编码',
   `app_code` varchar(31) DEFAULT NULL COMMENT '应用编码',
   `user_code` varchar(31) NOT NULL DEFAULT '' COMMENT '用户编码',
@@ -506,3 +507,4 @@ CREATE TABLE `auth_user_role` (
   KEY `tenant_code` (`tenant_code`) USING BTREE,
   KEY `user_code` (`user_code`) USING BTREE
 ) ENGINE=InnoDB COMMENT='用户-角色';
+
