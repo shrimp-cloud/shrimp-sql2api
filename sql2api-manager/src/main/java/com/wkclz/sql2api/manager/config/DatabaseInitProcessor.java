@@ -8,9 +8,8 @@ import com.wkclz.sql2api.manager.helper.DatabaseUpdateHelper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.session.SqlSession;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
-import org.springframework.boot.autoconfigure.AutoConfigureAfter;
+import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -24,8 +23,9 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Component
-@AutoConfigureAfter(SqlSession.class)
-public class DatabaseInitRunner implements ApplicationRunner {
+public class DatabaseInitProcessor implements BeanPostProcessor {
+
+    private static boolean init_flag = false;
 
     @Resource
     private SqlSession sqlSession;
@@ -34,19 +34,23 @@ public class DatabaseInitRunner implements ApplicationRunner {
     @Resource
     private DatabaseUpdateHelper databaseUpdateHelper;
 
-    @Override
-    public void run(ApplicationArguments args) throws Exception {
+    public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+        if (init_flag) {
+            return bean;
+        }
+        init_flag = true;
+
         // 开关
         Integer autoCreateTable = sql2ApiManagerConfig.getAutoCreateTable();
         if (autoCreateTable == null || autoCreateTable != 1) {
-            return;
+            return bean;
         }
 
         // 获取所有 DDL 脚本
         List<SqlScriptInfo> scripts = DatabaseUpdateHelper.scanSqlScripts();
         if (scripts.isEmpty()) {
             log.debug("tables can not be scan!");
-            return;
+            return bean;
         }
 
         // 获取已存在的表信息
@@ -93,6 +97,7 @@ public class DatabaseInitRunner implements ApplicationRunner {
         executeAlterDropIndexes(dropIndexes);
 
         log.info("init tables and data  success!");
+        return bean;
     }
 
 

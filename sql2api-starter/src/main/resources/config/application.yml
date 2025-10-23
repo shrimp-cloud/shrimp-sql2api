@@ -1,6 +1,6 @@
 spring:
   profiles:
-    active: demo
+    active: local
   application:
     name: shrimp-sql2api
     group: shrimp

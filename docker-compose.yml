@@ -28,6 +28,7 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=your_redis_password
+      - JVM_OPTIONS=-Xms512m -Xmx512m -XX:+UseZGC -XX:+ZGenerational -XX:ZAllocationSpikeTolerance=3 -XX:+UseCompactObjectHeaders -Dspring.profiles.active=demo
     networks:
       - sql2api
   ui:

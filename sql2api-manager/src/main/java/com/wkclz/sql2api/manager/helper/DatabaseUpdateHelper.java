@@ -70,6 +70,7 @@ public class DatabaseUpdateHelper {
                 String script = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
                 String[] splitStrs = script.split(";");
                 for (String split : splitStrs) {
+                    split = SqlHelper.removeComments(split);
                     split = split.replaceAll("\\s+", " ").trim();
                     if (split.isEmpty()) {
                         continue;
@@ -398,7 +399,7 @@ public class DatabaseUpdateHelper {
             MappedStatement statement = statementBuilder.build();
             configuration.addMappedStatement(statement);
             sqlSession.update(statementId);
-            log.info("Executed execute statement: {}", statement);
+            log.info("Executed execute statement: {}, sql: {}", statementId, sql.replaceAll("\\s+", " "));
         } catch (Exception e) {
             log.error("Failed to execute statement: {}, sql: {}", statementId, sql, e);
         }
