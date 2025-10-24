@@ -24,6 +24,12 @@
             <groupId>com.wkclz.auth</groupId>
             <artifactId>auth-cas</artifactId>
             <version>4.0.0-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.wkclz.micro</groupId>
+                    <artifactId>micro-dict</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
 

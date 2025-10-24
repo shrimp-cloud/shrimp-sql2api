@@ -3,9 +3,20 @@
 FROM maven:3-eclipse-temurin-25-alpine AS builder
 
 WORKDIR /apps
+
+RUN apk add --no-cache git wget unzip
+
+# 安装 shrimp-cloud
+RUN git clone https://github.com/shrimp-cloud/shrimp-cloud.git
+RUN cd shrimp-cloud && mvn clean -Dmaven.test.skip=true install && cd ..
+
+# 安装 auth
+RUN wget -q --no-check-certificate https://static.wkclz.com/target/auth.zip
+RUN mkdir -p /root/.m2/repository/com/wkclz/
+RUN unzip auth.zip -d /root/.m2/repository/com/wkclz/
+
 COPY . .
 # 注意更换为自己私有仓库的 settings.xml
-COPY sql2api-starter/settings.xml /root/.m2/settings.xml
 RUN mvn clean -Dmaven.test.skip=true -pl sql2api-starter -am package
 
 
