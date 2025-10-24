@@ -2,9 +2,6 @@
 -- auth_app
 INSERT INTO `auth_app` (`app_code`, `app_name`, `domain`, `auth_type`, `icon`, `login_bgp`, `sort`, `remark`) VALUES ('shrimp-s2a', '数据接口', 'https://admin.sqlapis.com', 'TOKEN_API_BUTTON', NULL, NULL, 11, 'sql 2 api');
 
--- auth_tenant
-INSERT INTO `auth_tenant` (`tenant_code`, `tenant_name`, `address_name`, `address_code`, `type`, `domain`, `domains`, `admin_domain`, `enable_flag`, `enable_begin`, `enable_end`, `sort`, `remark`) VALUES ('default', '默认租户', '桂林 ', 4503, 'CCC', 'www.apisqls.com', 'www.apisqls.com', 'admin.apisqls.com', 1, '2022-10-05 13:19:26', '2099-12-31 23:59:59', 1, '备注备注');
-
 -- auth_tenant_app
 INSERT INTO `auth_tenant_app` (`tenant_code`, `app_code`) VALUES ('default', 'shrimp-s2a');
 
@@ -70,17 +67,6 @@ INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-
 INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27aya0621f7', 'api_27ay9ysdyrk');
 INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27aya0621f7', 'api_27aym5nwu2s');
 INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27aya0621f7', 'api_27b06nh3ksb');
-
--- auth_department
-INSERT INTO `auth_department` (`tenant_code`, `pcode`, `dept_code`, `dept_name`, `dept_email`, `dept_leader`, `enable_status`, `sort`, `remark`) VALUES ('default', '0', 'dept_24f3t9s2wss', '虾米工作室', NULL, NULL, 1, 99, NULL);
-
--- auth_user
-INSERT INTO `auth_user` (`user_code`, `username`, `nickname`, `dept_code`, `gender`, `birthday`, `avatar`, `user_status`, `sort`, `remark`) VALUES ('root', 'root', 'ROOT', 'dept_24f3t9t38xt', 2, '2011-01-01 00:00:00', 'https://com-wkclz-static.oss-cn-shenzhen.aliyuncs.com/images/avatar.jpg', 1, 0, NULL);
-INSERT INTO `auth_user` (`user_code`, `username`, `nickname`, `dept_code`, `gender`, `birthday`, `avatar`, `user_status`, `sort`, `remark`) VALUES ('demo', 'demo', '演示账户', 'dept_24f3t9tw71c', 0, '2024-09-11 00:00:00', 'https://com-wkclz-static.oss-cn-shenzhen.aliyuncs.com/images/avatar.jpg', 1, 0, NULL);
-
--- auth_user_auth
-INSERT INTO `auth_user_auth` (`user_code`, `username`, `mobile`, `email`, `password`, `salt`, `login_times`, `last_login_time`, `last_login_ip`, `last_failed_time`, `last_failed_ip`, `remark`) VALUES ('root', 'root', '13838383388', 'admin@qq.com', 'pwdpwd', '340e3587d1e6221d992a7efe5cb9b298', 0, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `auth_user_auth` (`user_code`, `username`, `mobile`, `email`, `password`, `salt`, `login_times`, `last_login_time`, `last_login_ip`, `last_failed_time`, `last_failed_ip`, `remark`) VALUES ('demo', 'demo', NULL, NULL, 'pwdpwd', '002a487d5cf5346e258c534db515131c', 0, NULL, NULL, NULL, NULL, NULL);
 
 -- auth_user_role
 INSERT INTO `auth_user_role` (`tenant_code`, `app_code`, `user_code`, `role_code`) VALUES ('default', 'shrimp-s2a', 'root', 'cr_27ay9ymwauj');
