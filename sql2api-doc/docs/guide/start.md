@@ -1,19 +1,21 @@
 # 快速开始
 
 
+## 公网体验
 
-## 公共依赖
+- https://admin.sqlapis.com
+- 体验用户: demo / Demo@2025
+- 数据规则:
+  - demo 密码每分钟自动重置
+  - 体验数据每天 05:12 重置
 
-- [shrimp-cloud](https://github.com/shrimp-cloud/shrimp-cloud) 作为框架被引入到了本系统中。可以让历史，或将来的各系统/组件演变为同一生态。
-- 您需要拉取 [shrimp-cloud](https://github.com/shrimp-cloud/shrimp-cloud) 的代码，install 到本地，或 deploy 到自己的仓库中，后续过程才能顺利完成。
+## 环境准备
 
-```shell
-git clone https://github.com/shrimp-cloud/shrimp-cloud.git
-cd shrimp-cloud
-mvn clean install
-```
-
-
+- 梯子: 用到了多个Docker镜像
+- Docker 环境
+- [shrimp-cloud](https://github.com/shrimp-cloud/shrimp-cloud) 作为框架被引入到了本系统中。可以让历史，或将来的各系统/组件演变为同一生态。请自行 install
+- auth: 权限部分暂未开源，需联系作者获取 (以后的开源计划)
+- 私有  Maven 仓库 (存放以上两个未在中央仓库开放的模块)
 
 ## 模块清单
 
@@ -24,6 +26,24 @@ mvn clean install
 | sql2api-starter | 管理端启动器 | 此模块包含启动类，可独立打包和启动。可启动为独立的管理端，再将维护好的 API 供给其他系统使用    |
 | sql2api-ui      | 管理端页面  | 管理端 UI 界面。提供独立打包，也提供合并到  starter 打包的能力              |
 | sql2api-doc     | 文档     | 当前文档的源码                                             |
+| sql2api-nginx   | 入口代理   | 用于本地快速启动测试的入口聚合。实际情况请根据自己需要确认此模块的去留                 |
 
 > 为更快的让您体验本系统，本文将使用合并打包和启动的方式，简述本系统的部署和使用过程
+
+
+## 快速启动
+
+```shell
+docker compose up --build
+```
+
+- 体验
+
+| 模块   | 地址                                                           |
+|------|--------------------------------------------------------------|
+| 管理界面 | [http://admin.dev.sqlapis.com](http://admin.dev.sqlapis.com) |
+| 使用文档 | [http://doc.dev.sqlapis.com](http://doc.dev.sqlapis.com)     |
+
+- 体验用户: demo / Demo@2025
+- dev 域名已经解析到了 127.0.0.1, 方便本地体验
 

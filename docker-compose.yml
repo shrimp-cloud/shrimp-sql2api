@@ -1,5 +1,5 @@
-# docker-compose build
-# docker-compose up --build
+# docker compose build
+# docker compose up --build
 
 networks:
   sql2api:
@@ -9,7 +9,37 @@ volumes:
   mysql-data:
 
 services:
-  starter:
+
+  mysql:
+    image: mysql:9
+    environment:
+      - MYSQL_ROOT_PASSWORD=your_mysql_password
+      - MYSQL_DATABASE=db_sql2api
+    # 若重启后需要保留数据，请使用 volumes
+    # volumes:
+    #   - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--silent"]
+      start_period: 2s
+      interval: 2s
+      retries: 60
+      timeout: 60s
+    networks:
+      - sql2api
+
+  redis:
+    image: redis:latest
+    command: redis-server --requirepass your_redis_password
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      start_period: 2s
+      interval: 2s
+      retries: 60
+      timeout: 60s
+    networks:
+      - sql2api
+
+  backend:
     depends_on:
       - mysql
       - redis
@@ -17,8 +47,6 @@ services:
     build:
       context: ./
       dockerfile: sql2api-starter/Dockerfile
-    ports:
-      - "8080:8080"
     environment:
       - DB_HOST=mysql
       - DB_PORT=3306
@@ -29,47 +57,56 @@ services:
       - REDIS_PORT=6379
       - REDIS_PASSWORD=your_redis_password
       - JVM_OPTIONS=-Xms512m -Xmx512m -XX:+UseZGC -XX:+ZGenerational -XX:ZAllocationSpikeTolerance=3 -XX:+UseCompactObjectHeaders -Dspring.profiles.active=demo
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/public/status"]
+      start_period: 2s
+      interval: 2s
+      retries: 60
+      timeout: 60s
     networks:
       - sql2api
+
   ui:
     depends_on:
-      - starter
+      - backend
     image: image.sqlapis.com/sql2api-ui:latest
     build:
       context: ./sql2api-ui
       dockerfile: Dockerfile
-    ports:
-      - "80:80"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      start_period: 2s
+      interval: 2s
+      retries: 60
+      timeout: 60s
     networks:
       - sql2api
-
-  mysql:
-    image: mysql:9
-    ports:
-      - "3306:3306"
-    environment:
-      - MYSQL_ROOT_PASSWORD=your_mysql_password
-      - MYSQL_DATABASE=db_sql2api
-    volumes:
-      - mysql-data:/var/lib/mysql
-    networks:
-      - sql2api
-  redis:
-    image: redis:latest
-    ports:
-      - "6379:6379"
-    networks:
-      - sql2api
-    command: redis-server --requirepass your_redis_password
-
-
-
-
 
   doc:
     image: image.sqlapis.com/sql2api-doc:latest
     build:
       context: ./sql2api-doc
       dockerfile: Dockerfile
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      start_period: 2s
+      interval: 2s
+      retries: 60
+      timeout: 60s
+    networks:
+      - sql2api
+
+  nginx:
+    depends_on:
+      - backend
+      - ui
+      - doc
+    image: image.sqlapis.com/sql2api-nginx:latest
+    build:
+      context: ./sql2api-nginx
+      dockerfile: Dockerfile
     ports:
-      - "1212:80"
+      - "80:80"
+    networks:
+      - sql2api
+
