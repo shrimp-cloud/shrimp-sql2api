@@ -1,5 +1,6 @@
 # docker compose build --no-cache
 # docker compose up
+# docker compose up --build
 
 networks:
   sql2api:
@@ -39,10 +40,12 @@ services:
     networks:
       - sql2api
 
-  backend:
+  starter:
     depends_on:
-      - mysql
-      - redis
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     image: image.sqlapis.com/sql2api-starter:latest
     build:
       context: ./
@@ -68,7 +71,7 @@ services:
 
   ui:
     depends_on:
-      - backend
+      - starter
     image: image.sqlapis.com/sql2api-ui:latest
     build:
       context: ./sql2api-ui
@@ -88,7 +91,7 @@ services:
       context: ./sql2api-doc
       dockerfile: Dockerfile
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/"]
+      test: ["CMD", "curl", "-f", "http://localhost:5173/"]
       start_period: 2s
       interval: 2s
       retries: 30
@@ -98,7 +101,7 @@ services:
 
   nginx:
     depends_on:
-      - backend
+      - starter
       - ui
       - doc
     image: image.sqlapis.com/sql2api-nginx:latest
