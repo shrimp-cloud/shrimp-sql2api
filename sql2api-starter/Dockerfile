@@ -16,7 +16,8 @@ RUN mkdir -p /root/.m2/repository/com/wkclz/
 RUN unzip auth.zip -d /root/.m2/repository/com/wkclz/
 
 COPY . .
-# 注意更换为自己私有仓库的 settings.xml
+# 若不想实时编译和获取上述两项资源，可注释之后，将相关模块发布到自建 nexus, 再启用下方的 setting 设置，自行决定仓库
+# COPY sql2api-starter/settings.xml /root/.m2/settings.xml
 RUN mvn clean -Dmaven.test.skip=true -pl sql2api-starter -am package
 
 
