@@ -33,7 +33,7 @@ spec:
           # 镜像，需要在 flow 中替换此变量
           image: ${IMAGE}
           ports:
-            - containerPort: 80
+            - containerPort: 5173
 ---
 apiVersion: v1
 kind: Service
@@ -43,9 +43,9 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - port: 80
-      targetPort: 80
-      name: http-80
+    - port: 5173
+      targetPort: 5173
+      name: http-5173
   selector:
     app: sql2api-doc
 
@@ -71,7 +71,7 @@ spec:
               service:
                 name: sql2api-doc-svc
                 port:
-                  number: 80
+                  number: 5173
   tls:
     - hosts:
         - doc.sqlapis.com
