@@ -16,6 +16,7 @@ public class ApiDefinitionResultDto extends ApiDefinitionResult {
 
 
     private String apiScript;
+    private Integer apiScriptAutocamel;
 
 
 

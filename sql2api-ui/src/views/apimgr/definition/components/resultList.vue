@@ -1,10 +1,10 @@
 <template>
   <el-form :model="queryParams" ref="queryRef" :inline="true">
     <el-form-item prop="fieldCode">
-      <el-input v-model="queryParams.fieldCode" placeholder="字段编码" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+      <el-input v-model="queryParams.fieldCode" placeholder="字段编码" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
     </el-form-item>
     <el-form-item prop="fieldName">
-      <el-input v-model="queryParams.fieldName" placeholder="字段名称" clearable style="width: 120px" @keyup.enter.native="handleQuery" />
+      <el-input v-model="queryParams.fieldName" placeholder="字段名称" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
     </el-form-item>
     <el-form-item>
       <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -14,7 +14,8 @@
       <el-button type="primary" plain icon="Plus" @click="handleAdd"/>
     </el-form-item>
   </el-form>
-  <el-table v-loading="loading" :data="dataList" size="small">
+  <el-empty  v-if="!props.form.id" description="请将【基础信息】和【SQL脚本】进行一次保存后，再维护结果集！" />
+  <el-table v-loading="loading" :data="dataList" v-if="props.form.id">
     <el-table-column label="字段编码" prop="fieldCode" min-width="120"/>
     <el-table-column label="字段名称" prop="fieldName" min-width="120"/>
     <el-table-column label="字段类型" prop="fieldType" width="80">
@@ -81,7 +82,9 @@ function clear() {
 /** 查询参数列表 */
 function getList() {
   loading.value = true;
-  sql2apiDefinitionResultList(queryParams.value).then(res => {
+  const param = JSON.parse(JSON.stringify(queryParams.value));
+  param.apiScriptAutocamel = props.form.apiScriptAutocamel;
+  sql2apiDefinitionResultList(param).then(res => {
     dataList.value = res.data;
   }).finally(() => {
     loading.value = false;
@@ -95,7 +98,8 @@ function handleQuery() {
 
 function handleExtract() {
   sql2apiDefinitionResultExtract({
-    apiCode: queryParams.value.apiCode,
+    apiCode: props.form.apiCode,
+    apiScriptAutocamel: props.form.apiScriptAutocamel,
     apiScript: props.form.apiScript
   }).then(res => {
     dataList.value = res.data;

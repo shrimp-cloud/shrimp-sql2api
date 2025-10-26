@@ -13,7 +13,8 @@
       api_uri,
       result_type,
       enable_flag,
-      hump_conversion_switch,
+      api_script_count_switch,
+      api_script_autocamel,
       sort,
       create_time,
       create_by,
@@ -35,8 +36,9 @@
       <if test="resultType != null">result_type, </if>
       <if test="enableFlag != null">enable_flag, </if>
       <if test="apiScript != null">api_script, </if>
+      <if test="apiScriptCountSwitch != null">api_script_count_switch, </if>
       <if test="apiScriptCount != null">api_script_count, </if>
-      <if test="humpConversionSwitch != null">hump_conversion_switch, </if>
+      <if test="apiScriptAutocamel != null">api_script_autocamel, </if>
       <if test="sort != null">sort, </if>
       <if test="createTime != null">create_time, </if>
       <if test="createBy != null">create_by, </if>
@@ -58,8 +60,9 @@
       <if test="resultType != null">result_type = #{resultType}, </if>
       <if test="enableFlag != null">enable_flag = #{enableFlag}, </if>
       <if test="apiScript != null">api_script = #{apiScript}, </if>
+      <if test="apiScriptCountSwitch != null">api_script_count_switch = #{apiScriptCountSwitch}, </if>
       <if test="apiScriptCount != null">api_script_count = #{apiScriptCount}, </if>
-      <if test="humpConversionSwitch != null">hump_conversion_switch = #{humpConversionSwitch}, </if>
+      <if test="apiScriptAutocamel != null">api_script_autocamel = #{apiScriptAutocamel}, </if>
       <if test="sort != null">sort = #{sort}, </if>
       <if test="createTime != null">create_time = #{createTime}, </if>
       <if test="createBy != null">create_by = #{createBy}, </if>
@@ -81,8 +84,9 @@
       <if test="resultType != null">#{resultType}, </if>
       <if test="enableFlag != null">#{enableFlag}, </if>
       <if test="apiScript != null">#{apiScript}, </if>
+      <if test="apiScriptCountSwitch != null">#{apiScriptCountSwitch}, </if>
       <if test="apiScriptCount != null">#{apiScriptCount}, </if>
-      <if test="humpConversionSwitch != null">#{humpConversionSwitch}, </if>
+      <if test="apiScriptAutocamel != null">#{apiScriptAutocamel}, </if>
       <if test="sort != null">#{sort}, </if>
       <if test="createTime != null">#{createTime}, </if>
       <if test="createBy != null">#{createBy}, </if>
@@ -105,8 +109,9 @@
       result_type,
       enable_flag,
       api_script,
+      api_script_count_switch,
       api_script_count,
-      hump_conversion_switch,
+      api_script_autocamel,
       sort,
       create_time,
       create_by,
@@ -132,7 +137,8 @@
       <if test="apiUri != null">AND api_uri = #{apiUri} </if>
       <if test="resultType != null">AND result_type = #{resultType} </if>
       <if test="enableFlag != null">AND enable_flag = #{enableFlag} </if>
-      <if test="humpConversionSwitch != null">AND hump_conversion_switch = #{humpConversionSwitch} </if>
+      <if test="apiScriptCountSwitch != null">AND api_script_count_switch = #{apiScriptCountSwitch} </if>
+      <if test="apiScriptAutocamel != null">AND api_script_autocamel = #{apiScriptAutocamel} </if>
       <if test="sort != null">AND sort = #{sort} </if>
       <if test="createTime != null">AND create_time = #{createTime} </if>
       <if test="createBy != null">AND create_by = #{createBy} </if>
@@ -213,8 +219,9 @@
         result_type,
         enable_flag,
         api_script,
+        api_script_count_switch,
         api_script_count,
-        hump_conversion_switch,
+        api_script_autocamel,
         sort,
         create_by,
         update_by,
@@ -231,8 +238,9 @@
         #{item.resultType},
         #{item.enableFlag},
         #{item.apiScript},
+        #{item.apiScriptCountSwitch},
         #{item.apiScriptCount},
-        #{item.humpConversionSwitch},
+        #{item.apiScriptAutocamel},
         #{item.sort},
         #{item.createBy},
         #{item.updateBy},
@@ -255,8 +263,9 @@
         result_type = #{resultType},
         enable_flag = #{enableFlag},
         api_script = #{apiScript},
+        api_script_count_switch = #{apiScriptCountSwitch},
         api_script_count = #{apiScriptCount},
-        hump_conversion_switch = #{humpConversionSwitch},
+        api_script_autocamel = #{apiScriptAutocamel},
         sort = #{sort},
         update_by = #{updateBy},
         remark = #{remark},
@@ -305,8 +314,9 @@
         result_type = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.resultType} </foreach> END,
         enable_flag = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.enableFlag} </foreach> END,
         api_script = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScript} </foreach> END,
+        api_script_count_switch = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScriptCountSwitch} </foreach> END,
         api_script_count = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScriptCount} </foreach> END,
-        hump_conversion_switch = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.humpConversionSwitch} </foreach> END,
+        api_script_autocamel = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScriptAutocamel} </foreach> END,
         sort = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.sort} </foreach> END,
         update_by = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.updateBy} </foreach> END,
         remark = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.remark} </foreach> END,

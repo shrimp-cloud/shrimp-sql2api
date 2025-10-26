@@ -17,7 +17,7 @@
     </select>
 
 
-    <select id="getDetailByApiCode" parameterType="java.lang.String" resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto">
+    <select id="getBriefByApiCode" parameterType="java.lang.String" resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto">
         SELECT
             id,
             group_code,
@@ -26,8 +26,7 @@
             api_method,
             api_uri,
             result_type,
-            enable_flag,
-            hump_conversion_switch
+            enable_flag
         FROM
             api_definition
         WHERE
@@ -46,9 +45,10 @@
             api_uri,
             result_type,
             enable_flag,
-            hump_conversion_switch,
             api_script,
-            api_script_count
+            api_script_count_switch,
+            api_script_count,
+            api_script_autocamel
         FROM
             api_definition
         WHERE

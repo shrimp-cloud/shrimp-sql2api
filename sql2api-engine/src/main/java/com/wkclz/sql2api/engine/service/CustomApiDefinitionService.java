@@ -19,8 +19,8 @@ public class CustomApiDefinitionService {
         return customApiDefinitionMapper.getReportOption(entity);
     }
 
-    public ApiDefinitionDto getDetailByApiCode(String apiCode) {
-        return customApiDefinitionMapper.getDetailByApiCode(apiCode);
+    public ApiDefinitionDto getBriefByApiCode(String apiCode) {
+        return customApiDefinitionMapper.getBriefByApiCode(apiCode);
     }
 
     public ApiDefinitionDto getFullByApiCode(String apiCode) {

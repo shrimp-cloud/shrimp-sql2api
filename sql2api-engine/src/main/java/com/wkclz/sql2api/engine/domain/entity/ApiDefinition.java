@@ -67,16 +67,22 @@ public class ApiDefinition extends BaseEntity {
     private String apiScript;
 
     /**
+     * Count 脚本开关
+     */
+    @Desc("Count 脚本开关")
+    private Integer apiScriptCountSwitch;
+
+    /**
      * API 脚本-COUNT
      */
     @Desc("API 脚本-COUNT")
     private String apiScriptCount;
 
     /**
-     * 驼峰转换开关
+     * 脚本自动驼峰
      */
-    @Desc("驼峰转换开关")
-    private Integer humpConversionSwitch;
+    @Desc("脚本自动驼峰")
+    private Integer apiScriptAutocamel;
 
 
     public static ApiDefinition copy(ApiDefinition source, ApiDefinition target) {
@@ -91,8 +97,9 @@ public class ApiDefinition extends BaseEntity {
         target.setResultType(source.getResultType());
         target.setEnableFlag(source.getEnableFlag());
         target.setApiScript(source.getApiScript());
+        target.setApiScriptCountSwitch(source.getApiScriptCountSwitch());
         target.setApiScriptCount(source.getApiScriptCount());
-        target.setHumpConversionSwitch(source.getHumpConversionSwitch());
+        target.setApiScriptAutocamel(source.getApiScriptAutocamel());
         target.setSort(source.getSort());
         target.setCreateTime(source.getCreateTime());
         target.setCreateBy(source.getCreateBy());
@@ -115,8 +122,9 @@ public class ApiDefinition extends BaseEntity {
         if (source.getResultType() != null) { target.setResultType(source.getResultType()); }
         if (source.getEnableFlag() != null) { target.setEnableFlag(source.getEnableFlag()); }
         if (source.getApiScript() != null) { target.setApiScript(source.getApiScript()); }
+        if (source.getApiScriptCountSwitch() != null) { target.setApiScriptCountSwitch(source.getApiScriptCountSwitch()); }
         if (source.getApiScriptCount() != null) { target.setApiScriptCount(source.getApiScriptCount()); }
-        if (source.getHumpConversionSwitch() != null) { target.setHumpConversionSwitch(source.getHumpConversionSwitch()); }
+        if (source.getApiScriptAutocamel() != null) { target.setApiScriptAutocamel(source.getApiScriptAutocamel()); }
         if (source.getSort() != null) { target.setSort(source.getSort()); }
         if (source.getCreateTime() != null) { target.setCreateTime(source.getCreateTime()); }
         if (source.getCreateBy() != null) { target.setCreateBy(source.getCreateBy()); }

@@ -48,8 +48,8 @@
       <el-table-column label="启用" prop="enableFlag" width="80">
         <template #default="{row}"><dict-tag :options="Boolean" :value="row.enableFlag"/></template>
       </el-table-column>
-      <el-table-column label="驼峰转换" prop="humpConversionSwitch" width="80">
-        <template #default="{row}"><dict-tag :options="Boolean" :value="row.humpConversionSwitch"/></template>
+      <el-table-column label="驼峰转换" prop="apiScriptAutocamel" width="80">
+        <template #default="{row}"><dict-tag :options="Boolean" :value="row.apiScriptAutocamel"/></template>
       </el-table-column>
       <el-table-column label="排序" prop="sort" min-width="120"/>
       <el-table-column label="创建时间" prop="createTime" width="160">

@@ -12,7 +12,7 @@ public interface CustomApiDefinitionMapper {
 
     List<ApiDefinition> getReportOption(ApiDefinition entity);
 
-    ApiDefinitionDto getDetailByApiCode(@Param("apiCode") String apiCode);
+    ApiDefinitionDto getBriefByApiCode(@Param("apiCode") String apiCode);
     ApiDefinitionDto getFullByApiCode(@Param("apiCode") String apiCode);
 
 

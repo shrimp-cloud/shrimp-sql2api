@@ -49,7 +49,10 @@ const rules = ref({
   apiUri: [{ required: true, message: "API 路径 不能为空", trigger: "blur"}],
   resultType: [{ required: true, message: "返回值类型 不能为空", trigger: "blur"}],
   enableFlag: [{ required: true, message: "启用状态 不能为空", trigger: "blur"}],
-  humpConversionSwitch: [{ required: true, message: "驼峰转换开关 不能为空", trigger: "blur"}],
+  apiScript: [{ required: true, message: "数据脚本 不能为空", trigger: "blur"}],
+  apiScriptCount: [{ required: true, message: "数据Count脚本 不能为空", trigger: "blur"}],
+  apiScriptAutocamel: [{ required: true, message: "驼峰转换开关 不能为空", trigger: "blur"}],
+  apiScriptCountSwitch: [{ required: true, message: "独立Count 不能为空", trigger: "blur"}],
   sort: [{ required: true, message: "排序 不能为空", trigger: "blur"}],
 })
 
@@ -75,7 +78,8 @@ function init(row) {
     form.value.apiMethod = 'GET';
     form.value.resultType = 'LIST';
     form.value.enableFlag = 1;
-    form.value.humpConversionSwitch = 1;
+    form.value.apiScriptAutocamel = 1;
+    form.value.apiScriptCountSwitch = 0;
     form.value.sort = 99;
     nextTick(() => {
       proxy.$refs["basicRef"].init();
@@ -87,7 +91,7 @@ function init(row) {
       title.value = "修改";
       nextTick(() => {
         proxy.$refs["basicRef"].init();
-        // proxy.$refs["sqlRef"].init();
+        proxy.$refs["sqlRef"].init();
         proxy.$refs["paramRef"].init();
         proxy.$refs["resultRef"].init();
       })

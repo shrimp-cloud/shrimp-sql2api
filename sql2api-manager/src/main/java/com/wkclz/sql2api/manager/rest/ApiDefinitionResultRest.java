@@ -257,7 +257,7 @@ public class ApiDefinitionResultRest {
      */
     @PostMapping(Routes.DEFINITION_RESULT_EXTRACT)
     public Result apiDefinitionesultExtract(@RequestBody ApiDefinitionResultDto dto) {
-        AssertUtil.notNull(dto.getApiScript(), "apiCode 不能为空");
+        AssertUtil.notNull(dto.getApiCode(), "apiCode 不能为空");
         AssertUtil.notNull(dto.getApiScript(), "apiScript 不能为空");
         List<ApiDefinitionResult> results = apiDefinitionesultService.resultsExtract(dto, null);
         return Result.data(results);

@@ -1,13 +1,43 @@
 <template>
   <div>
-    <el-form-item label="返回值类型" prop="resultType">
-      <el-radio-group v-model="form.resultType">
-        <el-radio-button v-for="item in ReturnType" :key="item.key" :label="item.label" :value="item.value" />
-      </el-radio-group>
-    </el-form-item>
-    <el-form-item label="数据脚本" prop="apiScript">
-      <monaco-editor v-model="form.apiScript" language="sql" placeholder="请输入 数据脚本" height="240px"/>
-    </el-form-item>
+    <el-row :gutter="20">
+      <el-col :span="8">
+        <el-form-item label="返回值类型" prop="resultType">
+          <el-radio-group v-model="form.resultType">
+            <el-radio-button v-for="item in ReturnType" :key="item.key" :label="item.label" :value="item.value" />
+          </el-radio-group>
+        </el-form-item>
+      </el-col>
+      <el-col :span="8">
+        <el-form-item label="自动驼峰" prop="apiScriptAutocamel">
+          <el-radio-group v-model="form.apiScriptAutocamel">
+            <el-radio-button v-for="item in Boolean" :key="item.key" :label="item.label" :value="item.value" />
+          </el-radio-group>
+        </el-form-item>
+      </el-col>
+      <el-col :span="8">
+        <el-form-item label="独立Count" prop="apiScriptCountSwitch" v-if="form.resultType === 'PAGE'">
+          <el-radio-group v-model="form.apiScriptCountSwitch">
+            <el-radio-button v-for="item in Boolean" :key="item.key" :label="item.label" :value="item.value" />
+          </el-radio-group>
+        </el-form-item>
+      </el-col>
+    </el-row>
+
+
+    <el-row :gutter="20">
+      <el-col :span="form.apiScriptCountSwitch == 1 ? 12 : 24">
+        <el-form-item label="数据脚本" prop="apiScript">
+          <monaco-editor v-model="form.apiScript" language="sql" placeholder="请输入 数据脚本" height="240px"/>
+        </el-form-item>
+      </el-col>
+      <el-col :span="12" v-if="form.apiScriptCountSwitch === 1">
+        <el-form-item label="数据Count脚本" prop="apiScriptCount" label-width="110">
+          <monaco-editor v-model="form.apiScriptCount" language="sql" placeholder="请输入 数据Count脚本" height="240px"/>
+        </el-form-item>
+      </el-col>
+    </el-row>
+
     <el-divider content-position="right">
       <el-button link type="primary" icon="VideoPlay" @click="testScript" size="small" plain>
         脚本测试
@@ -40,6 +70,7 @@
 import MonacoEditor from '@/components/MonacoEditor'
 import {sql2apiDefinitionTest} from "@/api/apiDefinition";
 import ReturnType from "@/entity/enums/ReturnType.json"
+import Boolean from "@/entity/enums/Boolean.json"
 
 const props = defineProps({
   form: {
@@ -65,6 +96,9 @@ function testScript() {
     apiCode: props.form.apiCode,
     resultType: props.form.resultType,
     apiScript: props.form.apiScript,
+    apiScriptCount: props.form.apiScriptCount,
+    apiScriptAutocamel: props.form.apiScriptAutocamel,
+    apiScriptCountSwitch: props.form.apiScriptCountSwitch,
     current: queryParams.value.current,
     size: queryParams.value.size,
   }).then(res => {

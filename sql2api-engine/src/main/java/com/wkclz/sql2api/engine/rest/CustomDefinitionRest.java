@@ -140,7 +140,7 @@ public class CustomDefinitionRest {
     public Result customReportInfo(ApiDefinition entity) {
         String apiCode = entity.getApiCode();
         AssertUtil.notNull(apiCode, "apiCode 不能为空");
-        ApiDefinitionDto dto = customApiDefinitionService.getDetailByApiCode(apiCode);
+        ApiDefinitionDto dto = customApiDefinitionService.getBriefByApiCode(apiCode);
 
         List<ApiDefinitionParam> params = customApiDefinitionParamService.getDefinitionParams(apiCode);
         List<ApiDefinitionResult> results = customApiDefinitionResultService.getApiDefinitionResults(apiCode);

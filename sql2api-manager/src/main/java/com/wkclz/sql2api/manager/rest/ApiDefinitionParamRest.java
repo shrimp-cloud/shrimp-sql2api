@@ -268,7 +268,7 @@ public class ApiDefinitionParamRest {
      */
     @PostMapping(Routes.DEFINITION_PARAM_EXTRACT)
     public Result apiDefinitionParamExtract(@RequestBody ApiDefinitionParamDto dto) {
-        AssertUtil.notNull(dto.getApiScript(), "apiCode 不能为空");
+        AssertUtil.notNull(dto.getApiCode(), "apiCode 不能为空");
         AssertUtil.notNull(dto.getApiScript(), "apiScript 不能为空");
         List<ApiDefinitionParam> params = apiDefinitionParamService.paramsExtract(dto);
         return Result.data(params);

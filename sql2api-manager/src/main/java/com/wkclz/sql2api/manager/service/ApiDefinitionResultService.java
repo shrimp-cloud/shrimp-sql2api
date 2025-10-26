@@ -4,6 +4,7 @@ import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.exception.UserException;
 import com.wkclz.common.utils.AssertUtil;
+import com.wkclz.common.utils.StringUtil;
 import com.wkclz.mybatis.base.BaseService;
 import com.wkclz.mybatis.bean.ColumnQuery;
 import com.wkclz.mybatis.bean.DataTypeEnum;
@@ -98,6 +99,10 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
             if (fieldSet.contains(result)) {
                 continue;
             }
+            if (dto.getApiScriptAutocamel() != null && dto.getApiScriptAutocamel() == 1) {
+                result = StringUtil.underlineToCamel(result);
+            }
+
             ApiDefinitionResult rp = new ApiDefinitionResult();
             list.add(rp);
             rp.setApiCode(dto.getApiCode());

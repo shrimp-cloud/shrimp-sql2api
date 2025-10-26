@@ -14,7 +14,8 @@
       <el-button type="primary" plain icon="Plus" @click="handleAdd"/>
     </el-form-item>
   </el-form>
-  <el-table v-loading="loading" :data="dataList" size="small">
+  <el-empty  v-if="!props.form.id" description="请将【基础信息】和【SQL脚本】进行一次保存后，再维护参数列表！" />
+  <el-table v-loading="loading" :data="dataList" v-if="props.form.id">
     <el-table-column label="字段编码" prop="fieldCode" min-width="120"/>
     <el-table-column label="字段名称" prop="fieldName" min-width="120"/>
     <el-table-column label="参数类型" prop="fieldType" width="80">
@@ -97,7 +98,7 @@ function handleQuery() {
 
 function handleExtract() {
   sql2apiDefinitionParamExtract({
-    apiCode: queryParams.value.apiCode,
+    apiCode: props.form.apiCode,
     apiScript: props.form.apiScript
   }).then(res => {
     dataList.value = res.data;

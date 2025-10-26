@@ -313,7 +313,10 @@ public class ApiDefinitionRest {
         if (apiScriptObj == null || "".equals(apiScriptObj.toString())) {
             return Result.remind("apiScript 不能为空");
         }
-        Object data = MyBatisHelper.sqlExecutor(resultTypeObj.toString(), apiScriptObj.toString(), map, false);
+        Object autocamel = map.get("apiScriptAutocamel");
+        boolean toCamel = autocamel != null && "1".equals(autocamel.toString());
+
+        Object data = MyBatisHelper.sqlExecutor(resultTypeObj.toString(), apiScriptObj.toString(), map, toCamel);
         if ("OBJECT".equals(resultTypeObj.toString()) && data instanceof LinkedHashMap rt) {
             data = MapUtil.linkedHashMap2List(rt);
         }
@@ -330,8 +333,14 @@ public class ApiDefinitionRest {
         if (entity.getEnableFlag() == null) {
             entity.setEnableFlag(1);
         }
-        if (entity.getHumpConversionSwitch() == null) {
-            entity.setHumpConversionSwitch(1);
+        if (entity.getApiScriptAutocamel() == null) {
+            entity.setApiScriptAutocamel(1);
+        }
+        if (entity.getApiScriptCountSwitch() == null) {
+            entity.setApiScriptCountSwitch(0);
+        }
+        if ("PAGE".equalsIgnoreCase(entity.getResultType()) && entity.getApiScriptCountSwitch() == 1) {
+            Assert.notNull(entity.getApiScriptCount(), "apiScriptCount can not be null");
         }
     }
 
