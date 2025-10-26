@@ -1,13 +1,14 @@
-package com.wkclz.sql2api.manager.service;//package com.wkclz.sys.service;
+package com.wkclz.sql2api.engine.service;//package com.wkclz.sys.service;
 
 import cn.hutool.core.date.DateUtil;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.utils.MapUtil;
 import com.wkclz.mybatis.helper.MyBatisHelper;
 import com.wkclz.spring.helper.ResponseHelper;
+import com.wkclz.sql2api.engine.dao.CustomApiDefinitionResultMapper;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import com.wkclz.sql2api.engine.helper.ExcelHelper;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +20,7 @@ import java.util.*;
 public class DefinitionService {
 
     @Autowired
-    private ApiDefinitionResultService mdmReportResultService;
+    private CustomApiDefinitionResultMapper customApiDefinitionResultMapper;
 
     public void definitionExport(HttpServletResponse response, ApiDefinition report, Map<String, Object> map) {
         if (report == null) {
@@ -49,7 +50,7 @@ public class DefinitionService {
 
         String name = report.getApiName() + "_" + DateUtil.format(new Date(), "yyyy-MM-dd HH:mm:ss");
 
-        List<ApiDefinitionResult> results = mdmReportResultService.getResultsByReportCode(apiCode);
+        List<ApiDefinitionResult> results = customApiDefinitionResultMapper.getApiDefinitionResults(apiCode);
         List<String> dataKeys = results.stream().map(ApiDefinitionResult::getFieldCode).toList();
         List<String> headers = results.stream().map(ApiDefinitionResult::getFieldName).toList();
         String file = ExcelHelper.createFile(name, data, dataKeys, headers);

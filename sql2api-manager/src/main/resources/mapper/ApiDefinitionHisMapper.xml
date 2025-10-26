@@ -3,8 +3,8 @@
 <mapper namespace="com.wkclz.sql2api.manager.dao.ApiDefinitionHisMapper">
 
     <select id="getDefinitionHisList"
-            parameterType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionHisDto"
-            resultType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionHisDto">
+            parameterType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionHisDto"
+            resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionHisDto">
         SELECT
             id,
             group_code,

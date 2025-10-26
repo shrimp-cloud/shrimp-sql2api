@@ -1,7 +1,7 @@
 package com.wkclz.sql2api.manager.dao;
 
 import com.wkclz.mybatis.base.BaseMapper;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import org.apache.ibatis.annotations.Mapper;
 
 /**

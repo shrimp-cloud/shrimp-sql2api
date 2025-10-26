@@ -3,7 +3,7 @@ package com.wkclz.sql2api.manager.dao;
 import com.wkclz.mybatis.bean.ColumnInfo;
 import com.wkclz.mybatis.bean.IndexInfo;
 import com.wkclz.mybatis.bean.TableInfo;
-import com.wkclz.sql2api.manager.domain.vo.TableInfoPo;
+import com.wkclz.sql2api.manager.domain.TableInfoPo;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

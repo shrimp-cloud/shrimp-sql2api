@@ -1,4 +1,4 @@
-package com.wkclz.sql2api.manager.domain.entity;
+package com.wkclz.sql2api.engine.domain.entity;
 
 import com.wkclz.common.annotation.Desc;
 import com.wkclz.common.entity.BaseEntity;
@@ -11,12 +11,12 @@ import lombok.EqualsAndHashCode;
 /**
  * Description Create by shrimp-gen
  * @author wangkaicun
- * @table api_definition (API 定义) 重新生成代码会覆盖
+ * @table api_definition_his (API 定义 历史) 重新生成代码会覆盖
  */
 
 @Data
 @EqualsAndHashCode(callSuper = false)
-public class ApiDefinition extends BaseEntity {
+public class ApiDefinitionHis extends BaseEntity {
 
     /**
      * API 分组编码
@@ -79,8 +79,8 @@ public class ApiDefinition extends BaseEntity {
     private Integer humpConversionSwitch;
 
 
-    public static ApiDefinition copy(ApiDefinition source, ApiDefinition target) {
-        if (target == null ) { target = new ApiDefinition();}
+    public static ApiDefinitionHis copy(ApiDefinitionHis source, ApiDefinitionHis target) {
+        if (target == null ) { target = new ApiDefinitionHis();}
         if (source == null) { return target; }
         target.setId(source.getId());
         target.setGroupCode(source.getGroupCode());
@@ -103,8 +103,8 @@ public class ApiDefinition extends BaseEntity {
         return target;
     }
 
-    public static ApiDefinition copyIfNotNull(ApiDefinition source, ApiDefinition target) {
-        if (target == null ) { target = new ApiDefinition();}
+    public static ApiDefinitionHis copyIfNotNull(ApiDefinitionHis source, ApiDefinitionHis target) {
+        if (target == null ) { target = new ApiDefinitionHis();}
         if (source == null) { return target; }
         if (source.getId() != null) { target.setId(source.getId()); }
         if (source.getGroupCode() != null) { target.setGroupCode(source.getGroupCode()); }

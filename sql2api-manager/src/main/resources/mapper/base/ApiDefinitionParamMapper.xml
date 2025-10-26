@@ -145,7 +145,7 @@
   </sql>
 
   <!-- count 统计 -->
-  <select id="count" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam" resultType="java.lang.Long">
+  <select id="count" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam" resultType="java.lang.Long">
     SELECT
       count(*) count
     FROM
@@ -154,7 +154,7 @@
   </select>
 
   <!-- getById 主键查询 -->
-  <select id="getById" parameterType="java.lang.Long" resultType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <select id="getById" parameterType="java.lang.Long" resultType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     SELECT
       <include refid="allColumns"/>
     FROM
@@ -165,7 +165,7 @@
   </select>
 
   <!-- getByEntity 模型查询, 要求唯一 -->
-  <select id="getByEntity" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam" resultType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <select id="getByEntity" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam" resultType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     SELECT
       <include refid="allColumns"/>
     FROM
@@ -175,7 +175,7 @@
   </select>
 
   <!-- list 列表查询, 不包含Blob -->
-  <select id="list" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam" resultType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <select id="list" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam" resultType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     SELECT
       <include refid="baseColumns"/>
     FROM
@@ -192,7 +192,7 @@
   </select>
 
   <!-- insert (选择性)插入 -->
-  <insert id="insert" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <insert id="insert" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
       SELECT LAST_INSERT_ID()
     </selectKey>
@@ -244,7 +244,7 @@
   </insert>
 
   <!-- updateAll 更新(带乐观锁) -->
-  <update id="updateAll" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <update id="updateAll" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     UPDATE
       api_definition_param
     SET
@@ -271,7 +271,7 @@
   </update>
 
   <!-- updateSelective 选择性更新(带乐观锁) -->
-  <update id="updateSelective" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <update id="updateSelective" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     UPDATE
       api_definition_param
     SET
@@ -283,7 +283,7 @@
   </update>
 
   <!-- updateSelectiveWithoutLock 选择性更新(不带乐观锁) -->
-  <update id="updateSelectiveWithoutLock" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <update id="updateSelectiveWithoutLock" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     UPDATE
       api_definition_param
     SET
@@ -294,7 +294,7 @@
   </update>
 
   <!-- updateBatch 批量更新(不带乐观锁) -->
-  <update id="updateBatch" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <update id="updateBatch" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     UPDATE api_definition_param
     SET
       version = version + 1,
@@ -319,7 +319,7 @@
   </update>
 
   <!-- delete (逻辑)删除 -->
-  <update id="delete" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam">
+  <update id="delete" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
     UPDATE api_definition_param
     SET
       status = DATE_FORMAT(NOW(6), '%Y%m%d%H%i%s%m'),

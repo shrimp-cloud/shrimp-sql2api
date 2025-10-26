@@ -1,8 +1,10 @@
 package com.wkclz.sql2api.manager.rest;
 
-import com.wkclz.common.annotation.Desc;
 import com.wkclz.common.annotation.Router;
 
+/**
+ * @author shrimp
+ */
 @Router("s2a")
 public interface Routes {
 
@@ -38,19 +40,6 @@ public interface Routes {
     String DEFINITION_RESULT_UPDATE = "/definition/result/update";
     String DEFINITION_RESULT_REMOVE = "/definition/result/remove";
     String DEFINITION_RESULT_EXTRACT = "/definition/result/extract";
-
-
-
-
-    @Desc("31. custom-report-列表")
-    String CUSTOM_DEFINITION_OPTIONS = "/custom/definition/options";
-    @Desc("32. custom-report-详情")
-    String CUSTOM_DEFINITION_INFO = "/custom/definition/info";
-    @Desc("33. custom-report-执行")
-    String CUSTOM_DEFINITION_EXEC = "/custom/definition/exec";
-    @Desc("34. custom-report-导出")
-    String CUSTOM_DEFINITION_EXPORT = "/custom/definition/export";
-
 
 
 }

@@ -1,6 +1,6 @@
-package com.wkclz.sql2api.manager.domain.dto;
+package com.wkclz.sql2api.engine.domain.dto;
 
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

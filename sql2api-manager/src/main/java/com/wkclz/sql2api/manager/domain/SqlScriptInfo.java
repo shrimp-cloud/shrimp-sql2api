@@ -1,4 +1,4 @@
-package com.wkclz.sql2api.manager.domain.vo;
+package com.wkclz.sql2api.manager.domain;
 
 import com.wkclz.mybatis.bean.TableInfo;
 import com.wkclz.mybatis.bean.UpdateInfo;

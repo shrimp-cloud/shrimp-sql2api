@@ -8,8 +8,8 @@ import com.wkclz.mybatis.base.BaseService;
 import com.wkclz.mybatis.base.PageQuery;
 import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionHisMapper;
-import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionHisDto;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis;
+import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionHisDto;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionHis;
 import org.springframework.stereotype.Service;
 
 /**

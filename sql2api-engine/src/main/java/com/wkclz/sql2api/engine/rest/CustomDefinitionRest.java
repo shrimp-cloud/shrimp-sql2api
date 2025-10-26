@@ -1,19 +1,19 @@
-package com.wkclz.sql2api.manager.rest;
+package com.wkclz.sql2api.engine.rest;
 
 import com.wkclz.common.entity.Result;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.mybatis.helper.MyBatisHelper;
-import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinition;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionParam;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionResult;
-import com.wkclz.sql2api.manager.service.ApiDefinitionParamService;
-import com.wkclz.sql2api.manager.service.ApiDefinitionResultService;
-import com.wkclz.sql2api.manager.service.ApiDefinitionService;
-import com.wkclz.sql2api.manager.service.DefinitionService;
+import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
+import com.wkclz.sql2api.engine.service.CustomApiDefinitionParamService;
+import com.wkclz.sql2api.engine.service.CustomApiDefinitionResultService;
+import com.wkclz.sql2api.engine.service.CustomApiDefinitionService;
+import com.wkclz.sql2api.engine.service.DefinitionService;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,22 +24,20 @@ import java.util.Map;
  * @author wangkaicun
  * @table mdm_definition (API定义) 示例rest 接口，代码重新生成会覆盖
  */
+@AllArgsConstructor
 @RestController
 public class CustomDefinitionRest {
 
-    @Autowired
-    private DefinitionService definitionService;
-    @Autowired
-    private ApiDefinitionService apiDefinitionService;
-    @Autowired
-    private ApiDefinitionParamService apiDefinitionParamService;
-    @Autowired
-    private ApiDefinitionResultService apiDefinitionResultService;
+    private final DefinitionService definitionService;
+    private final CustomApiDefinitionService customApiDefinitionService;
+    private final CustomApiDefinitionParamService customApiDefinitionParamService;
+    private final CustomApiDefinitionResultService customApiDefinitionResultService;
+
 
 
     /**
-     * @api {get} /custom/definition/options 31. custom-definition-列表
-     * @apiGroup REPORT
+     * @api {get} /custom/definition/options 1. custom-definition-列表
+     * @apiGroup SQL_API_CUSTOM
      *
      * @apiVersion 0.0.1
      * @apiDescription API定义-获取分页
@@ -71,14 +69,14 @@ public class CustomDefinitionRest {
      */
     @GetMapping(Routes.CUSTOM_DEFINITION_OPTIONS)
     public Result customReportOptions(ApiDefinition entity) {
-        List<ApiDefinition> list = apiDefinitionService.getReportOption(entity);
+        List<ApiDefinition> list = customApiDefinitionService.getReportOption(entity);
         return Result.data(list);
     }
 
 
     /**
      * @api {get} /custom/definition/info 32. custom-definition-详情
-     * @apiGroup REPORT
+     * @apiGroup SQL_API_CUSTOM
      *
      * @apiVersion 0.0.1
      * @apiDescription API定义-获取详情
@@ -140,30 +138,23 @@ public class CustomDefinitionRest {
      */
     @GetMapping(Routes.CUSTOM_DEFINITION_INFO)
     public Result customReportInfo(ApiDefinition entity) {
-        AssertUtil.notNull(entity.getApiCode(), "apiCode 不能为空");
-        entity = apiDefinitionService.getWithCheck(entity);
-        entity.setApiScript(null);
+        String apiCode = entity.getApiCode();
+        AssertUtil.notNull(apiCode, "apiCode 不能为空");
+        ApiDefinitionDto dto = customApiDefinitionService.getDetailByApiCode(apiCode);
 
-        ApiDefinitionParam param = new ApiDefinitionParam();
-        param.setApiCode(entity.getApiCode());
-        param.setOrderBy("sort, id");
-        List<ApiDefinitionParam> params = apiDefinitionParamService.list(param);
+        List<ApiDefinitionParam> params = customApiDefinitionParamService.getDefinitionParams(apiCode);
+        List<ApiDefinitionResult> results = customApiDefinitionResultService.getApiDefinitionResults(apiCode);
 
-        ApiDefinitionResult result = new ApiDefinitionResult();
-        result.setApiCode(entity.getApiCode());
-        result.setOrderBy("sort, id");
-        List<ApiDefinitionResult> results = apiDefinitionResultService.list(result);
-
-        ApiDefinitionDto dto = ApiDefinitionDto.copy(entity);
         dto.setParams(params);
         dto.setResults(results);
+
         return Result.data(dto);
     }
 
 
     /**
      * @api {get} /custom/definition/exec 33. custom-definition-执行
-     * @apiGroup REPORT
+     * @apiGroup SQL_API_CUSTOM
      *
      * @apiVersion 0.0.1
      * @apiDescription API定义-获取详情
@@ -189,7 +180,8 @@ public class CustomDefinitionRest {
         if (definitionCodeObj == null || "".equals(definitionCodeObj.toString())) {
             return Result.remind("definitionCode 不能为空");
         }
-        ApiDefinition definition =  apiDefinitionService.getApiDefinitionByCode(definitionCodeObj.toString());
+        String apiCode = definitionCodeObj.toString();
+        ApiDefinition definition =  customApiDefinitionService.getFullByApiCode(apiCode);
         String apiScript = definition.getApiScript();
         String resultType = definition.getResultType();
         Object data = MyBatisHelper.sqlExecutor(resultType, apiScript, map, false);
@@ -199,7 +191,7 @@ public class CustomDefinitionRest {
 
     /**
      * @api {post} /custom/definition/export 34. custom-definition-导出
-     * @apiGroup REPORT
+     * @apiGroup SQL_API_CUSTOM
      *
      * @apiVersion 0.0.1
      * @apiDescription API定义-获取详情
@@ -225,7 +217,8 @@ public class CustomDefinitionRest {
         if (definitionCodeObj == null || "".equals(definitionCodeObj.toString())) {
             throw BizException.error("definitionCode 不能为空");
         }
-        ApiDefinition definition =  apiDefinitionService.getApiDefinitionByCode(definitionCodeObj.toString());
+        String apiCode = definitionCodeObj.toString();
+        ApiDefinition definition =  customApiDefinitionService.getFullByApiCode(apiCode);
         definitionService.definitionExport(response, definition, map);
     }
 

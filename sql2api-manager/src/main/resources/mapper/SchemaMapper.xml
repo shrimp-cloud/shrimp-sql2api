@@ -3,7 +3,7 @@
 <mapper namespace="com.wkclz.sql2api.manager.dao.SchemaMapper">
 
     <select id="getTables"
-            parameterType="com.wkclz.sql2api.manager.domain.vo.TableInfoPo"
+            parameterType="com.wkclz.sql2api.manager.domain.TableInfoPo"
             resultType="com.wkclz.mybatis.bean.TableInfo">
         SELECT
             table_schema,
@@ -21,7 +21,7 @@
     </select>
 
     <select id="getColumns"
-            parameterType="com.wkclz.sql2api.manager.domain.vo.TableInfoPo"
+            parameterType="com.wkclz.sql2api.manager.domain.TableInfoPo"
             resultType="com.wkclz.mybatis.bean.ColumnInfo">
         SELECT
             table_schema,
@@ -48,7 +48,7 @@
     </select>
 
     <select id="getIndexs"
-            parameterType="com.wkclz.sql2api.manager.domain.vo.TableInfoPo"
+            parameterType="com.wkclz.sql2api.manager.domain.TableInfoPo"
             resultType="com.wkclz.mybatis.bean.IndexInfo">
         SELECT
             table_schema,

@@ -99,7 +99,7 @@
   </sql>
 
   <!-- count 统计 -->
-  <select id="count" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup" resultType="java.lang.Long">
+  <select id="count" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup" resultType="java.lang.Long">
     SELECT
       count(*) count
     FROM
@@ -108,7 +108,7 @@
   </select>
 
   <!-- getById 主键查询 -->
-  <select id="getById" parameterType="java.lang.Long" resultType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <select id="getById" parameterType="java.lang.Long" resultType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     SELECT
       <include refid="allColumns"/>
     FROM
@@ -119,7 +119,7 @@
   </select>
 
   <!-- getByEntity 模型查询, 要求唯一 -->
-  <select id="getByEntity" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup" resultType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <select id="getByEntity" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup" resultType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     SELECT
       <include refid="allColumns"/>
     FROM
@@ -129,7 +129,7 @@
   </select>
 
   <!-- list 列表查询, 不包含Blob -->
-  <select id="list" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup" resultType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <select id="list" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup" resultType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     SELECT
       <include refid="baseColumns"/>
     FROM
@@ -146,7 +146,7 @@
   </select>
 
   <!-- insert (选择性)插入 -->
-  <insert id="insert" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <insert id="insert" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
       SELECT LAST_INSERT_ID()
     </selectKey>
@@ -182,7 +182,7 @@
   </insert>
 
   <!-- updateAll 更新(带乐观锁) -->
-  <update id="updateAll" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <update id="updateAll" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     UPDATE
       api_group
     SET
@@ -201,7 +201,7 @@
   </update>
 
   <!-- updateSelective 选择性更新(带乐观锁) -->
-  <update id="updateSelective" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <update id="updateSelective" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     UPDATE
       api_group
     SET
@@ -213,7 +213,7 @@
   </update>
 
   <!-- updateSelectiveWithoutLock 选择性更新(不带乐观锁) -->
-  <update id="updateSelectiveWithoutLock" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <update id="updateSelectiveWithoutLock" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     UPDATE
       api_group
     SET
@@ -224,7 +224,7 @@
   </update>
 
   <!-- updateBatch 批量更新(不带乐观锁) -->
-  <update id="updateBatch" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <update id="updateBatch" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     UPDATE api_group
     SET
       version = version + 1,
@@ -241,7 +241,7 @@
   </update>
 
   <!-- delete (逻辑)删除 -->
-  <update id="delete" parameterType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+  <update id="delete" parameterType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
     UPDATE api_group
     SET
       status = DATE_FORMAT(NOW(6), '%Y%m%d%H%i%s%m'),

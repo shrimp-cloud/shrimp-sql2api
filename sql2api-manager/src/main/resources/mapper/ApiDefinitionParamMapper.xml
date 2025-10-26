@@ -3,8 +3,8 @@
 <mapper namespace="com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper">
 
     <select id="getDefinitionParamList"
-            parameterType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionParamDto"
-            resultType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionParamDto">
+            parameterType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionParamDto"
+            resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionParamDto">
         SELECT
             id,
             api_code,

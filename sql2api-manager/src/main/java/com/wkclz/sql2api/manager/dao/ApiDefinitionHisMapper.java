@@ -1,8 +1,8 @@
 package com.wkclz.sql2api.manager.dao;
 
 import com.wkclz.mybatis.base.BaseMapper;
-import com.wkclz.sql2api.manager.domain.dto.ApiDefinitionHisDto;
-import com.wkclz.sql2api.manager.domain.entity.ApiDefinitionHis;
+import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionHisDto;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionHis;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

@@ -3,8 +3,8 @@
 <mapper namespace="com.wkclz.sql2api.manager.dao.ApiDefinitionMapper">
 
     <select id="getDefinitionList"
-            parameterType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto"
-            resultType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto">
+            parameterType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto"
+            resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto">
         SELECT
             d.id,
             d.group_code,
@@ -45,22 +45,6 @@
             d.sort ASC,
             d.id ASC
     </select>
-
-
-    <select id="getReportOption" parameterType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto" resultType="com.wkclz.sql2api.manager.domain.dto.ApiDefinitionDto">
-        SELECT
-            group_code,
-            api_code,
-            api_name,
-            result_type
-        FROM
-            api_definition
-        WHERE
-            `status` = 1
-        ORDER BY
-            sort, id
-    </select>
-
 
 </mapper>
 

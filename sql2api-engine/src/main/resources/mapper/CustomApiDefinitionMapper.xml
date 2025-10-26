@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wkclz.sql2api.engine.dao.CustomApiDefinitionMapper">
+
+    <select id="getReportOption" parameterType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto" resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto">
+        SELECT
+            group_code,
+            api_code,
+            api_name,
+            result_type
+        FROM
+            api_definition
+        WHERE
+            `status` = 1
+        ORDER BY
+            sort, id
+    </select>
+
+
+    <select id="getDetailByApiCode" parameterType="java.lang.String" resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto">
+        SELECT
+            id,
+            group_code,
+            api_code,
+            api_name,
+            api_method,
+            api_uri,
+            result_type,
+            enable_flag,
+            hump_conversion_switch
+        FROM
+            api_definition
+        WHERE
+            `status` = 1
+            AND api_code = #{apiCode}
+    </select>
+
+
+    <select id="getFullByApiCode" parameterType="java.lang.String" resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto">
+        SELECT
+            id,
+            group_code,
+            api_code,
+            api_name,
+            api_method,
+            api_uri,
+            result_type,
+            enable_flag,
+            hump_conversion_switch,
+            api_script,
+            api_script_count
+        FROM
+            api_definition
+        WHERE
+            `status` = 1
+            AND api_code = #{apiCode}
+    </select>
+
+
+
+
+</mapper>
+

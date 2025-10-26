@@ -3,8 +3,8 @@
 <mapper namespace="com.wkclz.sql2api.manager.dao.ApiGroupMapper">
 
     <select id="getApiGroupList"
-            parameterType="com.wkclz.sql2api.manager.domain.dto.ApiGroupDto"
-            resultType="com.wkclz.sql2api.manager.domain.dto.ApiGroupDto">
+            parameterType="com.wkclz.sql2api.engine.domain.dto.ApiGroupDto"
+            resultType="com.wkclz.sql2api.engine.domain.dto.ApiGroupDto">
       SELECT
         id,
         group_code,
@@ -28,7 +28,7 @@
     </select>
 
     <select id="getOptions"
-            resultType="com.wkclz.sql2api.manager.domain.entity.ApiGroup">
+            resultType="com.wkclz.sql2api.engine.domain.entity.ApiGroup">
         SELECT
           group_code,
           group_name

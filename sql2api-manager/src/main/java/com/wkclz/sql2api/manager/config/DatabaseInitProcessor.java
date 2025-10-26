@@ -3,7 +3,7 @@ package com.wkclz.sql2api.manager.config;
 import com.wkclz.mybatis.bean.ColumnInfo;
 import com.wkclz.mybatis.bean.IndexInfo;
 import com.wkclz.mybatis.bean.TableInfo;
-import com.wkclz.sql2api.manager.domain.vo.SqlScriptInfo;
+import com.wkclz.sql2api.manager.domain.SqlScriptInfo;
 import com.wkclz.sql2api.manager.helper.DatabaseUpdateHelper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

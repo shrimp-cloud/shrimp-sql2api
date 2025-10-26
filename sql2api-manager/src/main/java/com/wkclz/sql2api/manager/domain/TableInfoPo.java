@@ -1,4 +1,4 @@
-package com.wkclz.sql2api.manager.domain.vo;
+package com.wkclz.sql2api.manager.domain;
 
 import lombok.Data;
 

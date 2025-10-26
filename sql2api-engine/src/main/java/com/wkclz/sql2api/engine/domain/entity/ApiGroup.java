@@ -1,4 +1,4 @@
-package com.wkclz.sql2api.manager.domain.entity;
+package com.wkclz.sql2api.engine.domain.entity;
 
 import com.wkclz.common.annotation.Desc;
 import com.wkclz.common.entity.BaseEntity;
