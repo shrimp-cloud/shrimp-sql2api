@@ -9,9 +9,9 @@ import com.wkclz.sql2api.engine.dao.CustomApiDefinitionResultMapper;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import com.wkclz.sql2api.engine.helper.ExcelHelper;
+import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -19,7 +19,7 @@ import java.util.*;
 @Service
 public class DefinitionService {
 
-    @Autowired
+    @Resource
     private CustomApiDefinitionResultMapper customApiDefinitionResultMapper;
 
     public void definitionExport(HttpServletResponse response, ApiDefinition report, Map<String, Object> map) {

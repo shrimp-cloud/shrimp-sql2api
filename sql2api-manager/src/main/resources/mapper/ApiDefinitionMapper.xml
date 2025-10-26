@@ -28,8 +28,8 @@
         FROM
             api_definition d
             LEFT JOIN api_group g ON d.group_code = g.group_code AND g.`status` = 1
-            LEFT JOIN api_definition_param rp ON rp.api_code = r.api_code AND rp.`status` = 1
-            LEFT JOIN api_definition_result rr ON rr.api_code = r.api_code AND rr.`status` = 1
+            LEFT JOIN api_definition_param rp ON rp.api_code = d.api_code AND rp.`status` = 1
+            LEFT JOIN api_definition_result rr ON rr.api_code = d.api_code AND rr.`status` = 1
         WHERE
             d.`status` = 1
             <if test="groupCode != null">AND d.group_code = #{groupCode}</if>
@@ -40,7 +40,8 @@
             <if test="resultType != null">AND d.result_type = #{resultType} </if>
             <if test="enableFlag != null">AND d.enable_flag = #{enableFlag} </if>
         GROUP BY
-            d.id
+            d.id,
+            g.id
         ORDER BY
             d.sort ASC,
             d.id ASC

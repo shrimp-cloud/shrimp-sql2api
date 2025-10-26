@@ -44,6 +44,14 @@ spring:
     default-property-inclusion: non_null
 
 
+
+cas:
+  login:
+    private-key: MIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEAoQY9LVE9jlCvrMTNNswV7URTfkE2Ac8CDG5Rd9yP3jRxCl7FXwrgRbwL/TH8ak5q+3/tGXRG/NkHILfOQa132QIDAQABAkAB2yajNNZFjhhe9gbFMgLdBlutryE+Ue1HXjx/VJzDlijwnur95NDU5PRX0mPcGCmZqMbHXf+P9R3X1ihpEi4NAiEAsjIcudwBr8CmhQkKtB9sOSek3j/3MFjD4/IXOTlhYjUCIQDnVMpLoAT2N37IodaQ53D4FGYUI2m9Rlkm0BPq1YvzlQIgUvDQPhIRFuTsnO9gdAZMMS4qpufO/knSo76C4Le8hCECIB8MRkp4I7JYKHANKJsyNPtW4Yx6ZEq/EmAfNU0jdDExAiEAoX62FaBaOku8AoqqjSa9ke1YbydoyCIktnNlKGKTGqs=
+
+
+
+
 ##### client & service 公用配置 #####
 
 # Tomcat specifics
