@@ -8,6 +8,12 @@
         <el-tab-pane label="SQL脚本" name="sql">
           <sql ref="sqlRef" v-model:form="form" v-model:rules="rules" />
         </el-tab-pane>
+        <el-tab-pane label="请求参数" name="param">
+          <param-list ref="paramRef" v-model:form="form" />
+        </el-tab-pane>
+        <el-tab-pane label="返回结果集" name="result">
+          <result-list ref="resultRef" v-model:form="form" />
+        </el-tab-pane>
       </el-tabs>
     </el-form>
     <template #footer>
@@ -24,6 +30,8 @@ import {sql2apiDefinitionDetail, sql2apiDefinitionCreate, sql2apiDefinitionUpdat
 
 import Basic from "./basic"
 import Sql from "./sql"
+import ParamList from "./paramList"
+import ResultList from "./resultList"
 
 defineExpose({init});
 const emit = defineEmits(["change"]);
@@ -79,6 +87,9 @@ function init(row) {
       title.value = "修改";
       nextTick(() => {
         proxy.$refs["basicRef"].init();
+        // proxy.$refs["sqlRef"].init();
+        proxy.$refs["paramRef"].init();
+        proxy.$refs["resultRef"].init();
       })
     });
   }

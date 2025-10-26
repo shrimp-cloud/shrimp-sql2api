@@ -49,3 +49,29 @@ export function sql2apiDefinitionParamUpdate(data) {
 export function sql2apiDefinitionParamRemove(data) {
   return request({url: '/s2a/sql2api/definition/param/remove', method: 'post', data});
 }
+// 5. 接口定义-参数-分析
+export function sql2apiDefinitionParamExtract(data) {
+  return request({url: '/s2a/sql2api/definition/param/extract', method: 'post', data});
+}
+
+
+// 1. 接口定义-结果集-列表
+export function sql2apiDefinitionResultList(params) {
+  return request({url: '/s2a/sql2api/definition/result/list', method: 'get', params});
+}
+// 2. 接口定义-结果集-新建
+export function sql2apiDefinitionResultCreate(data) {
+  return request({url: '/s2a/sql2api/definition/result/create', method: 'post', data});
+}
+// 3. 接口定义-结果集-更新
+export function sql2apiDefinitionResultUpdate(data) {
+  return request({url: '/s2a/sql2api/definition/result/update', method: 'post', data});
+}
+// 4. 接口定义-结果集-删除
+export function sql2apiDefinitionResultRemove(data) {
+  return request({url: '/s2a/sql2api/definition/result/remove', method: 'post', data});
+}
+// 5. 接口定义-结果集-分析
+export function sql2apiDefinitionResultExtract(data) {
+  return request({url: '/s2a/sql2api/definition/result/extract', method: 'post', data});
+}

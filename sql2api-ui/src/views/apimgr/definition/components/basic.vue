@@ -29,16 +29,6 @@
       <el-form-item label="API 路径" prop="apiUri">
         <el-input v-model="form.apiUri" placeholder="请输入API 路径" />
       </el-form-item>
-      <el-form-item label="返回值类型" prop="resultType">
-        <el-radio-group v-model="form.resultType">
-          <el-radio-button v-for="item in ReturnType" :key="item.key" :label="item.label" :value="item.value" />
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item label="返回驼峰" prop="humpConversionSwitch">
-        <el-radio-group v-model="form.humpConversionSwitch">
-          <el-radio-button v-for="item in Boolean" :key="item.key" :label="item.label" :value="item.value" />
-        </el-radio-group>
-      </el-form-item>
       <el-form-item label="启用" prop="enableFlag">
         <el-radio-group v-model="form.enableFlag">
           <el-radio-button v-for="item in Boolean" :key="item.key" :label="item.label" :value="item.value" />
@@ -50,9 +40,8 @@
 
 <script setup lang="ts">
 import { sql2apiGroupOptions} from "@/api/apiGroup";
-import Boolean from "@/entity/enums/Boolean.json"
-import Method from "@/entity/enums/Method.json"
-import ReturnType from "@/entity/enums/ReturnType.json"
+import Boolean from "@/entity/enums/Boolean.json";
+import Method from "@/entity/enums/Method.json";
 
 const props = defineProps({
   form: {

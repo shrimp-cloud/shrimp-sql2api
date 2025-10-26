@@ -1,5 +1,10 @@
 <template>
   <div>
+    <el-form-item label="返回值类型" prop="resultType">
+      <el-radio-group v-model="form.resultType">
+        <el-radio-button v-for="item in ReturnType" :key="item.key" :label="item.label" :value="item.value" />
+      </el-radio-group>
+    </el-form-item>
     <el-form-item label="数据脚本" prop="apiScript">
       <monaco-editor v-model="form.apiScript" language="sql" placeholder="请输入 数据脚本" height="240px"/>
     </el-form-item>
@@ -29,12 +34,12 @@
         @pagination="testScript"/>
     </div>
   </div>
-
 </template>
 
 <script setup lang="ts">
 import MonacoEditor from '@/components/MonacoEditor'
 import {sql2apiDefinitionTest} from "@/api/apiDefinition";
+import ReturnType from "@/entity/enums/ReturnType.json"
 
 const props = defineProps({
   form: {

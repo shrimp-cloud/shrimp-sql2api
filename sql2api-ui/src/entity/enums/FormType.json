@@ -1,0 +1,58 @@
+[
+  {
+    "key": "TEXT",
+    "value": "TEXT",
+    "label": "文本",
+    "elTagType": "primary"
+  },
+  {
+    "key": "TEXTAREA",
+    "value": "TEXTAREA",
+    "label": "文本域",
+    "elTagType": "primary"
+  },
+  {
+    "key": "DATETIME",
+    "value": "DATETIME",
+    "label": "日期时间",
+    "elTagType": "primary"
+  },
+  {
+    "key": "DATE",
+    "value": "DATE",
+    "label": "日期",
+    "elTagType": "primary"
+  },
+  {
+    "key": "NUMBER",
+    "value": "NUMBER",
+    "label": "数字",
+    "elTagType": "primary"
+  },
+  {
+    "key": "RADIO",
+    "value": "RADIO",
+    "label": "单选",
+    "elTagType": "primary"
+  },
+  {
+    "value": "SELECT",
+    "label": "下拉选择",
+    "elTagType": "primary"
+  },
+  {
+    "value": "SELECT_MULTIPLE",
+    "label": "下拉多选",
+    "elTagType": "primary"
+  },
+  {
+    "value": "IMAGE_UPLOAD",
+    "label": "图像上传",
+    "elTagType": "primary"
+  },
+  {
+    "value": "FILE_UPLOAD",
+    "label": "文件上传",
+    "elTagType": "primary"
+  }
+]
