@@ -59,6 +59,7 @@ public class ApiDefinitionParamService extends BaseService<ApiDefinitionParam, A
         // 查询原有的
         ApiDefinitionParam p = new ApiDefinitionParam();
         p.setApiCode(dto.getApiCode());
+        p.setOrderBy("sort ASC, id ASC");
         List<ApiDefinitionParam> list = list(p);
 
         List<String> fieldSet = list.stream().map(ApiDefinitionParam::getFieldCode).toList();

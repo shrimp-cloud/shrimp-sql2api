@@ -1,5 +1,8 @@
 <template>
   <el-form :model="queryParams" ref="queryRef" :inline="true">
+    <el-form-item prop="apiCode">
+      <el-input v-model="queryParams.apiCode" placeholder="接口编码" disabled style="width: 160px" />
+    </el-form-item>
     <el-form-item prop="fieldCode">
       <el-input v-model="queryParams.fieldCode" placeholder="字段编码" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
     </el-form-item>
@@ -67,7 +70,14 @@ const queryParams = ref({
   fieldName: undefined,
 });
 
+
+watch(() => props.form, val => {
+  init();
+}, {immediate: true});
+
+
 function init() {
+  console.log('paramListInit.props', props)
   clear();
   if (!props || !props.form || !props.form.apiCode) {
     return;

@@ -10,9 +10,9 @@ import com.wkclz.mybatis.bean.ColumnQuery;
 import com.wkclz.mybatis.bean.DataTypeEnum;
 import com.wkclz.mybatis.helper.MyBatisHelper;
 import com.wkclz.mybatis.service.TableInfoService;
-import com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper;
 import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionResultDto;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper;
 import jakarta.annotation.Resource;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.EnumUtils;
@@ -80,6 +80,7 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
         // 查询原有的
         ApiDefinitionResult p = new ApiDefinitionResult();
         p.setApiCode(dto.getApiCode());
+        p.setOrderBy("sort ASC, id ASC");
         List<ApiDefinitionResult> list = list(p);
         String sql = dto.getApiScript();
 
@@ -87,7 +88,8 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
 
         // 从 sql 内提取
         List<String> results = MyBatisHelper.sql2Results(sql, map);
-        // 从表名获取
+
+        // 从字段名获取
         List<ColumnQuery> columnInfos = null;
         if (CollectionUtils.isNotEmpty(results)) {
             ColumnQuery ci = new ColumnQuery();
@@ -96,13 +98,12 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
         }
 
         for (String result : results) {
-            if (fieldSet.contains(result)) {
-                continue;
-            }
             if (dto.getApiScriptAutocamel() != null && dto.getApiScriptAutocamel() == 1) {
                 result = StringUtil.underlineToCamel(result);
             }
-
+            if (fieldSet.contains(result)) {
+                continue;
+            }
             ApiDefinitionResult rp = new ApiDefinitionResult();
             list.add(rp);
             rp.setApiCode(dto.getApiCode());
@@ -113,8 +114,12 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
 
             if (columnInfos != null) {
                 for (ColumnQuery columnInfo : columnInfos) {
-                    if (result.equalsIgnoreCase(columnInfo.getColumnName())) {
-                        rp.setFieldName(columnInfo.getColumnName());
+                    String columnName = columnInfo.getColumnName();
+                    if (dto.getApiScriptAutocamel() != null && dto.getApiScriptAutocamel() == 1) {
+                        columnName = StringUtil.underlineToCamel(columnName);
+                    }
+                    if (result.equalsIgnoreCase(columnName)) {
+                        rp.setFieldName(columnInfo.getColumnComment());
                         String dataType = columnInfo.getDataType().toUpperCase();
                         if (EnumUtils.isValidEnum(DataTypeEnum.class, dataType)) {
                             DataTypeEnum e = DataTypeEnum.valueOf(dataType);

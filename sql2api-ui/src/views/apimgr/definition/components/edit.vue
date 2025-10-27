@@ -91,7 +91,7 @@ function init(row) {
       title.value = "修改";
       nextTick(() => {
         proxy.$refs["basicRef"].init();
-        proxy.$refs["sqlRef"].init();
+        // proxy.$refs["sqlRef"].init();
         proxy.$refs["paramRef"].init();
         proxy.$refs["resultRef"].init();
       })

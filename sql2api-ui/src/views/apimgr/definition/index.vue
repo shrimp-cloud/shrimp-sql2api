@@ -45,6 +45,8 @@
       <el-table-column label="返回类型" prop="resultType" width="80">
         <template #default="{row}"><dict-tag :options="ReturnType" :value="row.resultType"/></template>
       </el-table-column>
+      <el-table-column label="参数" prop="paramCount" width="60"/>
+      <el-table-column label="返回" prop="resultCount" width="60"/>
       <el-table-column label="启用" prop="enableFlag" width="80">
         <template #default="{row}"><dict-tag :options="Boolean" :value="row.enableFlag"/></template>
       </el-table-column>

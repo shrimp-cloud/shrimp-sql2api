@@ -47,8 +47,8 @@ public class CustomDefinitionRest {
      * @apiParamExample {param} 请求样例:
      * ?definitionType=xxxx
      *
-     * @apiSuccess {String} [definitionCode] 报表编码
-     * @apiSuccess {String} [definitionName] 报表名称
+     * @apiSuccess {String} [apiCode] 报表编码
+     * @apiSuccess {String} [apiName] 报表名称
      * @apiSuccess {String} [definitionType] 报表类型
      * @apiSuccess {String} [resultType] 返回类型:OBJECT/LIST
      *
@@ -57,8 +57,8 @@ public class CustomDefinitionRest {
      *     "code": 1,
      *     "data": [
      *         {
-     *             "definitionCode": "definitionCode",
-     *             "definitionName": "definitionName",
+     *             "apiCode": "apiCode",
+     *             "apiName": "apiName",
      *             "definitionType": "definitionType",
      *             "resultType": "resultType",
      *         },
@@ -81,20 +81,18 @@ public class CustomDefinitionRest {
      * @apiVersion 0.0.1
      * @apiDescription API定义-获取详情
      *
-     * @apiParam {String} definitionCode <code>param</code>报表编码
+     * @apiParam {String} apiCode <code>param</code>报表编码
      *
      * @apiParamExample {param} 请求样例:
-     * ?definitionCode=xxxx
+     * ?apiCode=xxxx
      *
      * @apiSuccess {Long} [id] ID
-     * @apiSuccess {String} [definitionCode] 报表编码
-     * @apiSuccess {String} [definitionName] 报表名称
-     * @apiSuccess {String} [definitionType] 报表类型
-     * @apiSuccess {String} [dataScript] 数据脚本
-     * @apiSuccess {String} [resultType] 返回类型:OBJECT/LIST
+     * @apiSuccess {String} [apiCode] 报表编码
+     * @apiSuccess {String} [apiName] 报表名称
+     * @apiSuccess {String} [resultType] 返回类型:OBJECT/LIST/PAGE
      *
      * @apiSuccess {Object[]} [params] 参数列表
-     * @apiSuccess {String} [params.definitionCode] 报表编码
+     * @apiSuccess {String} [params.apiCode] 报表编码
      * @apiSuccess {String} [params.fieldCode] 字段编码
      * @apiSuccess {String} [params.fieldName] 字段名称
      * @apiSuccess {String} [params.fieldType] 参数类型
@@ -102,7 +100,7 @@ public class CustomDefinitionRest {
      * @apiSuccess {Integer} [params.width] 宽度
      *
      * @apiSuccess {Object[]} [results] 结果列表
-     * @apiSuccess {String} [results.definitionCode] 报表编码
+     * @apiSuccess {String} [results.apiCode] 报表编码
      * @apiSuccess {String} [results.fieldCode] 字段编码
      * @apiSuccess {String} [results.fieldName] 字段名称
      * @apiSuccess {Integer} [results.width] 宽度
@@ -113,13 +111,11 @@ public class CustomDefinitionRest {
      *     "code": 1,
      *     "data": {
      *          "id": "id",
-     *          "definitionCode": "definitionCode",
-     *          "definitionName": "definitionName",
-     *          "definitionType": "definitionType",
-     *          "dataScript": "dataScript",
+     *          "apiCode": "apiCode",
+     *          "apiName": "apiName",
      *          "resultType": "resultType",
      *          "params": [
-     *                 "definitionCode": "definitionCode",
+     *                 "apiCode": "apiCode",
      *                 "fieldCode": "fieldCode",
      *                 "fieldName": "fieldName",
      *                 "fieldType": "fieldType",
@@ -127,7 +123,7 @@ public class CustomDefinitionRest {
      *                 "width": "width"
      *          ],
      *          "results": [
-     *                 "definitionCode": "definitionCode",
+     *                 "apiCode": "apiCode",
      *                 "fieldCode": "fieldCode",
      *                 "fieldName": "fieldName",
      *                 "width": "width"
@@ -159,11 +155,11 @@ public class CustomDefinitionRest {
      * @apiVersion 0.0.1
      * @apiDescription API定义-获取详情
      *
-     * @apiParam {String} definitionCode <code>param</code>报表编码
+     * @apiParam {String} apiCode <code>param</code>报表编码
      * @apiParam {String} others <code>param</code>报表定义的其他参数
      *
      * @apiParamExample {param} 请求样例:
-     * ?definitionCode=xxxx&xxx=xxx
+     * ?apiCode=xxxx&xxx=xxx
      *
      * @apiSuccess {Object} [josn] 按报表定义，返回可能有 对象，列表，和分页
      *
@@ -176,15 +172,17 @@ public class CustomDefinitionRest {
      */
     @GetMapping(Routes.CUSTOM_DEFINITION_EXEC)
     public Result customReportExec(@RequestParam Map<String, Object> map) {
-        Object definitionCodeObj = map.get("definitionCode");
-        if (definitionCodeObj == null || "".equals(definitionCodeObj.toString())) {
-            return Result.remind("definitionCode 不能为空");
+        Object apiCodeObj = map.get("apiCode");
+        if (apiCodeObj == null || "".equals(apiCodeObj.toString())) {
+            return Result.remind("apiCode 不能为空");
         }
-        String apiCode = definitionCodeObj.toString();
-        ApiDefinition definition =  customApiDefinitionService.getFullByApiCode(apiCode);
-        String apiScript = definition.getApiScript();
-        String resultType = definition.getResultType();
-        Object data = MyBatisHelper.sqlExecutor(resultType, apiScript, map, false);
+        String apiCode = apiCodeObj.toString();
+        ApiDefinition api =  customApiDefinitionService.getFullByApiCode(apiCode);
+        String apiScript = api.getApiScript();
+        String resultType = api.getResultType();
+        Integer autocamel = api.getApiScriptAutocamel();
+        boolean toCamel = autocamel != null && autocamel == 1;
+        Object data = MyBatisHelper.sqlExecutor(resultType, apiScript, map, toCamel);
         return Result.data(data);
     }
 
@@ -196,11 +194,11 @@ public class CustomDefinitionRest {
      * @apiVersion 0.0.1
      * @apiDescription API定义-获取详情
      *
-     * @apiParam {String} definitionCode <code>param</code>报表编码
+     * @apiParam {String} apiCode <code>param</code>报表编码
      * @apiParam {String} others <code>param</code>报表定义的其他参数
      *
      * @apiParamExample {param} 请求样例:
-     * ?definitionCode=xxxx&xxx=xxx
+     * ?apiCode=xxxx&xxx=xxx
      *
      * @apiSuccess {Object} [file] 文件流
      *
@@ -213,11 +211,11 @@ public class CustomDefinitionRest {
      */
     @PostMapping(Routes.CUSTOM_DEFINITION_EXPORT)
     public void customReportExport(HttpServletResponse response, @RequestBody Map<String, Object> map) {
-        Object definitionCodeObj = map.get("definitionCode");
-        if (definitionCodeObj == null || "".equals(definitionCodeObj.toString())) {
-            throw BizException.error("definitionCode 不能为空");
+        Object apiCodeObj = map.get("apiCode");
+        if (apiCodeObj == null || "".equals(apiCodeObj.toString())) {
+            throw BizException.error("apiCode 不能为空");
         }
-        String apiCode = definitionCodeObj.toString();
+        String apiCode = apiCodeObj.toString();
         ApiDefinition definition =  customApiDefinitionService.getFullByApiCode(apiCode);
         definitionService.definitionExport(response, definition, map);
     }

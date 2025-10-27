@@ -65,6 +65,10 @@ const queryParams = ref({
   fieldName: undefined,
 });
 
+watch(() => props.form, val => {
+  init();
+}, {immediate: true});
+
 function init() {
   clear();
   if (!props || !props.form || !props.form.apiCode) {
@@ -83,7 +87,6 @@ function clear() {
 function getList() {
   loading.value = true;
   const param = JSON.parse(JSON.stringify(queryParams.value));
-  param.apiScriptAutocamel = props.form.apiScriptAutocamel;
   sql2apiDefinitionResultList(param).then(res => {
     dataList.value = res.data;
   }).finally(() => {
