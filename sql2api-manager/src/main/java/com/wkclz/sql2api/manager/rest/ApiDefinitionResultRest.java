@@ -67,8 +67,7 @@ public class ApiDefinitionResultRest {
     @GetMapping(Routes.DEFINITION_RESULT_LIST)
     public Result apiDefinitionesultList(ApiDefinitionResult entity) {
         AssertUtil.notNull(entity.getApiCode(), "apiCode 不能为空");
-        entity.setOrderBy("sort, id");
-        List<ApiDefinitionResult> list = apiDefinitionesultService.list(entity);
+        List<ApiDefinitionResult> list = apiDefinitionesultService.definitionResultList(entity);
         return Result.data(list);
     }
 

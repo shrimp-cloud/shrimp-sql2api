@@ -2,13 +2,38 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper">
 
-  <!-- // 示例查询, 可删除 -->
-  <select id="example" resultType="java.lang.Long">
-    SELECT
-      1 count
-    FROM
-      DUAL
-  </select>
+    <select id="getDefinitionResultList"
+            parameterType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionResultDto"
+            resultType="com.wkclz.sql2api.engine.domain.dto.ApiDefinitionResultDto">
+        SELECT
+            id,
+            api_code,
+            field_code,
+            field_name,
+            field_type,
+            field_form_type,
+            width,
+            sort,
+            create_time,
+            create_by,
+            update_time,
+            update_by,
+            remark,
+            version
+        FROM
+            api_definition_result
+        WHERE
+            `status` = 1
+            AND api_code = #{apiCode}
+            <if test="fieldCode != null">AND field_code LIKE CONCAT('%', #{fieldCode}, '%') </if>
+            <if test="fieldName != null">AND field_name LIKE CONCAT('%', #{fieldName}, '%') </if>
+            <if test="fieldType != null">AND field_type = #{fieldType} </if>
+            <if test="fieldFormType != null">AND field_form_type = #{fieldFormType} </if>
+        ORDER BY
+            sort ASC,
+            id ASC
+    </select>
+
 
 </mapper>
 

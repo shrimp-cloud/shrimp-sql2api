@@ -43,6 +43,12 @@ public class ApiDefinitionResult extends BaseEntity {
     private String fieldType;
 
     /**
+     * 字段表单类型
+     */
+    @Desc("字段表单类型")
+    private String fieldFormType;
+
+    /**
      * 宽度
      */
     @Desc("宽度")
@@ -57,6 +63,7 @@ public class ApiDefinitionResult extends BaseEntity {
         target.setFieldCode(source.getFieldCode());
         target.setFieldName(source.getFieldName());
         target.setFieldType(source.getFieldType());
+        target.setFieldFormType(source.getFieldFormType());
         target.setWidth(source.getWidth());
         target.setSort(source.getSort());
         target.setCreateTime(source.getCreateTime());
@@ -76,6 +83,7 @@ public class ApiDefinitionResult extends BaseEntity {
         if (source.getFieldCode() != null) { target.setFieldCode(source.getFieldCode()); }
         if (source.getFieldName() != null) { target.setFieldName(source.getFieldName()); }
         if (source.getFieldType() != null) { target.setFieldType(source.getFieldType()); }
+        if (source.getFieldFormType() != null) { target.setFieldFormType(source.getFieldFormType()); }
         if (source.getWidth() != null) { target.setWidth(source.getWidth()); }
         if (source.getSort() != null) { target.setSort(source.getSort()); }
         if (source.getCreateTime() != null) { target.setCreateTime(source.getCreateTime()); }

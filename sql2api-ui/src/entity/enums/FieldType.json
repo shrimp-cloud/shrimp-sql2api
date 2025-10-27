@@ -20,7 +20,7 @@
   {
     "key": "datetime",
     "value": "datetime",
-    "label": "时间",
+    "label": "日期时间",
     "elTagType": "primary"
   }
 ]

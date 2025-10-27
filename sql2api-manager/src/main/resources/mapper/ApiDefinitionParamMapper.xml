@@ -8,11 +8,15 @@
         SELECT
             id,
             api_code,
+            field_code,
             field_name,
             field_type,
+            field_form_type,
             placeholder,
             required,
+            validate_script,
             dict_type,
+            width,
             sort,
             create_time,
             create_by,
@@ -21,14 +25,17 @@
             remark,
             version
         FROM
-            api_definition
+            api_definition_param
         WHERE
             `status` = 1
             AND api_code = #{apiCode}
+            <if test="fieldCode != null">AND field_code LIKE CONCAT('%', #{fieldCode}, '%') </if>
             <if test="fieldName != null">AND field_name LIKE CONCAT('%', #{fieldName}, '%') </if>
             <if test="fieldType != null">AND field_type = #{fieldType} </if>
+            <if test="fieldFormType != null">AND field_form_type = #{fieldFormType} </if>
             <if test="required != null">AND required = #{required} </if>
             <if test="dictType != null">AND dict_type = #{dictType} </if>
+            <if test="width != null">AND width = #{width} </if>
         ORDER BY
             sort ASC,
             id ASC

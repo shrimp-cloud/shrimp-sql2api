@@ -37,10 +37,8 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
     private TableInfoService tableInfoService;
 
 
-
-    // 示例方法，可删除
-    public Long example() {
-        return mapper.example();
+    public List<ApiDefinitionResult> definitionResultList(ApiDefinitionResult entity) {
+        return mapper.getDefinitionResultList(entity);
     }
 
     public ApiDefinitionResult create(ApiDefinitionResult entity) {
@@ -124,6 +122,7 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
                         if (EnumUtils.isValidEnum(DataTypeEnum.class, dataType)) {
                             DataTypeEnum e = DataTypeEnum.valueOf(dataType);
                             rp.setFieldType(e.getTsType());
+                            rp.setFieldFormType(e.getInputType());
                         }
                         break;
                     }

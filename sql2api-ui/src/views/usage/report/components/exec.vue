@@ -7,7 +7,7 @@
        <el-form-item v-for="item in api.params" :prop="item.fieldCode" :label="item.fieldName">
 
          <el-date-picker
-             v-if="item.fieldType === 'date'"
+             v-if="item.fieldFormType === 'DATE'"
              v-model="queryParams[item.fieldCode]"
              style='width: 128px'
              value-format="YYYY-MM-DD"
@@ -16,7 +16,7 @@
              @keyup.enter="handleQuery"/>
 
          <el-date-picker
-             v-if="item.fieldType === 'datetime'"
+             v-if="item.fieldFormType === 'DATETIME'"
              v-model="queryParams[item.fieldCode]"
              style='width: 188px'
              value-format="YYYY-MM-DD HH:mm:ss"
@@ -25,7 +25,7 @@
              @keyup.enter="handleQuery"/>
 
          <el-input-number
-           v-if="item.fieldType === 'number'"
+           v-if="item.fieldFormType === 'NUMBER'"
            v-model="queryParams[item.fieldCode]"
            :placeholder="item.placeholder || item.remark || item.fieldName"
            clearable
@@ -33,7 +33,7 @@
            @keyup.enter="handleQuery"/>
 
          <el-input
-           v-if="item.fieldType !== 'date' && item.fieldType !== 'datetime' && item.fieldType !== 'number'"
+           v-if="item.fieldFormType !== 'DATE' && item.fieldFormType !== 'DATETIME' && item.fieldFormType !== 'NUMBER'"
            v-model="queryParams[item.fieldCode]"
            :placeholder="item.placeholder || item.remark || item.fieldName"
            clearable
@@ -57,20 +57,20 @@
             :min-width="item.width || 120">
          <template #default="{row}">
            <div>
-             <span v-if="item.fieldType === 'TEXT'">{{ row[item.fieldCode] }}</span>
-             <span v-if="item.fieldType === 'NUMBER'">{{ row[item.fieldCode] }}</span>
-             <span v-if="item.fieldType === 'DATE'">{{ parseTime(row[item.fieldCode], '{y}-{m}-{d}') }}</span>
-             <span v-if="item.fieldType === 'DATETIME'">{{ parseTime(row[item.fieldCode]) }}</span>
-             <span v-if="item.fieldType === 'IMAGE'">
+             <span v-if="item.fieldFromType === 'TEXT'">{{ row[item.fieldCode] }}</span>
+             <span v-if="item.fieldFromType === 'NUMBER'">{{ row[item.fieldCode] }}</span>
+             <span v-if="item.fieldFromType === 'DATE'">{{ parseTime(row[item.fieldCode], '{y}-{m}-{d}') }}</span>
+             <span v-if="item.fieldFromType === 'DATETIME'">{{ parseTime(row[item.fieldCode]) }}</span>
+             <span v-if="item.fieldFromType === 'IMAGE'">
                <el-image style='width: 25px; height: 25px' :src='row[item.fieldCode]' :preview-src-list=[row[item.fieldCode]]></el-image>
              </span>
 
              <span v-if="
-               item.fieldType !== 'TEXT' &&
-               item.fieldType !== 'NUMBER' &&
-               item.fieldType !== 'DATE' &&
-               item.fieldType !== 'DATETIME' &&
-               item.fieldType !== 'IMAGE' ">
+               item.fieldFromType !== 'TEXT' &&
+               item.fieldFromType !== 'NUMBER' &&
+               item.fieldFromType !== 'DATE' &&
+               item.fieldFromType !== 'DATETIME' &&
+               item.fieldFromType !== 'IMAGE' ">
                  {{ row[item.fieldCode] }}
              </span>
 

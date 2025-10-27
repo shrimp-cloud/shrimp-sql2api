@@ -21,6 +21,9 @@
     <el-table-column label="字段类型" prop="fieldType" width="80">
       <template #default="{row}"><dict-tag :options="FieldType" :value="row.fieldType"/></template>
     </el-table-column>
+    <el-table-column label="展示类型" prop="fieldFormType" width="80">
+      <template #default="{row}"><dict-tag :options="FormType" :value="row.fieldFormType"/></template>
+    </el-table-column>
     <el-table-column label="宽度" prop="width" width="80"/>
     <el-table-column label="排序" prop="sort" width="80"/>
     <el-table-column label="备注" prop="remark" min-width="120"/>
@@ -44,6 +47,7 @@
 <script setup name="ApiDefResultList">
 import { sql2apiDefinitionResultList, sql2apiDefinitionResultRemove, sql2apiDefinitionResultExtract} from "@/api/apiDefinition";
 import FieldType from "@/entity/enums/FieldType.json";
+import FormType from "@/entity/enums/FormType.json";
 import ResultEdit from "./resultEdit"
 
 const props = defineProps({

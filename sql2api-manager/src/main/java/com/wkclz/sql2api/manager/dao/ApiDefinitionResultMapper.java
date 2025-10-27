@@ -4,6 +4,8 @@ import com.wkclz.mybatis.base.BaseMapper;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
  * Description Create by shrimp-gen
  * @author wangkaicun
@@ -13,8 +15,8 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface ApiDefinitionResultMapper extends BaseMapper<ApiDefinitionResult> {
 
-    // 示例查询,可删除
-    Long example();
+    List<ApiDefinitionResult> getDefinitionResultList(ApiDefinitionResult entity);
+
 
 }
 

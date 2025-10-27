@@ -24,7 +24,7 @@ public class ApiDefinitionParamRest {
     private ApiDefinitionParamService apiDefinitionParamService;
 
     /**
-     * @api {get} /definition/param/page 11. definition-param-列表
+     * @api {get} /definition/param/list 11. definition-param-列表
      * @apiGroup REPORT
      *
      * @apiVersion 0.0.1
@@ -71,8 +71,7 @@ public class ApiDefinitionParamRest {
     @GetMapping(Routes.DEFINITION_PARAM_LIST)
     public Result apiDefinitionParamList(ApiDefinitionParam entity) {
         AssertUtil.notNull(entity.getApiCode(), "apiCode 不能为空");
-        entity.setOrderBy("sort, id");
-        List<ApiDefinitionParam> list = apiDefinitionParamService.list(entity);
+        List<ApiDefinitionParam> list = apiDefinitionParamService.definitionParamList(entity);
         return Result.data(list);
     }
 
