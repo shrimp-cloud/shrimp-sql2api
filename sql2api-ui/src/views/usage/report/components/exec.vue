@@ -7,7 +7,7 @@
        <el-form-item v-for="item in api.params" :prop="item.fieldCode" :label="item.fieldName">
 
          <el-date-picker
-             v-if="item.fieldType === 'DATE'"
+             v-if="item.fieldType === 'date'"
              v-model="queryParams[item.fieldCode]"
              style='width: 128px'
              value-format="YYYY-MM-DD"
@@ -16,7 +16,7 @@
              @keyup.enter="handleQuery"/>
 
          <el-date-picker
-             v-if="item.fieldType === 'DATETIME'"
+             v-if="item.fieldType === 'datetime'"
              v-model="queryParams[item.fieldCode]"
              style='width: 188px'
              value-format="YYYY-MM-DD HH:mm:ss"
@@ -24,13 +24,21 @@
              :placeholder="item.placeholder || item.remark || item.fieldName"
              @keyup.enter="handleQuery"/>
 
+         <el-input-number
+           v-if="item.fieldType === 'number'"
+           v-model="queryParams[item.fieldCode]"
+           :placeholder="item.placeholder || item.remark || item.fieldName"
+           clearable
+           :style="{width: (item.width || 120)+'px'}"
+           @keyup.enter="handleQuery"/>
+
          <el-input
-             v-if="item.fieldType !== 'DATE' && item.fieldType !== 'DATETIME'"
-             v-model="queryParams[item.fieldCode]"
-             :placeholder="item.placeholder || item.remark || item.fieldName"
-             clearable
-             :style="{width: (item.width || 120)+'px'}"
-             @keyup.enter="handleQuery"/>
+           v-if="item.fieldType !== 'date' && item.fieldType !== 'datetime' && item.fieldType !== 'number'"
+           v-model="queryParams[item.fieldCode]"
+           :placeholder="item.placeholder || item.remark || item.fieldName"
+           clearable
+           :style="{width: (item.width || 120)+'px'}"
+           @keyup.enter="handleQuery"/>
 
        </el-form-item>
        <el-form-item>

@@ -22,7 +22,10 @@
     <el-table-column label="字段编码" prop="fieldCode" min-width="120"/>
     <el-table-column label="字段名称" prop="fieldName" min-width="120"/>
     <el-table-column label="参数类型" prop="fieldType" width="80">
-      <template #default="{row}"><dict-tag :options="FormType" :value="row.fieldType"/></template>
+      <template #default="{row}"><dict-tag :options="FieldType" :value="row.fieldType"/></template>
+    </el-table-column>
+    <el-table-column label="表单类型" prop="fieldFormType" width="80">
+      <template #default="{row}"><dict-tag :options="FormType" :value="row.fieldFormType"/></template>
     </el-table-column>
     <el-table-column label="宽度" prop="width" width="80"/>
     <el-table-column label="排序" prop="sort" width="80"/>
@@ -48,6 +51,7 @@
 
 <script setup name="ApiDefParamList">
 import { sql2apiDefinitionParamList, sql2apiDefinitionParamRemove, sql2apiDefinitionParamExtract} from "@/api/apiDefinition";
+import FieldType from "@/entity/enums/FieldType.json";
 import FormType from "@/entity/enums/FormType.json";
 import ParamEdit from "./paramEdit"
 
@@ -109,6 +113,7 @@ function handleQuery() {
 function handleExtract() {
   sql2apiDefinitionParamExtract({
     apiCode: props.form.apiCode,
+    apiScriptAutocamel: props.form.apiScriptAutocamel,
     apiScript: props.form.apiScript
   }).then(res => {
     dataList.value = res.data;

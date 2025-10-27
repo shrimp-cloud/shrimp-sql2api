@@ -12,7 +12,7 @@
       </el-form-item>
         <el-form-item label="字段类型" prop="fieldType">
           <el-radio-group v-model="form.fieldType" placeholder="请选择 字段类型" clearable filterable style="width: 660px">
-            <el-radio-button v-for="item in FormType" :key="item.value" :label="item.label" :value="item.value" />
+            <el-radio-button v-for="item in FieldType" :key="item.value" :label="item.label" :value="item.value" />
           </el-radio-group>
         </el-form-item>
         <el-form-item label="宽度" prop="width">
@@ -36,7 +36,7 @@
 
 <script setup name="ApiDefResultEdit">
 import { sql2apiDefinitionResultCreate, sql2apiDefinitionResultUpdate} from "@/api/apiDefinition";
-import FormType from "@/entity/enums/FormType.json";
+import FieldType from "@/entity/enums/FieldType.json";
 
 defineExpose({init});
 const emit = defineEmits(["change"]);

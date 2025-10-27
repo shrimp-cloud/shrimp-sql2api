@@ -4,6 +4,7 @@ import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.exception.BizException;
 import com.wkclz.common.exception.UserException;
 import com.wkclz.common.utils.AssertUtil;
+import com.wkclz.common.utils.StringUtil;
 import com.wkclz.mybatis.base.BaseService;
 import com.wkclz.mybatis.bean.ColumnQuery;
 import com.wkclz.mybatis.bean.DataTypeEnum;
@@ -70,8 +71,9 @@ public class ApiDefinitionParamService extends BaseService<ApiDefinitionParam, A
         // 从表名获取
         List<ColumnQuery> columnInfos = null;
         if (CollectionUtils.isNotEmpty(params)) {
+            List<String> columnNames = params.stream().map(StringUtil::camelToUnderline).toList();
             ColumnQuery ci = new ColumnQuery();
-            ci.setColumnNames(params);
+            ci.setColumnNames(columnNames);
             columnInfos = tableInfoService.getColumnInfos(ci);
         }
 
@@ -90,13 +92,18 @@ public class ApiDefinitionParamService extends BaseService<ApiDefinitionParam, A
 
             if (columnInfos != null) {
                 for (ColumnQuery columnInfo : columnInfos) {
-                    if (param.equalsIgnoreCase(columnInfo.getColumnName())) {
+                    String columnName = columnInfo.getColumnName();
+                    if (dto.getApiScriptAutocamel() != null && dto.getApiScriptAutocamel() == 1) {
+                        columnName = StringUtil.underlineToCamel(columnName);
+                    }
+                    if (param.equalsIgnoreCase(columnName)) {
                         rp.setFieldName(columnInfo.getColumnComment());
                         rp.setPlaceholder(columnInfo.getColumnComment());
                         String dataType = columnInfo.getDataType().toUpperCase();
                         if (EnumUtils.isValidEnum(DataTypeEnum.class, dataType)) {
                             DataTypeEnum e = DataTypeEnum.valueOf(dataType);
-                            rp.setFieldType(e.getInputType());
+                            rp.setFieldFormType(e.getInputType());
+                            rp.setFieldType(e.getTsType());
                         }
                         break;
                     }

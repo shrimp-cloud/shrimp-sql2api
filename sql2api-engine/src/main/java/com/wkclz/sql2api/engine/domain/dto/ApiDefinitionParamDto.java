@@ -16,6 +16,7 @@ public class ApiDefinitionParamDto extends ApiDefinitionParam {
 
 
     private String apiScript;
+    private Integer apiScriptAutocamel;
 
 
 

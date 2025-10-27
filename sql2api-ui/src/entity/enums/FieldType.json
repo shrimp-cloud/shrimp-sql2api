@@ -1,0 +1,26 @@
+[
+  {
+    "key": "string",
+    "value": "string",
+    "label": "字符串",
+    "elTagType": "primary"
+  },
+  {
+    "key": "number",
+    "value": "number",
+    "label": "数字",
+    "elTagType": "primary"
+  },
+  {
+    "key": "date",
+    "value": "date",
+    "label": "日期",
+    "elTagType": "primary"
+  },
+  {
+    "key": "datetime",
+    "value": "datetime",
+    "label": "时间",
+    "elTagType": "primary"
+  }
+]

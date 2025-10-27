@@ -13,6 +13,11 @@
       </el-form-item>
       <el-form-item label="参数类型" prop="fieldType">
         <el-radio-group v-model="form.fieldType" placeholder="请选择 参数类型" clearable filterable style="width: 660px">
+          <el-radio-button v-for="item in FieldType" :key="item.value" :label="item.label" :value="item.value" />
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item label="表单类型" prop="fieldFormType">
+        <el-radio-group v-model="form.fieldFormType" placeholder="请选择 表单类型" clearable filterable style="width: 660px">
           <el-radio-button v-for="item in FormType" :key="item.value" :label="item.label" :value="item.value" />
         </el-radio-group>
       </el-form-item>
@@ -42,6 +47,7 @@
 <script setup name="ApiDefParamEdit">
 import { sql2apiDefinitionParamCreate, sql2apiDefinitionParamUpdate} from "@/api/apiDefinition";
 import FormType from "@/entity/enums/FormType.json";
+import FieldType from "@/entity/enums/FieldType.json";
 
 defineExpose({init});
 const emit = defineEmits(["change"]);
@@ -54,6 +60,7 @@ const rules = ref({
   fieldCode: [{ required: true, message: "字段编码 不能为空", trigger: "blur"}],
   fieldName: [{ required: true, message: "字段名称 不能为空", trigger: "blur"}],
   fieldType: [{ required: true, message: "参数类型 不能为空", trigger: "blur"}],
+  fieldFormType: [{ required: true, message: "表单类型 不能为空", trigger: "blur"}],
   width: [{ required: true, message: "宽度 不能为空", trigger: "blur"}],
   sort: [{ required: true, message: "排序 不能为空", trigger: "blur"}],
 })

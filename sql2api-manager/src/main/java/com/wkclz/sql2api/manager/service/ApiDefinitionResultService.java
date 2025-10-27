@@ -123,7 +123,7 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
                         String dataType = columnInfo.getDataType().toUpperCase();
                         if (EnumUtils.isValidEnum(DataTypeEnum.class, dataType)) {
                             DataTypeEnum e = DataTypeEnum.valueOf(dataType);
-                            rp.setFieldType(e.getInputType());
+                            rp.setFieldType(e.getTsType());
                         }
                         break;
                     }
