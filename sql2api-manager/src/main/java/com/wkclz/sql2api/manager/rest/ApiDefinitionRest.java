@@ -2,14 +2,17 @@ package com.wkclz.sql2api.manager.rest;
 
 import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.entity.Result;
+import com.wkclz.common.exception.BizException;
 import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.common.utils.MapUtil;
 import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.mybatis.helper.MyBatisHelper;
+import com.wkclz.mybatis.helper.SqlHelper;
 import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
 import com.wkclz.sql2api.manager.service.ApiDefinitionService;
 import jakarta.annotation.Resource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
@@ -316,7 +319,14 @@ public class ApiDefinitionRest {
         Object autocamel = map.get("apiScriptAutocamel");
         boolean toCamel = autocamel != null && "1".equals(autocamel.toString());
 
-        Object data = MyBatisHelper.sqlExecutor(resultTypeObj.toString(), apiScriptObj.toString(), map, toCamel);
+        String apiScript = apiScriptObj.toString();
+        // SQL 风险判断
+        boolean pureSelect = SqlHelper.isPureSelect(apiScript);
+        if (!pureSelect) {
+            return Result.error("仅支持 Select！");
+        }
+
+        Object data = MyBatisHelper.sqlExecutor(resultTypeObj.toString(), apiScript, map, toCamel);
         if ("OBJECT".equals(resultTypeObj.toString()) && data instanceof LinkedHashMap rt) {
             data = MapUtil.linkedHashMap2List(rt);
         }
@@ -341,6 +351,20 @@ public class ApiDefinitionRest {
         }
         if ("PAGE".equalsIgnoreCase(entity.getResultType()) && entity.getApiScriptCountSwitch() == 1) {
             Assert.notNull(entity.getApiScriptCount(), "apiScriptCount can not be null");
+        }
+
+        // SQL 风险判断
+        if (StringUtils.isNotBlank(entity.getApiScript())) {
+            boolean pureSelect = SqlHelper.isPureSelect(entity.getApiScript());
+            if (!pureSelect) {
+                throw BizException.error("apiScript 仅支持 Select！");
+            }
+        }
+        if (StringUtils.isNotBlank(entity.getApiScriptCount())) {
+            boolean pureSelect = SqlHelper.isPureSelect(entity.getApiScriptCount());
+            if (!pureSelect) {
+                throw BizException.error("apiScriptCount 仅支持 Select！");
+            }
         }
     }
 
