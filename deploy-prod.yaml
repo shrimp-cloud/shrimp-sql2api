@@ -106,7 +106,7 @@ spec:
       targetPort: 8080
       name: http-8080
   selector:
-    app: shrimp-sql2api-starter
+    app: shrimp-sql2api
 
 ---
 apiVersion: v1
@@ -121,7 +121,7 @@ spec:
       targetPort: 80
       name: http-80
   selector:
-    app: shrimp-sql2api-ui
+    app: shrimp-sql2api
 
 ---
 apiVersion: v1
@@ -136,7 +136,7 @@ spec:
       targetPort: 5173
       name: http-5173
   selector:
-    app: shrimp-sql2api-doc
+    app: shrimp-sql2api
 
 ---
 apiVersion: networking.k8s.io/v1
@@ -146,7 +146,7 @@ metadata:
   # namespace: uat
   annotations:
     # 重写路径，取正则表达式的第二个变量
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
     # 支持跨域
     nginx.ingress.kubernetes.io/enable-cors: 'true'
     # 响应所有origin
@@ -170,7 +170,7 @@ spec:
                 name: shrimp-sql2api-ui-svc
                 port:
                   number: 80
-          - path: /(spring|cas|auth|s2a)/(.*)
+          - path: /(?:spring|cas|auth|s2a)/(.*)
             pathType: Prefix
             backend:
               service:
@@ -180,7 +180,17 @@ spec:
     - host: www.sqlapis.com
       http:
         paths:
-          - path: /
+          - path: /(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: shrimp-sql2api-doc-svc
+                port:
+                  number: 5173
+    - host: sqlapis.com
+      http:
+        paths:
+          - path: /(.*)
             pathType: Prefix
             backend:
               service:
@@ -194,3 +204,6 @@ spec:
     - hosts:
         - www.sqlapis.com
       secretName: www.sqlapis.com
+    - hosts:
+        - sqlapis.com
+      secretName: sqlapis.com
