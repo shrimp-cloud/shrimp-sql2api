@@ -1,7 +1,7 @@
 # 快速开始
 
 
-## 公网体验
+## 在线体验
 
 - https://admin.sqlapis.com
 - 体验用户: demo / Demo@2025
@@ -9,15 +9,25 @@
   - demo 密码每分钟自动重置
   - 体验数据每天 05:12 重置
 
-## 环境准备
 
-- 梯子: 用到了多个Docker镜像
-- Docker 环境
-- [shrimp-cloud](https://github.com/shrimp-cloud/shrimp-cloud) 作为框架被引入到了本系统中。可以让历史，或将来的各系统/组件演变为同一生态。请自行 install
-- auth: 权限部分暂未开源，需联系作者获取 (以后的开源计划)
-- 私有  Maven 仓库 (存放以上两个未在中央仓库开放的模块)
 
-## 模块清单
+## 本地体验
+
+> 本文让您快速在本地启动体验本系统
+
+### 环境准备
+
+- 梯子: 用到了Docker镜像, Github 资源
+- Docker 环境 （请自行安装 Docker Desktop）
+
+### 拉取代码
+
+```shell
+git clone https://github.com/shrimp-cloud/shrimp-sql2api.git
+```
+
+
+### 模块清单
 
 | 模块名             | 功能     | 说明                                                  |
 |-----------------|--------|-----------------------------------------------------|
@@ -28,16 +38,14 @@
 | sql2api-doc     | 文档     | 当前文档的源码                                             |
 | sql2api-nginx   | 入口代理   | 用于本地快速启动测试的入口聚合。实际情况请根据自己需要确认此模块的去留                 |
 
-> 为更快的让您体验本系统，本文将使用合并打包和启动的方式，简述本系统的部署和使用过程
 
+### 本地 Docker 启动
 
-## 快速启动
 
 ```shell
 docker compose up --build
 ```
 
-- 体验
 
 | 模块   | 地址                                                           |
 |------|--------------------------------------------------------------|
@@ -45,5 +53,5 @@ docker compose up --build
 | 使用文档 | [http://doc.dev.sqlapis.com](http://doc.dev.sqlapis.com)     |
 
 - 体验用户: demo / Demo@2025
-- dev 域名已经解析到了 127.0.0.1, 方便本地体验
+- *.dev.sqlapis.com 域名已经解析到了 127.0.0.1, 方便本地体验
 
