@@ -96,7 +96,7 @@ public class DatabaseInitProcessor implements BeanPostProcessor {
         executeAlterAddIndexes(addIndexes);
         executeAlterDropIndexes(dropIndexes);
 
-        log.info("init tables and data  success!");
+        log.info("init tables and data success!");
         return bean;
     }
 

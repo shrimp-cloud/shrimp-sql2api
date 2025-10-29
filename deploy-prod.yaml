@@ -13,11 +13,11 @@ spec:
       app: shrimp-sql2api
   # 发布策略-平滑发布
   strategy:
-    # type: Recreate
-    type: RollingUpdate # 资源不足，不能用滚动方式
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
+    type: Recreate
+    #type: RollingUpdate # 资源不足，不能用滚动方式
+    #rollingUpdate:
+    #  maxSurge: 25%
+    #  maxUnavailable: 25%
   template:
     metadata:
       labels:
