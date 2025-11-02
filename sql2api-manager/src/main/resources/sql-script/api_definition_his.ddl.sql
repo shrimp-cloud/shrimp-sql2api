@@ -11,6 +11,8 @@ CREATE TABLE `api_definition_his` (
   `api_script_count_switch` int NOT NULL DEFAULT '0' COMMENT 'Count 脚本开关',
   `api_script_count` longtext COMMENT 'API 脚本-COUNT',
   `api_script_autocamel` int NOT NULL DEFAULT '1' COMMENT '脚本自动驼峰',
+  `mock_status` int NOT NULL DEFAULT '0' COMMENT 'Mock状态',
+  `mock_data` longtext COMMENT 'Mock数据',
   `sort` int NOT NULL DEFAULT '0' COMMENT '排序',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` varchar(31) DEFAULT NULL COMMENT '创建人',

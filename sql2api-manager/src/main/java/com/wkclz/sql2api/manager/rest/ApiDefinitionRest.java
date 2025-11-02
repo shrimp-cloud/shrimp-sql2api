@@ -349,6 +349,13 @@ public class ApiDefinitionRest {
         if (entity.getApiScriptCountSwitch() == null) {
             entity.setApiScriptCountSwitch(0);
         }
+        if (entity.getMockStatus() == null) {
+            entity.setMockStatus(0);
+        }
+        if (entity.getMockStatus() == 1) {
+            Assert.notNull(entity.getMockData(), "mockData can not be null");
+        }
+
         if ("PAGE".equalsIgnoreCase(entity.getResultType()) && entity.getApiScriptCountSwitch() == 1) {
             Assert.notNull(entity.getApiScriptCount(), "apiScriptCount can not be null");
         }

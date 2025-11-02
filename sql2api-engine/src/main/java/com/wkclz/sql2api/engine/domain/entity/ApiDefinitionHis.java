@@ -84,6 +84,18 @@ public class ApiDefinitionHis extends BaseEntity {
     @Desc("脚本自动驼峰")
     private Integer apiScriptAutocamel;
 
+    /**
+     * Mock状态
+     */
+    @Desc("Mock状态")
+    private Integer mockStatus;
+
+    /**
+     * Mock数据
+     */
+    @Desc("Mock数据")
+    private String mockData;
+
 
     public static ApiDefinitionHis copy(ApiDefinitionHis source, ApiDefinitionHis target) {
         if (target == null ) { target = new ApiDefinitionHis();}
@@ -100,6 +112,8 @@ public class ApiDefinitionHis extends BaseEntity {
         target.setApiScriptCountSwitch(source.getApiScriptCountSwitch());
         target.setApiScriptCount(source.getApiScriptCount());
         target.setApiScriptAutocamel(source.getApiScriptAutocamel());
+        target.setMockStatus(source.getMockStatus());
+        target.setMockData(source.getMockData());
         target.setSort(source.getSort());
         target.setCreateTime(source.getCreateTime());
         target.setCreateBy(source.getCreateBy());
@@ -125,6 +139,8 @@ public class ApiDefinitionHis extends BaseEntity {
         if (source.getApiScriptCountSwitch() != null) { target.setApiScriptCountSwitch(source.getApiScriptCountSwitch()); }
         if (source.getApiScriptCount() != null) { target.setApiScriptCount(source.getApiScriptCount()); }
         if (source.getApiScriptAutocamel() != null) { target.setApiScriptAutocamel(source.getApiScriptAutocamel()); }
+        if (source.getMockStatus() != null) { target.setMockStatus(source.getMockStatus()); }
+        if (source.getMockData() != null) { target.setMockData(source.getMockData()); }
         if (source.getSort() != null) { target.setSort(source.getSort()); }
         if (source.getCreateTime() != null) { target.setCreateTime(source.getCreateTime()); }
         if (source.getCreateBy() != null) { target.setCreateBy(source.getCreateBy()); }

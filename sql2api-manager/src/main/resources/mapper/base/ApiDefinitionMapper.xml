@@ -15,6 +15,7 @@
       enable_flag,
       api_script_count_switch,
       api_script_autocamel,
+      mock_status,
       sort,
       create_time,
       create_by,
@@ -39,6 +40,8 @@
       <if test="apiScriptCountSwitch != null">api_script_count_switch, </if>
       <if test="apiScriptCount != null">api_script_count, </if>
       <if test="apiScriptAutocamel != null">api_script_autocamel, </if>
+      <if test="mockStatus != null">mock_status, </if>
+      <if test="mockData != null">mock_data, </if>
       <if test="sort != null">sort, </if>
       <if test="createTime != null">create_time, </if>
       <if test="createBy != null">create_by, </if>
@@ -63,6 +66,8 @@
       <if test="apiScriptCountSwitch != null">api_script_count_switch = #{apiScriptCountSwitch}, </if>
       <if test="apiScriptCount != null">api_script_count = #{apiScriptCount}, </if>
       <if test="apiScriptAutocamel != null">api_script_autocamel = #{apiScriptAutocamel}, </if>
+      <if test="mockStatus != null">mock_status = #{mockStatus}, </if>
+      <if test="mockData != null">mock_data = #{mockData}, </if>
       <if test="sort != null">sort = #{sort}, </if>
       <if test="createTime != null">create_time = #{createTime}, </if>
       <if test="createBy != null">create_by = #{createBy}, </if>
@@ -87,6 +92,8 @@
       <if test="apiScriptCountSwitch != null">#{apiScriptCountSwitch}, </if>
       <if test="apiScriptCount != null">#{apiScriptCount}, </if>
       <if test="apiScriptAutocamel != null">#{apiScriptAutocamel}, </if>
+      <if test="mockStatus != null">#{mockStatus}, </if>
+      <if test="mockData != null">#{mockData}, </if>
       <if test="sort != null">#{sort}, </if>
       <if test="createTime != null">#{createTime}, </if>
       <if test="createBy != null">#{createBy}, </if>
@@ -112,6 +119,8 @@
       api_script_count_switch,
       api_script_count,
       api_script_autocamel,
+      mock_status,
+      mock_data,
       sort,
       create_time,
       create_by,
@@ -139,6 +148,7 @@
       <if test="enableFlag != null">AND enable_flag = #{enableFlag} </if>
       <if test="apiScriptCountSwitch != null">AND api_script_count_switch = #{apiScriptCountSwitch} </if>
       <if test="apiScriptAutocamel != null">AND api_script_autocamel = #{apiScriptAutocamel} </if>
+      <if test="mockStatus != null">AND mock_status = #{mockStatus} </if>
       <if test="sort != null">AND sort = #{sort} </if>
       <if test="createTime != null">AND create_time = #{createTime} </if>
       <if test="createBy != null">AND create_by = #{createBy} </if>
@@ -222,6 +232,8 @@
         api_script_count_switch,
         api_script_count,
         api_script_autocamel,
+        mock_status,
+        mock_data,
         sort,
         create_by,
         update_by,
@@ -241,6 +253,8 @@
         #{item.apiScriptCountSwitch},
         #{item.apiScriptCount},
         #{item.apiScriptAutocamel},
+        #{item.mockStatus},
+        #{item.mockData},
         #{item.sort},
         #{item.createBy},
         #{item.updateBy},
@@ -266,6 +280,8 @@
         api_script_count_switch = #{apiScriptCountSwitch},
         api_script_count = #{apiScriptCount},
         api_script_autocamel = #{apiScriptAutocamel},
+        mock_status = #{mockStatus},
+        mock_data = #{mockData},
         sort = #{sort},
         update_by = #{updateBy},
         remark = #{remark},
@@ -317,6 +333,8 @@
         api_script_count_switch = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScriptCountSwitch} </foreach> END,
         api_script_count = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScriptCount} </foreach> END,
         api_script_autocamel = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.apiScriptAutocamel} </foreach> END,
+        mock_status = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.mockStatus} </foreach> END,
+        mock_data = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.mockData} </foreach> END,
         sort = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.sort} </foreach> END,
         update_by = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.updateBy} </foreach> END,
         remark = CASE id <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.remark} </foreach> END,

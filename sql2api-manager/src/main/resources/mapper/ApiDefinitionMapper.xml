@@ -16,6 +16,7 @@
             d.enable_flag,
             d.api_script_count_switch,
             d.api_script_autocamel,
+            d.mock_status,
             d.sort,
             d.create_time,
             d.create_by,
@@ -40,6 +41,7 @@
             <if test="apiUri != null">AND d.api_uri LIKE CONCAT('%', #{apiUri}, '%') </if>
             <if test="resultType != null">AND d.result_type = #{resultType} </if>
             <if test="enableFlag != null">AND d.enable_flag = #{enableFlag} </if>
+            <if test="mockStatus != null">AND d.mock_status = #{mockStatus} </if>
         GROUP BY
             d.id,
             g.id
