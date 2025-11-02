@@ -10,9 +10,9 @@ import com.wkclz.mybatis.bean.ColumnQuery;
 import com.wkclz.mybatis.bean.DataTypeEnum;
 import com.wkclz.mybatis.helper.MyBatisHelper;
 import com.wkclz.mybatis.service.TableInfoService;
-import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
 import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionParamDto;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
 import jakarta.annotation.Resource;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.EnumUtils;
@@ -74,7 +74,7 @@ public class ApiDefinitionParamService extends BaseService<ApiDefinitionParam, A
             List<String> columnNames = params.stream().map(StringUtil::camelToUnderline).toList();
             ColumnQuery ci = new ColumnQuery();
             ci.setColumnNames(columnNames);
-            columnInfos = tableInfoService.getColumnInfos(ci);
+            columnInfos = tableInfoService.getColumnInfos4Options(ci);
         }
 
         for (String param : params) {

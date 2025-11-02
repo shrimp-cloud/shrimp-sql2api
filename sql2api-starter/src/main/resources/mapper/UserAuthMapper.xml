@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wkclz.sql2api.starter.dao.CasAuthMapper">
+
+    <select id="getUpdatedUser" resultType="com.wkclz.auth.common.entity.AuthUserAuth">
+        SELECT
+            id,
+            user_code,
+            salt,
+            `password`
+        FROM
+            auth_user_auth
+        WHERE
+            `status` = 1
+            AND user_code IN (
+                <foreach item="item" collection="userCodes" separator=","> #{item} </foreach>
+            )
+    </select>
+
+    <update id="updateUserPassword" parameterType="com.wkclz.auth.common.entity.AuthUserAuth">
+        UPDATE
+            auth_user_auth
+        SET
+            `password` = #{password},
+            salt = #{salt}
+        WHERE
+            id = #{id}
+    </update>
+
+</mapper>
+

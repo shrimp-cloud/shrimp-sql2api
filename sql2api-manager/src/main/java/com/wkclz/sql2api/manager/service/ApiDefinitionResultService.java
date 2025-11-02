@@ -92,7 +92,7 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
         if (CollectionUtils.isNotEmpty(results)) {
             ColumnQuery ci = new ColumnQuery();
             ci.setColumnNames(results);
-            columnInfos = tableInfoService.getColumnInfos(ci);
+            columnInfos = tableInfoService.getColumnInfos4Options(ci);
         }
 
         for (String result : results) {

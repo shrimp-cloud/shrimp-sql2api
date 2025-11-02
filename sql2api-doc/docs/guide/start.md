@@ -4,7 +4,7 @@
 ## 在线体验
 
 - https://admin.sqlapis.com
-- 体验用户: demo / Demo@2025
+- 体验用户: demo / Demo@2026
 - 数据规则:
   - demo 密码每分钟自动重置
   - 体验数据每天 05:12 重置
@@ -52,6 +52,6 @@ docker compose up --build
 | 管理界面 | [http://admin.dev.sqlapis.com](http://admin.dev.sqlapis.com) |
 | 使用文档 | [http://doc.dev.sqlapis.com](http://doc.dev.sqlapis.com)     |
 
-- 体验用户: demo / Demo@2025
+- 体验用户: demo / Demo@2026
 - *.dev.sqlapis.com 域名已经解析到了 127.0.0.1, 方便本地体验
 
