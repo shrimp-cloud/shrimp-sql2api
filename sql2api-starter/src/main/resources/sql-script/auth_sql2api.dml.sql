@@ -55,6 +55,8 @@ INSERT INTO `auth_api` (`module`, `app_code`, `api_code`, `api_method`, `api_uri
 INSERT INTO `auth_api` (`module`, `app_code`, `api_code`, `api_method`, `api_uri`, `api_name`, `write_flag`, `sort`, `remark`) VALUES ('s2a', 'shrimp-s2a', 'api_27b2h5ww9aq', 'GET', '/custom/definition/exec', '33. custom-report-执行', 0, 0, NULL);
 INSERT INTO `auth_api` (`module`, `app_code`, `api_code`, `api_method`, `api_uri`, `api_name`, `write_flag`, `sort`, `remark`) VALUES ('s2a', 'shrimp-s2a', 'api_27b2h5ww9ar', 'POST', '/custom/definition/export', '34. custom-report-导出', 0, 0, NULL);
 INSERT INTO `auth_api` (`module`, `app_code`, `api_code`, `api_method`, `api_uri`, `api_name`, `write_flag`, `sort`, `remark`) VALUES ('s2a', 'shrimp-s2a', 'api_27b2h5ww9as', 'GET', '/custom/definition/options', '31. custom-report-列表', 0, 0, NULL);
+INSERT INTO `auth_api` (`module`, `app_code`, `api_code`, `api_method`, `api_uri`, `api_name`, `write_flag`, `sort`, `remark`) VALUES ('s2a', 'shrimp-s2a', 'api_27brvawer6b', 'REQUEST', '/sa/**', 'SA', 0, 0, NULL);
+
 
 -- auth_res_api
 INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27aya05374p', 'api_27ay9ysdyrx');
@@ -85,6 +87,7 @@ INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-
 INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27b2h5u38f5', 'api_27b2h5ww9ar');
 INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27b2h5u38f5', 'api_27b2h5ww9aq');
 INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27b2h5u38f5', 'api_27b2h5ww9ap');
+INSERT INTO `auth_res_api` (`app_code`, `res_code`, `api_code`) VALUES ('shrimp-s2a', 're_27ay9yusbvk', 'api_27brvawer6b');
 
 -- auth_user_role
 INSERT INTO `auth_user_role` (`tenant_code`, `app_code`, `user_code`, `role_code`) VALUES ('default', 'shrimp-s2a', 'root', 'cr_27ay9ymwauj');

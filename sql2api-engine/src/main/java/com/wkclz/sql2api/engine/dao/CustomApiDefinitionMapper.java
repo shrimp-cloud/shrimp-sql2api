@@ -15,5 +15,6 @@ public interface CustomApiDefinitionMapper {
     ApiDefinitionDto getBriefByApiCode(@Param("apiCode") String apiCode);
     ApiDefinitionDto getFullByApiCode(@Param("apiCode") String apiCode);
 
+    List<ApiDefinition> get4Cache();
 
 }

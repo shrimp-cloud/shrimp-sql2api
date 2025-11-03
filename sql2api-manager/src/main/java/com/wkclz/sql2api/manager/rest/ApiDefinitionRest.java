@@ -7,6 +7,7 @@ import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.common.utils.MapUtil;
 import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.mybatis.helper.MyBatisHelper;
+import com.wkclz.sql2api.engine.cache.ApiCache;
 import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
 import com.wkclz.sql2api.manager.service.ApiDefinitionService;
@@ -26,6 +27,8 @@ import java.util.Map;
 public class ApiDefinitionRest {
 
 
+    @Resource
+    private ApiCache apiCache;
     @Resource
     private ApiDefinitionService apiDefinitionService;
 
@@ -189,6 +192,7 @@ public class ApiDefinitionRest {
     public Result definitionCreate(@RequestBody ApiDefinition entity) {
         paramCheck(entity);
         ApiDefinition ag = apiDefinitionService.create(entity);
+        apiCache.clearCache();
         return Result.data(ag);
     }
 
@@ -246,6 +250,7 @@ public class ApiDefinitionRest {
         AssertUtil.notNull(entity.getVersion(), ResultStatus.UPDATE_NO_VERSION.getMsg());
         paramCheck(entity);
         ApiDefinition ag = apiDefinitionService.update(entity);
+        apiCache.clearCache();
         return Result.data(ag);
     }
 
@@ -276,6 +281,7 @@ public class ApiDefinitionRest {
     public Result definitionRemove(@RequestBody ApiDefinition entity) {
         AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
         Integer d = apiDefinitionService.delete(entity);
+        apiCache.clearCache();
         return Result.data(d);
     }
 

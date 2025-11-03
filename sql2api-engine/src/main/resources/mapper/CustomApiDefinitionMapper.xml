@@ -58,6 +58,16 @@
 
 
 
+    <select id="get4Cache" resultType="com.wkclz.sql2api.engine.domain.entity.ApiDefinition">
+        SELECT
+            *
+        FROM
+            api_definition
+        WHERE
+            `status` = 1
+            AND enable_flag = 1
+    </select>
+
 
 </mapper>
 

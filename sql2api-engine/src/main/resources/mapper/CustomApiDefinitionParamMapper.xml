@@ -24,8 +24,18 @@
         ORDER BY
             sort ASC,
             id ASC
-
     </select>
+
+
+    <select id="get4Cache" resultType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam">
+        SELECT
+            *
+        FROM
+            api_definition_param
+        WHERE
+            `status` = 1
+    </select>
+
 
 </mapper>
 

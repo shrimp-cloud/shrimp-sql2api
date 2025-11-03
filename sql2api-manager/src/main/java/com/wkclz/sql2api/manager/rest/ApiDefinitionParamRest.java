@@ -3,6 +3,7 @@ package com.wkclz.sql2api.manager.rest;
 import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.entity.Result;
 import com.wkclz.common.utils.AssertUtil;
+import com.wkclz.sql2api.engine.cache.ApiCache;
 import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionParamDto;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam;
 import com.wkclz.sql2api.manager.service.ApiDefinitionParamService;
@@ -20,6 +21,8 @@ import java.util.List;
 @RequestMapping("${sql2api.rest-prefix:/sql2api}")
 public class ApiDefinitionParamRest {
 
+    @Resource
+    private ApiCache apiCache;
     @Resource
     private ApiDefinitionParamService apiDefinitionParamService;
 
@@ -130,6 +133,7 @@ public class ApiDefinitionParamRest {
         AssertUtil.notNull(entity.getFieldType(), "fieldType 不能为空");
         AssertUtil.notNull(entity.getSort(), "sort 不能为空");
         entity = apiDefinitionParamService.saveWithCheck(entity);
+        apiCache.clearCache();
         return Result.data(entity);
     }
 
@@ -194,6 +198,7 @@ public class ApiDefinitionParamRest {
         AssertUtil.notNull(entity.getSort(), "sort 不能为空");
 
         entity = apiDefinitionParamService.saveWithCheck(entity);
+        apiCache.clearCache();
         return Result.data(entity);
     }
 
@@ -223,6 +228,7 @@ public class ApiDefinitionParamRest {
     public Result apiDefinitionParamRemove(@RequestBody ApiDefinitionParam entity) {
         AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
         apiDefinitionParamService.deleteWithCheck(entity.getId());
+        apiCache.clearCache();
         return Result.data(1);
     }
 

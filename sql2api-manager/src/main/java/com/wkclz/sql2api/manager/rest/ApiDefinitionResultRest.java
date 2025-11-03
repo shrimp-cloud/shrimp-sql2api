@@ -3,6 +3,7 @@ package com.wkclz.sql2api.manager.rest;
 import com.wkclz.common.emuns.ResultStatus;
 import com.wkclz.common.entity.Result;
 import com.wkclz.common.utils.AssertUtil;
+import com.wkclz.sql2api.engine.cache.ApiCache;
 import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionResultDto;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import com.wkclz.sql2api.manager.service.ApiDefinitionResultService;
@@ -20,6 +21,8 @@ import java.util.List;
 @RequestMapping("${sql2api.rest-prefix:/sql2api}")
 public class ApiDefinitionResultRest {
 
+    @Resource
+    private ApiCache apiCache;
     @Resource
     private ApiDefinitionResultService apiDefinitionesultService;
 
@@ -125,6 +128,7 @@ public class ApiDefinitionResultRest {
         AssertUtil.notNull(entity.getSort(), "sort 不能为空");
 
         entity = apiDefinitionesultService.saveWithCheck(entity);
+        apiCache.clearCache();
         return Result.data(entity);
     }
 
@@ -186,6 +190,7 @@ public class ApiDefinitionResultRest {
         AssertUtil.notNull(entity.getSort(), "sort 不能为空");
 
         entity = apiDefinitionesultService.saveWithCheck(entity);
+        apiCache.clearCache();
         return Result.data(entity);
     }
 
@@ -215,6 +220,7 @@ public class ApiDefinitionResultRest {
     public Result apiDefinitionesultRemove(@RequestBody ApiDefinitionResult entity) {
         AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
         apiDefinitionesultService.deleteWithCheck(entity.getId());
+        apiCache.clearCache();
         return Result.data(1);
     }
 

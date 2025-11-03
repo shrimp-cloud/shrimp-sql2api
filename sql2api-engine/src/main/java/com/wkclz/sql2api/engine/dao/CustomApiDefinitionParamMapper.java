@@ -11,4 +11,6 @@ public interface CustomApiDefinitionParamMapper {
 
     List<ApiDefinitionParam> getDefinitionParams(@Param("apiCode") String apiCode);
 
+    List<ApiDefinitionParam> get4Cache();
+
 }

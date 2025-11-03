@@ -18,4 +18,7 @@ public interface Routes {
 
 
 
+    @Desc("next")
+    String NEXT = "/sa/**";
+
 }

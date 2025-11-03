@@ -41,7 +41,9 @@
       <el-table-column label="API方法" prop="apiMethod" width="80">
         <template #default="{row}"><dict-tag :options="Method" :value="row.apiMethod"/></template>
       </el-table-column>
-      <el-table-column label="API路径" prop="apiUri" min-width="120"/>
+      <el-table-column label="API路径" prop="apiUri" min-width="160">
+        <template #default="{row}"><el-tag type="info">/sa</el-tag>{{row.apiUri}}</template>
+      </el-table-column>
       <el-table-column label="返回类型" prop="resultType" width="80">
         <template #default="{row}"><dict-tag :options="ReturnType" :value="row.resultType"/></template>
       </el-table-column>
@@ -53,7 +55,10 @@
       <el-table-column label="驼峰转换" prop="apiScriptAutocamel" width="80">
         <template #default="{row}"><dict-tag :options="Boolean" :value="row.apiScriptAutocamel"/></template>
       </el-table-column>
-      <el-table-column label="排序" prop="sort" min-width="120"/>
+      <el-table-column label="Mock" prop="mockStatus" width="80">
+        <template #default="{row}"><dict-tag :options="Boolean" :value="row.mockStatus"/></template>
+      </el-table-column>
+      <el-table-column label="排序" prop="sort" width="80"/>
       <el-table-column label="创建时间" prop="createTime" width="160">
         <template #default="{row}">{{ parseTime(row.createTime) }}</template>
       </el-table-column>

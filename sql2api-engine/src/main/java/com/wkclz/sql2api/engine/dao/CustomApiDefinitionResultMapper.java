@@ -12,6 +12,7 @@ public interface CustomApiDefinitionResultMapper {
 
     List<ApiDefinitionResult> getApiDefinitionResults(@Param("apiCode") String apiCode);
 
+    List<ApiDefinitionResult> get4Cache();
 
 }
 

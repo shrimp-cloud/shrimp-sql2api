@@ -19,5 +19,16 @@
           id ASC
   </select>
 
+
+    <select id="get4Cache" resultType="com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult">
+        SELECT
+            *
+        FROM
+            api_definition_result
+        WHERE
+            `status` = 1
+    </select>
+
+
 </mapper>
 

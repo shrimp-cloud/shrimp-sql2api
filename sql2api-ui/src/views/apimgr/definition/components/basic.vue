@@ -27,7 +27,9 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="API 路径" prop="apiUri">
-        <el-input v-model="form.apiUri" placeholder="请输入API 路径" />
+        <el-input v-model="form.apiUri" placeholder="请输入API 路径" >
+          <template #prepend style="padding: 0 50px;">/sa</template>
+        </el-input>
       </el-form-item>
       <el-form-item label="启用" prop="enableFlag">
         <el-radio-group v-model="form.enableFlag">
@@ -64,3 +66,11 @@ function getApiGroupOptions() {
 
 
 </script>
+
+<style lang="scss" scoped>
+
+:deep(.el-input-group__prepend) {
+  padding: 0 5px;
+}
+
+</style>
