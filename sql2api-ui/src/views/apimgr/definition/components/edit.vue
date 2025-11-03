@@ -14,6 +14,9 @@
         <el-tab-pane label="返回结果集" name="result">
           <result-list ref="resultRef" v-model:form="form" />
         </el-tab-pane>
+        <el-tab-pane label="Mock" name="mock">
+          <mock ref="mockRef" v-model:form="form" />
+        </el-tab-pane>
       </el-tabs>
     </el-form>
     <template #footer>
@@ -32,6 +35,7 @@ import Basic from "./basic"
 import Sql from "./sql"
 import ParamList from "./paramList"
 import ResultList from "./resultList"
+import Mock from "./mock"
 
 defineExpose({init});
 const emit = defineEmits(["change"]);
@@ -53,6 +57,8 @@ const rules = ref({
   apiScriptCount: [{ required: true, message: "数据Count脚本 不能为空", trigger: "blur"}],
   apiScriptAutocamel: [{ required: true, message: "驼峰转换开关 不能为空", trigger: "blur"}],
   apiScriptCountSwitch: [{ required: true, message: "独立Count 不能为空", trigger: "blur"}],
+  mockStatus: [{ required: true, message: "Mock开关 不能为空", trigger: "blur"}],
+  mockData: [{ required: true, message: "Mock数据 不能为空", trigger: "blur"}],
   sort: [{ required: true, message: "排序 不能为空", trigger: "blur"}],
 })
 
@@ -80,6 +86,7 @@ function init(row) {
     form.value.enableFlag = 1;
     form.value.apiScriptAutocamel = 1;
     form.value.apiScriptCountSwitch = 0;
+    form.value.mockStatus = 0;
     form.value.sort = 99;
     nextTick(() => {
       proxy.$refs["basicRef"].init();
