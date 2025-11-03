@@ -7,7 +7,6 @@ import com.wkclz.common.utils.AssertUtil;
 import com.wkclz.common.utils.MapUtil;
 import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.mybatis.helper.MyBatisHelper;
-import com.wkclz.mybatis.helper.SqlHelper;
 import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
 import com.wkclz.sql2api.manager.service.ApiDefinitionService;
@@ -321,7 +320,7 @@ public class ApiDefinitionRest {
 
         String apiScript = apiScriptObj.toString();
         // SQL 风险判断
-        boolean pureSelect = SqlHelper.isPureSelect(apiScript);
+        boolean pureSelect = MyBatisHelper.isPureSelect(apiScript);
         if (!pureSelect) {
             return Result.error("仅支持 Select！");
         }
@@ -362,13 +361,13 @@ public class ApiDefinitionRest {
 
         // SQL 风险判断
         if (StringUtils.isNotBlank(entity.getApiScript())) {
-            boolean pureSelect = SqlHelper.isPureSelect(entity.getApiScript());
+            boolean pureSelect = MyBatisHelper.isPureSelect(entity.getApiScript());
             if (!pureSelect) {
                 throw BizException.error("apiScript 仅支持 Select！");
             }
         }
         if (StringUtils.isNotBlank(entity.getApiScriptCount())) {
-            boolean pureSelect = SqlHelper.isPureSelect(entity.getApiScriptCount());
+            boolean pureSelect = MyBatisHelper.isPureSelect(entity.getApiScriptCount());
             if (!pureSelect) {
                 throw BizException.error("apiScriptCount 仅支持 Select！");
             }

@@ -72,6 +72,7 @@ import {sql2apiDefinitionTest} from "@/api/apiDefinition";
 import ReturnType from "@/entity/enums/ReturnType.json"
 import Boolean from "@/entity/enums/Boolean.json"
 
+defineExpose({init});
 const props = defineProps({
   form: {
     type: Object,
@@ -86,6 +87,10 @@ const queryParams = ref({
   current: 1,
   size: 10,
 });
+
+function init() {
+  dataList.value = [];
+}
 
 function testScript() {
   loading.value = true;

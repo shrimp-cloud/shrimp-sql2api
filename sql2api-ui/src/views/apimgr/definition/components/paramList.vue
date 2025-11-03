@@ -4,10 +4,10 @@
       <el-input v-model="queryParams.apiCode" placeholder="接口编码" disabled style="width: 160px" />
     </el-form-item>
     <el-form-item prop="fieldCode">
-      <el-input v-model="queryParams.fieldCode" placeholder="字段编码" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
+      <el-input v-model="queryParams.fieldCode" placeholder="字段编码, 模糊搜索" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
     </el-form-item>
     <el-form-item prop="fieldName">
-      <el-input v-model="queryParams.fieldName" placeholder="字段名称" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
+      <el-input v-model="queryParams.fieldName" placeholder="字段名称, 模糊搜索" clearable style="width: 160px" @keyup.enter.native="handleQuery" />
     </el-form-item>
     <el-form-item>
       <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -40,8 +40,8 @@
     <el-table-column label="操作" fixed="right" width="80">
       <template #default="{row}">
         <el-button link type="primary" v-if="!!row.id" icon="Edit" @click="handleUpdate(row)" title="编辑"/>
-        <el-button link type="success" v-if="!row.id" icon="Plus" @click="handleUpdate(row)" title="添加"/>
-        <el-button link type="danger" icon="Delete" @click="handleDelete(row)" title="删除"/>
+        <el-button link type="success" v-if="!row.id" icon="Plus" @click="handleSave(row)" title="添加"/>
+        <el-button link type="danger" v-if="!!row.id" icon="Delete" @click="handleDelete(row)" title="删除"/>
       </template>
     </el-table-column>
   </el-table>
@@ -50,7 +50,12 @@
 </template>
 
 <script setup name="ApiDefParamList">
-import { sql2apiDefinitionParamList, sql2apiDefinitionParamRemove, sql2apiDefinitionParamExtract} from "@/api/apiDefinition";
+import {
+  sql2apiDefinitionParamList,
+  sql2apiDefinitionParamRemove,
+  sql2apiDefinitionParamExtract,
+  sql2apiDefinitionParamCreate
+} from "@/api/apiDefinition";
 import FieldType from "@/entity/enums/FieldType.json";
 import FormType from "@/entity/enums/FormType.json";
 import ParamEdit from "./paramEdit"
@@ -81,7 +86,6 @@ watch(() => props.form, val => {
 
 
 function init() {
-  console.log('paramListInit.props', props)
   clear();
   if (!props || !props.form || !props.form.apiCode) {
     return;
@@ -111,6 +115,10 @@ function handleQuery() {
 }
 
 function handleExtract() {
+  if (!props.form.apiCode) {
+    proxy.$modal.msgWarning("请将【基础信息】和【SQL脚本】进行一次保存后，再维护参数列表！");
+    return;
+  }
   sql2apiDefinitionParamExtract({
     apiCode: props.form.apiCode,
     apiScriptAutocamel: props.form.apiScriptAutocamel,
@@ -126,6 +134,11 @@ function handleAdd() {
 }
 function handleUpdate(row) {
   proxy.$refs["editRef"].init(row);
+}
+function handleSave(row) {
+  sql2apiDefinitionParamCreate(row).then(res => {
+    handleExtract();
+  })
 }
 
 /** 删除按钮操作 */

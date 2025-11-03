@@ -16,6 +16,7 @@ import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
 import jakarta.annotation.Resource;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.EnumUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -108,6 +109,24 @@ public class ApiDefinitionParamService extends BaseService<ApiDefinitionParam, A
                         break;
                     }
                 }
+            }
+        }
+
+        Integer maxSort = 0;
+        for (ApiDefinitionParam param : list) {
+            if (param.getSort() != null && param.getSort() > maxSort) {
+                maxSort = param.getSort();
+            }
+        }
+        for (ApiDefinitionParam param : list) {
+            if (param.getSort() == null) {
+                param.setSort(++maxSort);
+            }
+            if (param.getWidth() == null) {
+                param.setWidth(120);
+            }
+            if (StringUtils.isBlank(param.getRemark())) {
+                param.setRemark(param.getFieldName());
             }
         }
         return list;

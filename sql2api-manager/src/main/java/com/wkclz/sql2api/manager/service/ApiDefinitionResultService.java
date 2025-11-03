@@ -129,6 +129,24 @@ public class ApiDefinitionResultService extends BaseService<ApiDefinitionResult,
                 }
             }
         }
+
+        Integer maxSort = 0;
+        for (ApiDefinitionResult result : list) {
+            if (result.getSort() != null && result.getSort() > maxSort) {
+                maxSort = result.getSort();
+            }
+        }
+        for (ApiDefinitionResult result : list) {
+            if (result.getSort() == null) {
+                result.setSort(++maxSort);
+            }
+            if (result.getWidth() == null) {
+                result.setWidth(120);
+            }
+            if (StringUtils.isBlank(result.getRemark())) {
+                result.setRemark(result.getFieldName());
+            }
+        }
         return list;
     }
 

@@ -83,6 +83,7 @@ function init(row) {
     form.value.sort = 99;
     nextTick(() => {
       proxy.$refs["basicRef"].init();
+      proxy.$refs["sqlRef"].init();
     })
   } else {
     sql2apiDefinitionDetail({id: row.id}).then(res => {
@@ -91,7 +92,7 @@ function init(row) {
       title.value = "修改";
       nextTick(() => {
         proxy.$refs["basicRef"].init();
-        // proxy.$refs["sqlRef"].init();
+        proxy.$refs["sqlRef"].init();
         proxy.$refs["paramRef"].init();
         proxy.$refs["resultRef"].init();
       })
