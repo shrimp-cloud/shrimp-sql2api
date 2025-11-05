@@ -6,6 +6,7 @@
 
 | 表名                    | 用途         |
 |-----------------------|------------|
+| api_group             | 接口分组       |
 | api_definition        | 接口定义       |
 | api_definition_his    | 接口定义-历史记录  |
 | api_definition_param  | 接口定义-参数定义  |

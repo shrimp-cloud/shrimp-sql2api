@@ -51,6 +51,7 @@ export default withMermaid({
         items: [
           { text: '简介', link: '/guide/' },
           { text: '快速开始', link: '/guide/start' },
+          { text: '配置项', link: '/guide/config' },
           { text: '表清单', link: '/guide/tables' },
           { text: '后续计划', link: '/guide/plan' },
         ]

@@ -36,16 +36,27 @@ public class DefinitionService {
             throw BizException.error("dataScript 不能为空");
         }
 
+        Integer autocamel = report.getApiScriptAutocamel();
+        boolean toCamel = autocamel != null && autocamel == 1;
+
         List<LinkedHashMap> data = new ArrayList<>();
         if ("OBJECT".equals(resultType)) {
-            data = MyBatisHelper.selectList(dataScript, map);
+            if (toCamel) {
+                data = MyBatisHelper.selectListToCamel(dataScript, map);
+            } else {
+                data = MyBatisHelper.selectList(dataScript, map);
+            }
             // 查询对象也使用 List。再取第一个结果做列表转换处理
             if (data.size() > 1) {
                 data = MapUtil.linkedHashMap2List(data.get(0));
             }
         }
         if ("LIST".equals(resultType) || "PAGE".equals(resultType)) {
-            data = MyBatisHelper.selectList(dataScript, map);
+            if (toCamel) {
+                data = MyBatisHelper.selectListToCamel(dataScript, map);
+            } else {
+                data = MyBatisHelper.selectList(dataScript, map);
+            }
         }
 
         String name = report.getApiName() + "_" + DateUtil.format(new Date(), "yyyy-MM-dd HH:mm:ss");
