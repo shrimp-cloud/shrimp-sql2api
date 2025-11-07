@@ -1,7 +1,7 @@
 package com.wkclz.sql2api.starter.schedule;
 
 import com.wkclz.mybatis.bean.SqlScriptInfo;
-import com.wkclz.mybatis.dbinit.DatabaseUpdateHelper;
+import com.wkclz.mybatis.plugins.dbinit.DatabaseUpdateHelper;
 import com.wkclz.redis.helper.RedisLockHelper;
 import com.wkclz.sql2api.starter.config.Sql2ApiConfig;
 import jakarta.annotation.Resource;
