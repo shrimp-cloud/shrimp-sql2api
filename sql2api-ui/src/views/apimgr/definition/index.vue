@@ -58,20 +58,21 @@
       <el-table-column label="Mock" prop="mockStatus" width="80">
         <template #default="{row}"><dict-tag :options="Boolean" :value="row.mockStatus"/></template>
       </el-table-column>
-      <el-table-column label="排序" prop="sort" width="80"/>
-      <el-table-column label="创建时间" prop="createTime" width="160">
-        <template #default="{row}">{{ parseTime(row.createTime) }}</template>
+      <el-table-column label="排序" prop="sort" width="80" v-if="columns.sort.visible"/>
+      <el-table-column label="备注" prop="remark" min-width="200" v-if="columns.remark.visible"/>
+      <el-table-column label="修改人" prop="updateBy" width="100" v-if="columns.updateBy.visible"/>
+      <el-table-column label="修改时间" prop="updateTime" width="160" v-if="columns.updateTime.visible">
+        <template #default="{row}"><span>{{ parseTime(row.updateTime) }}</span></template>
       </el-table-column>
-      <el-table-column label="创建人" prop="createBy" min-width="120"/>
-      <el-table-column label="更新时间" prop="updateTime" width="160">
-        <template #default="{row}">{{ parseTime(row.updateTime) }}</template>
+      <el-table-column label="创建人" prop="createBy" width="100" v-if="columns.createBy.visible"/>
+      <el-table-column label="创建时间" prop="createTime" width="160" v-if="columns.createTime.visible">
+        <template #default="{row}"><span>{{ parseTime(row.createTime) }}</span></template>
       </el-table-column>
-      <el-table-column label="更新人" prop="updateBy" min-width="120"/>
-      <el-table-column label="备注" prop="remark" min-width="120"/>
-      <el-table-column label="操作" fixed="right" width="80">
+      <el-table-column fixed="right" width="148">
+        <template #header><table-setting v-model:columns="columns"/></template>
         <template #default="{row}">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(row)" title="编辑"/>
-          <el-button link type="danger" icon="Delete" @click="handleDelete(row)" title="删除"/>
+          <el-button link type="primary" icon="Edit" @click="handleUpdate(row)">编辑</el-button>
+          <el-button link type="danger" icon="Delete" @click="handleDelete(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -112,6 +113,16 @@ const queryParams = ref({
   apiUri: undefined,
   enableFlag: undefined,
 });
+
+
+const columns = ref({
+  sort: {label: "排序", visible: true},
+  remark: {label: "备注", visible: true},
+  updateBy: {label: "修改人", visible: false},
+  updateTime: {label: "修改时间", visible: false},
+  createBy: {label: "创建人", visible: false},
+  createTime: {label: "创建时间", visible: false},
+})
 
 function init() {
   getList();
