@@ -19,6 +19,12 @@ import lombok.EqualsAndHashCode;
 public class ApiDefinitionHis extends BaseEntity {
 
     /**
+     * 原数据ID
+     */
+    @Desc("原数据ID")
+    private Long dataId;
+
+    /**
      * API 分组编码
      */
     @Desc("API 分组编码")
@@ -101,6 +107,7 @@ public class ApiDefinitionHis extends BaseEntity {
         if (target == null ) { target = new ApiDefinitionHis();}
         if (source == null) { return target; }
         target.setId(source.getId());
+        target.setDataId(source.getDataId());
         target.setGroupCode(source.getGroupCode());
         target.setApiCode(source.getApiCode());
         target.setApiName(source.getApiName());
@@ -128,6 +135,7 @@ public class ApiDefinitionHis extends BaseEntity {
         if (target == null ) { target = new ApiDefinitionHis();}
         if (source == null) { return target; }
         if (source.getId() != null) { target.setId(source.getId()); }
+        if (source.getDataId() != null) { target.setDataId(source.getDataId()); }
         if (source.getGroupCode() != null) { target.setGroupCode(source.getGroupCode()); }
         if (source.getApiCode() != null) { target.setApiCode(source.getApiCode()); }
         if (source.getApiName() != null) { target.setApiName(source.getApiName()); }

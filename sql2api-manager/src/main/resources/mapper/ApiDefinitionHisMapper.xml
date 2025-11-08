@@ -20,7 +20,8 @@
             api_definition_his
         WHERE
             `status` = 1
-            AND group_code = #{groupCode}
+            <if test="dataId != null">AND data_id = #{dataId} </if>
+            <if test="apiCode != null">AND group_code = #{groupCode} </if>
             <if test="apiCode != null">AND api_code LIKE CONCAT('%', #{apiCode}, '%') </if>
             <if test="apiName != null">AND api_name LIKE CONCAT('%', #{apiName}, '%') </if>
             <if test="apiMethod != null">AND api_method = #{apiMethod} </if>

@@ -9,6 +9,8 @@ import com.wkclz.mybatis.base.BaseService;
 import com.wkclz.mybatis.base.PageQuery;
 import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.redis.gen.RedisIdGenHelper;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionHis;
+import com.wkclz.sql2api.manager.dao.ApiDefinitionHisMapper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionMapper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper;
@@ -19,6 +21,7 @@ import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import jakarta.annotation.Resource;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +39,8 @@ public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefiniti
 
     @Resource
     private RedisIdGenHelper redisIdGenHelper;
+    @Resource
+    private ApiDefinitionHisMapper apiDefinitionHisMapper;
     @Resource
     private ApiDefinitionParamMapper apiDefinitionParamMapper;
     @Resource
@@ -63,6 +68,12 @@ public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefiniti
             entity.setApiCode("api_" + redisIdGenHelper.nextShot());
         }
         mapper.insert(entity);
+        // 写历史
+        ApiDefinitionHis his = new ApiDefinitionHis();
+        BeanUtils.copyProperties(entity, his);
+        his.setDataId(entity.getId());
+        his.setId(null);
+        apiDefinitionHisMapper.insert(his);
         return entity;
     }
 
@@ -74,7 +85,6 @@ public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefiniti
         if (oldEntity == null) {
             throw BizException.error(ResultStatus.RECORD_NOT_EXIST);
         }
-
 
         if (!entity.getApiCode().equals(oldEntity.getApiCode())) {
             ApiDefinitionParam p1 = new ApiDefinitionParam();
@@ -100,6 +110,14 @@ public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefiniti
 
         ApiDefinition.copyIfNotNull(entity, oldEntity);
         updateSelective(oldEntity);
+
+        // 写历史
+        ApiDefinitionHis his = new ApiDefinitionHis();
+        BeanUtils.copyProperties(oldEntity, his);
+        his.setDataId(oldEntity.getId());
+        his.setId(null);
+        apiDefinitionHisMapper.insert(his);
+
         return oldEntity;
     }
 

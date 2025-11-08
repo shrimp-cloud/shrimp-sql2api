@@ -1,5 +1,6 @@
 CREATE TABLE `api_definition_his` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `data_id` bigint NOT NULL COMMENT '原数据ID',
   `group_code` varchar(31) NOT NULL DEFAULT '' COMMENT 'API 分组编码',
   `api_code` varchar(31) NOT NULL DEFAULT '' COMMENT 'API 编码',
   `api_name` varchar(31) DEFAULT NULL COMMENT 'API 名称',
@@ -23,5 +24,6 @@ CREATE TABLE `api_definition_his` (
   `status` bigint unsigned NOT NULL DEFAULT '1' COMMENT 'status',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `api_code` (`api_code`) USING BTREE,
-  KEY `api_uri` (`api_uri`) USING BTREE
+  KEY `api_uri` (`api_uri`) USING BTREE,
+  KEY `data_id` (`data_id`)
 ) ENGINE=InnoDB COMMENT='API 定义';

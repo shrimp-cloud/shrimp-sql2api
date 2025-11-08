@@ -266,8 +266,7 @@ public class ApiDefinitionRest {
      *
      * @apiParamExample {json} 请求样例:
      * {
-     *     "id": 1,
-     *     "ids": [1]
+     *     "id": 1
      * }
      *
      * @apiSuccessExample {json} 返回样例:
@@ -280,9 +279,9 @@ public class ApiDefinitionRest {
     @PostMapping(Routes.DEFINITION_REMOVE)
     public Result definitionRemove(@RequestBody ApiDefinition entity) {
         AssertUtil.notNull(entity.getId(), ResultStatus.PARAM_NO_ID.getMsg());
-        Integer d = apiDefinitionService.delete(entity);
+        apiDefinitionService.customDelete(entity.getId());
         apiCache.clearCache();
-        return Result.data(d);
+        return Result.ok();
     }
 
 
