@@ -47,7 +47,25 @@
             g.id
         ORDER BY
             d.sort ASC,
-            d.id ASC
+            d.id DESC
+    </select>
+
+    <select id="getApiOptions" resultType="com.wkclz.sql2api.engine.domain.entity.ApiDefinition">
+        SELECT
+            id,
+            group_code,
+            api_code,
+            api_name,
+            api_method,
+            api_uri
+        FROM
+            api_definition
+        WHERE
+            `status` = 1
+            AND enable_flag = 1
+        ORDER BY
+            sort ASC,
+            id DESC
     </select>
 
 </mapper>

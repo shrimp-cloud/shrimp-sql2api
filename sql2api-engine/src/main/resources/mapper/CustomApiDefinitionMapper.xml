@@ -26,7 +26,11 @@
             api_method,
             api_uri,
             result_type,
-            enable_flag
+            create_time,
+            create_by,
+            update_time,
+            update_by,
+            remark
         FROM
             api_definition
         WHERE

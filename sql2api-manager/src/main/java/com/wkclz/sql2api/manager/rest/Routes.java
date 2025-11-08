@@ -41,5 +41,7 @@ public interface Routes {
     String DEFINITION_RESULT_REMOVE = "/definition/result/remove";
     String DEFINITION_RESULT_EXTRACT = "/definition/result/extract";
 
+    String APIABILITY_API_OPTIONS = "/apiability/api/options";
+    String APIABILITY_API_DETAIL = "/apiability/api/detail";
 
 }

@@ -9,15 +9,15 @@ import com.wkclz.mybatis.base.BaseService;
 import com.wkclz.mybatis.base.PageQuery;
 import com.wkclz.mybatis.bean.PageData;
 import com.wkclz.redis.gen.RedisIdGenHelper;
+import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
 import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionHis;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam;
+import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionHisMapper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionMapper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionParamMapper;
 import com.wkclz.sql2api.manager.dao.ApiDefinitionResultMapper;
-import com.wkclz.sql2api.engine.domain.dto.ApiDefinitionDto;
-import com.wkclz.sql2api.engine.domain.entity.ApiDefinition;
-import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionParam;
-import com.wkclz.sql2api.engine.domain.entity.ApiDefinitionResult;
 import jakarta.annotation.Resource;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -152,6 +152,11 @@ public class ApiDefinitionService extends BaseService<ApiDefinition, ApiDefiniti
         }
 
         delete(report.getId());
+    }
+
+
+    public List<ApiDefinition> getApiOptions() {
+        return mapper.getApiOptions();
     }
 
 
